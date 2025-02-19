@@ -1,0 +1,147 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%; /* Ensure the page takes full height */
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+}
+
+/* The header space + color */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: darkgreen;
+    font-size: 30px;
+    color: #FFF2F2;
+    position: relative; /* Needed for absolute positioning of center */
+}
+
+/* Logo pic */
+.left {
+    flex-shrink: 0;
+}
+
+/* Searchbar */
+.center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); 
+    text-align: center;
+    width: 400px;
+
+}
+
+/* 3 Text swaures*/
+.right a {
+    margin: 15px;
+    display: inline;
+    padding-right: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+    .right a:hover {
+        text-decoration: underline;
+    }
+
+.search-container input {
+    padding: 5px;
+    width: 80%; 
+}
+
+.search-container button {
+    padding: 5px 10px;
+}
+
+main {
+    flex: 1;
+    border: solid 2px groove;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F0EAD6;
+    position: relative;
+}
+
+.PromotedRecepie1{
+    display: flex;
+    align-items: center;
+    border: groove 2px;
+    padding: 10px;
+    width: 100%;
+    max-width: 1000px;
+
+}
+
+.pancake-image{
+    width: 25%;
+    height: auto;
+    margin-right: 20px;
+}
+
+.PromotedRecepie1 .recipe-description {
+    flex: 1;
+    font-size: 18px;
+}
+/* Size for the pictures */
+.recipe-image,
+.recipe-image2,
+.recipe-image3,
+.recipe-image4,
+.recipe-image5,
+.recipe-image6,
+.recipe-image7,
+.recipe-image8,
+.recipe-image9,
+.SRLogo.png,
+.pancake-image {
+    max-width: 150px;
+    max-height: 150px;
+    width: auto;
+    height: auto;
+}
+
+.RecepieContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Creates 3 equal columns */
+    justify-content: space-evenly;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+}
+
+.VeganRecepiesContainer,
+.FastRecepiesContainer,
+.VegetarianRecepiesContainer,
+.AirfryerRecepiesContainer,
+.PersianRecepiesContainer,
+.NoOvenRecepiesContainer,
+.AsianRecepiesContainer,
+.ItalianRecepiesContainer,
+.ScandinavianRecepiesContainer {
+    border: solid 2px black;
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+    background-color: lightgray;
+}
+
+footer {
+    border: solid 2px blue;
+    background-color: #2D336B;
+    height: 50px;
+    color: #FFF2F2;
+}
+
+@media (max-width: 600px) {
+    .RecepieContainer {
+        flex-direction: column; /* Change to vertical layout on small screens */
+        align-items: center;
+    }
+}

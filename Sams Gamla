@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link href="StyleSheet.css" rel="stylesheet" />
+	<title></title>
+	
+</head>
+<body>
+
+	<header>
+		<h1>SR</h1>
+
+	</header>
+	
+	<nav>
+		<div class="topnav">
+			<a href="#">Home</a>
+			<a href="#">About</a>
+			<a href="#">Contact</a>
+		</div>
+	</nav>
+	<main>
+		<div class="RecepieContainer">
+			<div class="VeganRecepiesContainer">
+				<img src="Desktop.Bilder.Vegan.jpg" alt="Vegan Recipes" class="recipe-image" />
+				<h2>Vegan receipies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="FastRecepiesContainer">
+				<h2>Fast recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="VegetarianRecepiesContainer">
+				<h2>Vegetarian recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="AirfryerRecepiesContainer">
+				<h2>Airfryer recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="NoOvenRecepiesContainer">
+				<h2>No oven recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="PersianRecepiesContainer">
+				<h2>Persian recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="ItalianRecepiesContainer">
+				<h2>Italian recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="AsianRecepiesContainer">
+				<h2>Asian recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+
+			<div class="ScandinavianRecepiesContainer">
+				<h2>Scandinavian recepies</h2>
+				<p>Lorem ipsum lalala Idi amin mugabe adesanya strickland</p>
+			</div>
+		</div>
+	</main>
+	<footer>
+		<p>Footer</p>
+	</footer>
+
+</body>
+</html>
