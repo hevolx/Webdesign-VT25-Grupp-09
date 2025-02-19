@@ -10,109 +10,61 @@ html, body {
     flex-direction: column; /* Staplar elementen vertikalt */
 }
 
-header {
-    /*border: solid 2px red;*/
-    text-align: center;
-    padding: 0px;   
-    padding: 10px 0;
-    border: 2px solid black;
-    
-}
+
 
 nav {
-    border: solid 2px green;   
-    height: 50px;
+    display: flex;   
+    align-items: center;
+    background-color: white; /* Mörk bakgrund */
+    height: 60px;
+    padding: 0 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
+    position: relative;
+}
+.logo{
+    margin: 0;
+    padding: 0;
+}
+.logo h1 {
+    color: black;
+    font-size: 24px;
+    margin: 0;
+    padding-left: 10px; /* Justera avstånd från vänster */
+}
+
+.nav-center{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /*Vad gör denna?*/
+}
+
+.topnav {
+    display: flex;
+    gap: 20px; /* Mellanrum mellan länkar */
 }
 
 .topnav a {
-    display: inline-block;
-    color: black;
-    /*float: right;*/
-    padding: 14px 16px;
     text-decoration: none;
+    color: black; /* Vit text */
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: 0.3s ease-in-out;
+    border-radius: 5px; /* Lätt rundade kanter */
 }
+
+.topnav a:hover {
+    background-color: #4a5dbb; /* Ljusare blå vid hover */
+    color: #fff;
+}
+
 
 main {
-    flex: 1;
-    border: solid 2px purple;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid black;
-}
-
-.RecepieContainer {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    align-items: center;
-    height: 100%;
-    width: 100%;
-    border: 2px solid black;
-    padding-left: 50px;
-    padding-right: 50px;
     
-}
-
-.PopularRecepiesContainer,
-.FastRecepiesContainer,
-.VegetarianRecepiesContainer {
-    width: 250px;
-    height: 300px;
-    position: relative;
-    text-align: center;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 20px;
-    border: none;
-    background-size: cover;
-    background-position: center;
-}
-/*Bakgrundsbilder */
-.PopularRecepiesContainer {
-    background-image: url('images/popular.jpg');
-}
-
-.FastRecepiesContainer {
-    background-image: url('images/fast.jpg');
-}
-
-.VegetarianRecepiesContainer {
-    background-image: url('images/vegetarian.jpg');
-}
-
-.PopularRecepiesContainer h2,
-.FastRecepiesContainer h2,
-.VegetarianRecepiesContainer h2 {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.6); /* Lätt mörk bakgrund för bättre läsbarhet */
-    padding: 10px 20px;
-    border-radius: 5px;
-}
-
-.PopularRecepiesContainer a,
-.FastRecepiesContainer a,
-.VegetarianRecepiesContainer a {
-    text-decoration: none; /* Ta bort understrykning */
-    color: white; /* Gör texten vit */
 }
 
 
 footer {
     
-    height: 50px;
-    border: 2px solid black;
+    
 }
 
-@media (max-width: 600px) {
-    .RecepieContainer {
-        flex-direction: column; /* Ändra layouten till vertikal */
-        align-items: center; /* Centrerar boxarna */
-    }
-}
