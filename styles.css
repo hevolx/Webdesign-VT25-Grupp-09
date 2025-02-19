@@ -1,2 +1,119 @@
-﻿body {
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%; /* Se till att hela sidan täcker fönstret */
+    display: flex;
+    flex-direction: column; /* Staplar elementen vertikalt */
+}
+
+header {
+    /*border: solid 2px red;*/
+    text-align: center;
+    padding: 0px;
+    background-color: #2D336B;
+    color: #FFF2F2;
+    padding: 10px 0;
+}
+
+nav {
+    /*border: solid 2px green;*/
+    background-color: #7886C7;
+    height: 50px;
+}
+
+.topnav a {
+    display: inline-block;
+    color: black;
+    /*float: right;*/
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    border: solid 2px purple;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFF2F2;
+}
+
+.RecepieContainer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+    width: 70%;
+    border: 2px solid #2D336B;
+    padding-left: 50px;
+    padding-right: 50px;
+    background-color: #dbe1fb;
+}
+
+.PopularRecepiesContainer,
+.FastRecepiesContainer,
+.VegetarianRecepiesContainer {
+    width: 250px;
+    height: 300px;
+    position: relative;
+    text-align: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    border: none;
+    background-size: cover;
+    background-position: center;
+}
+/*Bakgrundsbilder */
+.PopularRecepiesContainer {
+    background-image: url('images/popular.jpg');
+}
+
+.FastRecepiesContainer {
+    background-image: url('images/fast.jpg');
+}
+
+.VegetarianRecepiesContainer {
+    background-image: url('images/vegetarian.jpg');
+}
+
+    .PopularRecepiesContainer h2,
+    .FastRecepiesContainer h2,
+    .VegetarianRecepiesContainer h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.6); /* Lätt mörk bakgrund för bättre läsbarhet */
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+
+    .PopularRecepiesContainer a,
+    .FastRecepiesContainer a,
+    .VegetarianRecepiesContainer a {
+        text-decoration: none; /* Ta bort understrykning */
+        color: white; /* Gör texten vit */
+    }
+
+
+footer {
+    background-color: #2D336B;
+    height: 50px;
+    color: #FFF2F2;
+}
+
+@media (max-width: 600px) {
+    .RecepieContainer {
+        flex-direction: column; /* Ändra layouten till vertikal */
+        align-items: center; /* Centrerar boxarna */
+    }
 }
