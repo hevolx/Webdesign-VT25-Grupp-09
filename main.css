@@ -1,0 +1,222 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html, body {
+    height: 100%; /* Se till att hela sidan täcker fönstret */
+    display: flex;
+    flex-direction: column; /* Staplar elementen vertikalt */
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #034b1e;
+    color: #FFF2F2;
+    padding: 2em;
+    position: relative;
+    height: 50vw;
+}
+
+header .logo {
+    position: absolute;
+    left: 0px;
+    height: 100%;
+}
+
+#h1-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+h1 {
+    position: relative;
+}
+
+nav {
+    background-color: #33c15b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2em;
+}
+
+.navbar-fixed {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.main-margin {
+    margin-top: 100px;
+}
+
+#menu-toggle {
+    display: none;
+}
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.5em;
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin: 0 2em;
+    position: relative;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 2em;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.dropdown {
+    position: relative; /* Assurez-vous que le conteneur parent est positionné de manière relative */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #33c15b;
+    max-width: 10em;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content li {
+    text-align: left;
+    padding: 8px 12px;
+}
+
+.dropdown-content li a {
+    color: white;
+    font-size: 1em;
+}
+
+.dropdown-content li a:hover {
+    background-color: #034b1e;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFF2F2;
+    flex-direction: column;
+}
+main img {
+    justify-content: center;
+    width: 40%;
+    margin-top: 2em;
+    margin-bottom: 2em;
+}
+
+.RecepieContainer{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 2em;
+}
+
+.PopularRecepiesContainer,
+.FastRecepiesContainer,
+.VegetarianRecepiesContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: solid 2px black;
+    width: 300px; /* Bestäm en fast bredd på varje box */
+    padding: 1em;
+    background-color: lightgray;
+    border-radius: 1em;
+    align-items: center;
+    background-image: url(img/popular_recipes.avif)
+}
+
+.PopularRecepiesContainer p,
+.FastRecepiesContainer p,
+.VegetarianRecepiesContainer p {
+    margin-top: auto; /* Center the paragraph within the remaining space */
+    text-align: center;
+}
+
+.PopularRecepiesContainer:hover,
+.FastRecepiesContainer:hover,
+.VegetarianRecepiesContainer:hover {
+    background-color: gray;
+}
+
+footer {
+    border: solid 2px blue;
+    background-color: #33c15b;
+}
+footer a:visited {
+    color: black;
+}
+@media (max-width: 650px) {
+    .RecepieContainer {
+        flex-direction: column; /* Ändra layouten till vertikal */
+        align-items: center; /* Centrerar boxarna */
+    }
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #33c15b;
+        position: relative;
+        width: 100%;
+    }
+
+    .nav-links li {
+        text-align: center;
+        padding: 0.5em;
+    }
+
+    .nav-links a {
+        font-size: 1.5em;
+    }
+
+    /* Show menu when checkbox is checked */
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+        transform: translateY(0);
+    }
+
+    nav {
+        padding: 0;
+    }
+}
