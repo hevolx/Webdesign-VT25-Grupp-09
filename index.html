@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="main.css" rel="stylesheet" />
-    <link rel="icon" href="img/logo.jpg" />
+    <link rel="icon" href="img/logo.png" />
     <title>Student Recipies</title>
   </head>
 
   <body>
     <header id="top">
-      <img src="img/logo_2.png" alt="Logo" class="logo" />
+      <img src="img/logo.png" alt="Logo" class="logo" />
       <div id="h1-container">
         <h1>StudentRecepies.com</h1>
       </div>
@@ -57,19 +57,52 @@
         </div>
       </div>
     </main>
+
     <footer>
-      <p>Footer</p>
-      <p><a href="#top">Go to the TOP of the page </a></p>
+      <h2><a href="#top">Go to the TOP of the page </a></h2>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>Let's Cook</h3>
+          <ul>
+            <li><a href="#">Main Courses</a></li>
+            <li><a href="#">Sides & Snacks</a></li>
+            <li><a href="#">Desserts</a></li>
+            <li><a href="#">Breakfasts</a></li>
+            <li><a href="#">Drinks</a></li>
+            <li><a href="#">Super Healthy</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#">Articles</a></li>
+            <li><a href="#">Share a Recipe</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">For Universities</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
+        <a href="#">Privacy</a> | <a href="#">Cookies</a>
+      </div>
     </footer>
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const navbar = document.querySelector(".navbar");
         const mainContent = document.querySelector("main");
-        const scrollThreshold = 100;
+        const scrollThreshold = 138;
 
         window.addEventListener("scroll", function () {
-          if (window.scrollY > scrollThreshold) {
+          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 650)) {
             navbar.classList.add("navbar-fixed");
             mainContent.classList.add("main-margin");
           } else {
