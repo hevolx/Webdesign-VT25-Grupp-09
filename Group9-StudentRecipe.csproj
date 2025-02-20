@@ -67,6 +67,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="images\Instagram_icon.png" />
+    <Content Include="images\Pasta.jpg" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
     <Content Include="styles.css" />
