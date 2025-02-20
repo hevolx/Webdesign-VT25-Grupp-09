@@ -98,7 +98,7 @@ nav {
 }
 
 .dropdown {
-    position: relative; /* Assurez-vous que le conteneur parent est positionné de manière relative */
+    position: relative;
 }
 
 .dropdown-content {
@@ -129,54 +129,146 @@ nav {
 }
 
 main {
-    flex: 1;
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
     align-items: center;
     background-color: #FFF2F2;
-    flex-direction: column;
-}
-main img {
-    justify-content: center;
-    width: 40%;
-    margin-top: 2em;
-    margin-bottom: 2em;
+    padding: 2em;
 }
 
-.RecepieContainer{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    align-items: flex-start;
+main img {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
     width: 100%;
-    margin-bottom: 2em;
+    max-width: 450px;
+    margin: 0;
+}
+
+.RecepieContainer {
+    display: contents; /* Use contents to make the children participate in the grid layout */
+}
+
+.PopularRecepiesContainer {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    background-image: url(img/spaghetti.avif);
+    background-position: center;
+    background-size: cover;
+}
+
+.Budget-FriendlyRecepiesContainer {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+.FastRecepiesContainer {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+.HealthyRecepiesContainer {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.recipe-card {
+    position: relative;
+    width: 300px; /* Adjust the width as needed */
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.recipe-label {
+    position: relative;
+    background-color: rgba(255, 204, 102, 0.6); /* Yellowish background */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.recipe-image:hover {
+    opacity: 0.7;
+    transform: scale(1.025);
+}
+
+.recipe-label:hover {
+    background-color: rgba(255, 204, 102, 1);
+}
+
+.OnePotMealRecepiesContainer {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+}
+
+.VegetarianRecepiesContainer {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+}
+
+.OtherRecepiesContainer {
+    grid-column: 3 / 4;
+    grid-row: 3 / 4;
 }
 
 .PopularRecepiesContainer,
+.Budget-FriendlyRecepiesContainer,
 .FastRecepiesContainer,
-.VegetarianRecepiesContainer {
+.HealthyRecepiesContainer,
+.OnePotMealRecepiesContainer,
+.VegetarianRecepiesContainer,
+.MealPrepRecipesContainer,
+.OtherRecepiesContainer
+ {
     display: flex;
     flex-direction: column;
     justify-content: center;
     border: solid 2px black;
-    width: 300px; /* Bestäm en fast bredd på varje box */
+    width: 100%;
+    max-width: 300px;
     padding: 1em;
     background-color: lightgray;
     border-radius: 1em;
     align-items: center;
-    background-image: url(img/popular_recipes.avif)
+    text-align: center;
 }
 
 .PopularRecepiesContainer p,
+.Budget-FriendlyRecepiesContainer p,
 .FastRecepiesContainer p,
-.VegetarianRecepiesContainer p {
-    margin-top: auto; /* Center the paragraph within the remaining space */
+.HealthyRecepiesContainer p,
+.OnePotMealRecepiesContainer p,
+.VegetarianRecepiesContainer p,
+.MealPrepRecipesContainer p,
+.OtherRecepiesContainer p
+ {
+    margin-top: auto;
     text-align: center;
 }
 
 .PopularRecepiesContainer:hover,
+.Budget-FriendlyRecepiesContainer:hover,
 .FastRecepiesContainer:hover,
-.VegetarianRecepiesContainer:hover {
+.HealthyRecepiesContainer:hover,
+.OnePotMealRecepiesContainer:hover,
+.VegetarianRecepiesContainer:hover,
+.MealPrepRecipesContainer:hover,
+.OtherRecepiesContainer:hover
+ {
     background-color: gray;
 }
 
