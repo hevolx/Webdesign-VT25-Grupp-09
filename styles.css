@@ -151,8 +151,8 @@ main {
     background-color: #374a9f;
 }
 
-/* SENASTE RECEPTEN - GRID LAYOUT */
-.latest-recipes {
+/* De olika typerna av recept*/
+.recepie-category {
     text-align: center;
     padding: 40px 20px;
 }
@@ -188,7 +188,7 @@ main {
     color: #666;
 }
 
-
+/* FOOTER */
 footer {
     background-color: white;
     color: black;
