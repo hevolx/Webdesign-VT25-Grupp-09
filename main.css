@@ -1,4 +1,4 @@
-﻿* {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -6,20 +6,24 @@
 }
 
 html, body {
-    height: 100%; /* Se till att hela sidan täcker fönstret */
+    height: 100%;
     display: flex;
-    flex-direction: column; /* Staplar elementen vertikalt */
+    flex-direction: column;
     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
+/* HEADER */
+
 header {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: center; /* Centrer les éléments horizontalement */
     background-color: #034b1e;
     color: #FFF2F2;
-    padding: 0.5em; /* Réduire le padding */
+    padding: 0.5em;
     position: relative;
+    width: 100%;
 }
 
 header .logo {
@@ -30,15 +34,59 @@ header .logo {
 
 #h1-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    flex: 1;
     width: 100%;
+    text-align: center;
+    position: relative;
 }
 
-h1 {
-    position: relative;
-    font-size: 4vw;
+#h1-container h1 {
+    flex: 1;
+    text-align: center;
+    align-items: center;
+    font-size: 3.5vw;
 }
+
+/* FORM */
+
+#search-form {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 1vw; /* Ajustez selon vos besoins */
+}
+
+#search-form-title {
+    display: none;
+}
+
+#search-bar,
+#search-bar-title {
+    padding: 0.5em;
+    border: none;
+    border-radius: 3px;
+}
+
+#search-form button,
+#search-form-title button {
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 3px;
+    background-color: #33c15b;
+    color: white;
+    cursor: pointer;
+    margin-left: 0.5em;
+}
+
+#search-form button:hover,
+#search-form-title button:hover {
+    background-color: #289b45;
+}
+
+/* NAVIGATION BAR */
 
 nav {
     background-color: #33c15b;
@@ -73,6 +121,7 @@ nav {
 }
 
 /* Navigation Links */
+
 .nav-links {
     list-style: none;
     display: flex;
@@ -126,6 +175,8 @@ nav {
     display: block;
 }
 
+/* MAIN */
+
 main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -142,7 +193,7 @@ main img {
     grid-row: 2 / 3;
     width: 100%;
     max-width: 450px;
-    margin: 0;
+    padding: 10px 20px;
 }
 
 .RecepieContainer {
@@ -184,6 +235,8 @@ main img {
 .recipe-label:hover {
     background-color: rgba(255, 204, 102, 1);
 }
+
+/* FOOTER */
 
 footer h2 {
     font-weight: bold;
@@ -252,23 +305,15 @@ footer {
     text-decoration: underline;
 }
 
-@media (max-width: 650px) {
-    main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+@media (max-width: 800px) {
+    #search-form {
+        display: none;
     }
 
-    .recipe-card {
-        width: 80%; /* Ajuster la largeur à 80% de l'écran */
-        max-width: 250px; /* Réduire la largeur maximale */
-        margin-bottom: 20px;
-    }
-
-    .RecepieContainer {
+    #search-form-title {
         display: flex;
-        flex-direction: column;
         align-items: center;
+        padding: 0.25em;
     }
 
     .menu-icon {
@@ -290,7 +335,7 @@ footer {
     }
 
     .nav-links a {
-        font-size: 1.5em;
+        font-size: 1em;
     }
 
     /* Show menu when checkbox is checked */
@@ -327,6 +372,22 @@ footer {
     .dropdown:hover .dropdown-content {
         display: block; /* Show on hover */
     }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .recipe-card {
+        width: 80%; /* Ajuster la largeur à 80% de l'écran */
+        max-width: 250px; /* Réduire la largeur maximale */
+        margin-bottom: 20px;
+    }
+
+    .RecepieContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 }
-
-
