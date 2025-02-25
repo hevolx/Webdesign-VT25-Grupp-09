@@ -1,4 +1,4 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -189,11 +189,12 @@ main {
 }
 
 main img {
-    grid-column: 2 / 3;
-    grid-row: 2 / 3;
     width: 100%;
     max-width: 450px;
-    padding: 10px 20px;
+}
+
+#main_image {
+    max-width: 450px;
 }
 
 .RecepieContainer {
