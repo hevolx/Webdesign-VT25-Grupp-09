@@ -1,224 +1,394 @@
-﻿* {
+﻿﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 html, body {
-    height: 100%; /* Se till att hela sidan täcker fönstret */
+    height: 100%;
     display: flex;
-    flex-direction: column; /* Staplar elementen vertikalt */
+    flex-direction: column;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
+/* HEADER */
 
-.main-header {
-    background-color: #4a5dbb; /* Mörkblå bakgrund */
-    color: white; /* Vit text */
+header {
     display: flex;
-    justify-content: space-between; /* Loggan till vänster, texten till höger */
-    padding: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center; /* Centrer les éléments horizontalement */
+    background-color: #034b1e;
+    color: #FFF2F2;
+    padding: 0.5em;
+    position: relative;
+    width: 100%;
+}
+
+    header .logo {
+        position: absolute;
+        left: 0px;
+        height: 100%; /* Ajuster la hauteur de l'image du logo */
+    }
+
+#h1-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
     width: 100%;
     text-align: center;
-    position: sticky;
-    background: #fff;
-    border-bottom: 1px solid #e8e7e5;
-}
-.logo {
-    margin: 0;
-    padding: 0
+    position: relative;
 }
 
-.logo h1 {
-    color: black;
-    font-size: 24px;
-    margin: 0;
-    padding-left: 10px; /* Justera avstånd från vänster */
+    #h1-container h1 {
+        flex: 1;
+        text-align: center;
+        align-items: center;
+        font-size: 3.5vw;
+    }
+
+/* FORM */
+
+#search-form {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 1vw; /* Ajustez selon vos besoins */
 }
-.header-text {
-    font-size: 18px;
-    padding-right: 20px; /* Justera avstånd från höger */
-    color: black;
+
+#search-form-title {
+    display: none;
 }
+
+#search-bar,
+#search-bar-title {
+    padding: 0.5em;
+    border: none;
+    border-radius: 3px;
+}
+
+#search-form button,
+#search-form-title button {
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 3px;
+    background-color: #33c15b;
+    color: white;
+    cursor: pointer;
+    margin-left: 0.5em;
+}
+
+    #search-form button:hover,
+    #search-form-title button:hover {
+        background-color: #289b45;
+    }
+
+/* NAVIGATION BAR */
 
 nav {
-    display: flex;   
-    align-items: center;
-    background-color: white; /* Mörk bakgrund */
-    height: 60px;
-    padding: 0 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
-    position: relative;
-}
-
-
-.nav-center {
+    background-color: #33c15b;
     display: flex;
     justify-content: center;
+    align-items: center;
+    padding: 0.5em;
+}
+
+.navbar-fixed {
+    position: fixed;
+    top: 0;
     width: 100%;
+    z-index: 1000;
 }
 
-.topnav {
+.main-margin {
+    margin-top: 50px;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    font-size: 1.5em;
+}
+
+/* Navigation Links */
+
+.nav-links {
+    list-style: none;
     display: flex;
-    gap: 20px; /* Mellanrum mellan länkar */
+    margin: 0;
+    padding: 0;
 }
 
-.topnav a {
-    text-decoration: none;
-    color: black; /* Vit text */
-    font-size: 18px;
-    padding: 10px 15px;
-    transition: 0.3s ease-in-out;
-    border-radius: 5px; /* Lätt rundade kanter */
+    .nav-links li {
+        margin: 0 2em;
+        position: relative;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 2em;
+    }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+.dropdown {
+    position: relative;
 }
 
-.topnav a:hover {
-    background-color: #4a5dbb; /* Ljusare blå vid hover */
-    color: #fff;
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #33c15b;
+    max-width: 10em;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
 }
 
+    .dropdown-content li {
+        text-align: left;
+        padding: 8px 12px;
+    }
+
+        .dropdown-content li a {
+            color: white;
+            font-size: 1em;
+        }
+
+            .dropdown-content li a:hover {
+                background-color: #034b1e;
+            }
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* MAIN */
 
 main {
-    
-}
-
-.pasta-container {
-    height: 300px;
-    position: relative;
-    width: 100%;
-    
-}
-.pasta-container img {
-    width: 100%; /* Gör bilden responsiv */
-    height: 100%; /* Fyller hela container */
-    object-fit: cover; /* Ser till att bilden täcker ytan utan att förvrängas */
-}
-
-.overlay-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.5); /* Halvtransparent svart bakgrund */
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 24px;
-    text-align: center;
-}
-.featured-category {
-    text-align: center;
-    padding: 40px 20px;
-    background-color: #f8f8f8;
-}
-
-.featured-category h2 {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.featured-category p {
-    font-size: 18px;
-    color: #666;
-}
-
-.instagram {
-    margin-top: 10px;
-}
-
-.instagram img {
-    width: 50px; /* Justera storleken om det behövs */
-    height: auto;
-    transition: transform 0.3s ease-in-out;
-}
-
-.instagram a:hover img {
-    transform: scale(1.2); /* Gör ikonen större vid hover */
-}
-
-
-.btn {
-    display: inline-block;
-    background-color: #4a5dbb;
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    font-size: 16px;
-    border-radius: 5px;
-    margin-top: 10px;
-}
-
-.btn:hover {
-    background-color: #374a9f;
-}
-
-/* De olika typerna av recept*/
-.recepie-category {
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.recipe-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
     gap: 20px;
-    margin-top: 20px;
+    justify-items: center;
+    align-items: center;
+    background-color: #FFF2F2;
+    padding: 2em;
+}
+
+    main img {
+        width: 100%;
+        max-width: 450px;
+    }
+
+#main_image {
+    max-width: 450px;
+}
+
+.RecepieContainer {
+    display: contents; /* Use contents to make the children participate in the grid layout */
 }
 
 .recipe-card {
-    background: white;
+    position: relative;
+    width: 25vw; /* Adjust the width as needed */
+    overflow: hidden;
+    border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 15px;
-    border-radius: 8px;
+}
+
+.recipe-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.recipe-label {
+    position: relative;
+    background-color: rgba(255, 204, 102, 0.6); /* Yellowish background */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     text-align: center;
 }
 
-.recipe-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 8px;
+.recipe-image:hover {
+    opacity: 0.7;
+    transform: scale(1.025);
 }
 
-.recipe-card h3 {
-    margin: 10px 0;
-}
-
-.recipe-card p {
-    font-size: 14px;
-    color: #666;
+.recipe-label:hover {
+    background-color: rgba(255, 204, 102, 1);
 }
 
 /* FOOTER */
-footer {
-    background-color: white;
-    color: black;
-    text-align: center;
-    padding: 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
-}
 
-footer p {
-    margin: 0;
-    font-size: 16px;
+footer h2 {
+    font-weight: bold;
+    font-size: 1.5em;
 }
 
 footer a {
-    color: black;
-    text-decoration: none;
-    margin: 0 10px;
+    color: whitesmoke;
 }
 
-footer a:hover {
-    text-decoration: underline;
+footer {
+    background-color: #33c15b;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
 }
 
-.social-icons {
-    margin-top: 10px;
+.footer-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
 }
 
-.social-icons img {
-    width: 30px;
-    height: 30px;
+.footer-section {
+    flex: 1;
+    min-width: 150px;
 }
 
+    .footer-section h3 {
+        margin-bottom: 15px;
+        font-size: 1.2em;
+    }
 
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+        .footer-section ul li {
+            margin: 5px 0;
+        }
+
+            .footer-section ul li a {
+                color: white;
+                text-decoration: none;
+                font-size: 1em;
+            }
+
+                .footer-section ul li a:hover {
+                    text-decoration: underline;
+                }
+
+.footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+    .footer-bottom a {
+        color: white;
+        text-decoration: none;
+        margin: 0 5px;
+    }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+@media (max-width: 800px) {
+    #search-form {
+        display: none;
+    }
+
+    #search-form-title {
+        display: flex;
+        align-items: center;
+        padding: 0.25em;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #33c15b;
+        position: relative;
+        width: 100%;
+        text-align: center; /* Center text within the menu */
+    }
+
+        .nav-links li {
+            text-align: center;
+            padding: 0.5em;
+        }
+
+        .nav-links a {
+            font-size: 1em;
+        }
+
+    /* Show menu when checkbox is checked */
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    nav {
+        padding: 0;
+    }
+
+    .dropdown-content {
+        position: static; /* Change to static to display below */
+        width: 100%;
+        display: none; /* Hide by default */
+        text-align: center; /* Center the dropdown items */
+        margin: auto; /* Center the dropdown container */
+    }
+
+        .dropdown-content li {
+            text-align: center;
+            padding: 8px 12px;
+        }
+
+            .dropdown-content li a {
+                color: white;
+                font-size: 1em;
+            }
+
+                .dropdown-content li a:hover {
+                    background-color: #034b1e;
+                }
+
+    .dropdown:hover .dropdown-content {
+        display: block; /* Show on hover */
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .recipe-card {
+        width: 80%; /* Ajuster la largeur à 80% de l'écran */
+        max-width: 250px; /* Réduire la largeur maximale */
+        margin-bottom: 20px;
+    }
+
+    .RecepieContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
