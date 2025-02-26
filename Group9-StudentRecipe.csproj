@@ -72,8 +72,6 @@
     <Content Include="images\samme.jpg" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
-    <Content Include="sams.css" />
-    <Content Include="sams.html" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>
