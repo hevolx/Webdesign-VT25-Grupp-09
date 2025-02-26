@@ -49,42 +49,6 @@ header {
         font-size: 3.5vw;
     }
 
-/* FORM */
-
-#search-form {
-    display: flex;
-    align-items: center;
-    position: absolute;
-    right: 1vw; /* Ajustez selon vos besoins */
-}
-
-#search-form-title {
-    display: none;
-}
-
-#search-bar,
-#search-bar-title {
-    padding: 0.5em;
-    border: none;
-    border-radius: 3px;
-}
-
-#search-form button,
-#search-form-title button {
-    padding: 0.5em 1em;
-    border: none;
-    border-radius: 3px;
-    background-color: #33c15b;
-    color: white;
-    cursor: pointer;
-    margin-left: 0.5em;
-}
-
-    #search-form button:hover,
-    #search-form-title button:hover {
-        background-color: #289b45;
-    }
-
 /* NAVIGATION BAR */
 
 nav {
@@ -202,31 +166,30 @@ main {
 }
 
 .recipe-card {
-    position: relative;
-    width: 25vw; /* Adjust the width as needed */
-    overflow: hidden;
-    border-radius: 10px;
+    background: white;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.recipe-image {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.recipe-label {
-    position: relative;
-    background-color: rgba(255, 204, 102, 0.6); /* Yellowish background */
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 1em;
-    font-weight: bold;
-    text-transform: uppercase;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
     text-align: center;
+    max-width: 250px; /* Sätter en maxbredd */
+    margin: 0 auto; /* Centrerar boxarna */
 }
+
+    .recipe-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .recipe-card h3 {
+        margin: 10px 0;
+    }
+
+    .recipe-card p {
+        font-size: 14px;
+        color: #666;
+    }
 
 .recipe-image:hover {
     opacity: 0.7;

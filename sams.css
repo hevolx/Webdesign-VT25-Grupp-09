@@ -1,2 +1,222 @@
-﻿body {
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+html, body {
+    height: 100%; /* Se till att hela sidan täcker fönstret */
+    display: flex;
+    flex-direction: column; /* Staplar elementen vertikalt */
+}
+
+
+.main-header {
+    background-color: #4a5dbb; /* Mörkblå bakgrund */
+    color: white; /* Vit text */
+    display: flex;
+    justify-content: space-between; /* Loggan till vänster, texten till höger */
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+    position: sticky;
+    background: #fff;
+    border-bottom: 1px solid #e8e7e5;
+}
+
+.logo {
+    margin: 0;
+    padding: 0
+}
+
+    .logo h1 {
+        color: black;
+        font-size: 24px;
+        margin: 0;
+        padding-left: 10px; /* Justera avstånd från vänster */
+    }
+
+.header-text {
+    font-size: 18px;
+    padding-right: 20px; /* Justera avstånd från höger */
+    color: black;
+}
+
+.under-header {
+    height: 20px;
+    background-color: #374a9f;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    background-color: white; /* Mörk bakgrund */
+    height: 60px;
+    padding: 0 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
+    position: relative;
+}
+
+
+.nav-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.topnav {
+    display: flex;
+    gap: 20px; /* Mellanrum mellan länkar */
+}
+
+    .topnav a {
+        text-decoration: none;
+        color: black; /* Vit text */
+        font-size: 18px;
+        padding: 10px 15px;
+        transition: 0.3s ease-in-out;
+        border-radius: 5px; /* Lätt rundade kanter */
+    }
+
+        .topnav a:hover {
+            background-color: #4a5dbb; /* Ljusare blå vid hover */
+            color: #fff;
+        }
+
+
+main {
+}
+
+
+
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.5); /* Halvtransparent svart bakgrund */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.featured-category {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f8f8f8;
+}
+
+    .featured-category h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .featured-category p {
+        font-size: 18px;
+        color: #666;
+    }
+
+.instagram {
+    margin-top: 10px;
+}
+
+    .instagram img {
+        width: 50px; /* Justera storleken om det behövs */
+        height: auto;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .instagram a:hover img {
+        transform: scale(1.2); /* Gör ikonen större vid hover */
+    }
+
+
+.btn {
+    display: inline-block;
+    background-color: #4a5dbb;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+    .btn:hover {
+        background-color: #374a9f;
+    }
+
+/* De olika typerna av recept*/
+.recepie-category {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f8f8f8;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.recipe-card {
+    background: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 250px; /* Sätter en maxbredd */
+    margin: 0 auto; /* Centrerar boxarna */
+}
+
+    .recipe-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .recipe-card h3 {
+        margin: 10px 0;
+    }
+
+    .recipe-card p {
+        font-size: 14px;
+        color: #666;
+    }
+
+/* FOOTER */
+footer {
+    background-color: white;
+    color: black;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+}
+
+    footer p {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    footer a {
+        color: black;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+.social-icons {
+    margin-top: 10px;
+}
+
+    .social-icons img {
+        width: 30px;
+        height: 30px;
+    }
