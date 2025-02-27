@@ -8,112 +8,27 @@
     <title></title>
 </head>
 <body>
-    <header>
-        <h1 class="title">Studentrecipe</h1>
-        <div id="arrow" class="arrow">&#9660;</div> <!-- Down arrow -->
+    <header class="dashboard-header">
+        <h1>Studentrecipe</h1>
+        <button type="button" id="resize">&#9776;</button>
     </header>
-
-    <nav>
-        <!-- Hidden checkbox to toggle menu -->
-        <input type="checkbox" id="menu-toggle" />
-        
-        <!-- This line creates a clickable hamburger menu icon (☰) that controls a hidden checkbox (#menu-toggle)-->
-        <!-- Label acts as a clickable hamburger menu -->
-        <label for="menu-toggle" class="menu-icon">&#9776;</label>
-
-        <!-- Navigation Links -->
-        <ul class="nav-links">
-            <li class="dropdown">
-                <a href="#">Recipes</a>
-                <ul class="dropdown-content">
-                    <li><a href="#">Popular</a></li>
-                    <li><a href="#">Fast</a></li>
-                    <li><a href="#">Vegetarian</a></li>
-                </ul>
-            </li>
-            <li><a href="#">About</a></li>
+    <nav class="dashboard-navbar">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Recipes</a></li>
             <li><a href="#">Contact</a></li>
         </ul>
     </nav>
-
-    <main>
-        <div class="RecepieContainer">
-            <div class="recipe-card">
-                <img src="images/Pasta.jpg" alt="Recipe 1">
-                <h3>Popular Recepies</h3>
-                <p>Recepies that have been cooked forever</p>
-                <a href="#" class="btn">View Recipes</a>
-            </div>
-
-            <div class="recipe-card">
-                <img src="images/Pasta.jpg" alt="Recipe 2">
-                <h3>Fast Recepies</h3>
-                <p>Have a lot on your schedule? Check out these recepies!</p>
-                <a href="#" class="btn">View Recipes</a>
-            </div>
-
-            <div class="recipe-card">
-                <img src="images/Pasta.jpg" alt="Recipe 3">
-                <h3>Vegetarian Recepies</h3>
-                <p>Not a fan of meat? We got you covered.</p>
-                <a href="#" class="btn">View Recipes</a>
-            </div>
-
-
-        </div>
+    <main class="dashboard-main">
+        lorSit diam consetetur justo stet feugiat ipsum accusam consetetur facilisi eirmod sed invidunt consetetur blandit congue suscipit magna et lorem accusam rebum accusam takimata erat volutpat eos veniam consequat et et sed labore diam ipsum sed ut invidunt dolore lorem invidunt magna et labore qui nulla blandit sea est dolor amet exerci no consetetur sadipscing tempor lorem tempor consetetur tincidunt dolor aliquip soluta sed illum dolor eros no dolor nonumy nostrud eos eos et rebum sed takimata eirmod molestie accusam dolores eos consetetur hendrerit et consequat magna diam et clita takimata ipsum voluptua diam dolor ipsum dolor sit ea aliquam sit feugait nulla wisi nisl te diam tempor magna ipsum kasd amet eirmod et et facilisi elitr rebum consetetur clitaem
     </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>Let's Cook</h3>
-                <ul>
-                    <li><a href="#">Main Courses</a></li>
-                    <li><a href="#">Sides & Snacks</a></li>
-                    <li><a href="#">Desserts</a></li>
-                    <li><a href="#">Breakfasts</a></li>
-                    <li><a href="#">Drinks</a></li>
-                    <li><a href="#">Super Healthy</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Explore</h3>
-                <ul>
-                    <li><a href="#">Articles</a></li>
-                    <li><a href="#">Share a Recipe</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>About</h3>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Books</a></li>
-                    <li><a href="#">For Universities</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
+    <section class="mosaic layout-1">
+    </section>
+    <footer class="dashboard-footer">
+        <div class="copyright">
             <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
         </div>
     </footer>
-
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const navbar = document.querySelector(".navbar");
-      const mainContent = document.querySelector("main");
-      const scrollThreshold = 80.8;
-
-      window.addEventListener("scroll", function () {
-        if ((window.scrollY > scrollThreshold) & (window.innerWidth > 800)) {
-          navbar.classList.add("navbar-fixed");
-          mainContent.classList.add("main-margin");
-        } else {
-          navbar.classList.remove("navbar-fixed");
-          mainContent.classList.remove("main-margin");
-        }
-      });
-    });
-    </script>
+    <script src="JavaScript.js"></script>
 </body>
 </html>

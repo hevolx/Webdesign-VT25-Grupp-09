@@ -1,10 +1,12 @@
-﻿/*
-    White-text: #FAFDFF
-    Black-text: #0A1016
-    Header/Nav: #111E29
-    Dark blue: #2F6874
-    Light blue: #829AA3
-*/
+﻿/* Color Theme */
+:root {
+    --white-text: #FAFDFF;
+    --black-text: #0A1016;
+    --header-nav: #111E29;
+    --dark-blue: #2F6874;
+    --light-blue: #829AA3;
+    --on-hover: #e0f0ff;
+}
 
 * {  
    margin: 0;  
@@ -12,404 +14,122 @@
    box-sizing: border-box;  
 }
 
-html, body {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+body {
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--black-text);
+    background-color: var(--light-blue);
+    min-block-size: 100vh;
+    min-block-size: 100dvh; /* Good for mobile devices. Dynamic viewport hight */
+
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout */
+    grid-template-rows: auto 1fr auto; /* Header, main, footer */
+    grid-template-areas:
+        'header'
+        'main'
+        'footer';
+    transition: grid-template-rows 0.5s ease;
 }
+
 
 /*#region HEADER*/
-header {
+.dashboard-header {
+    grid-area: header;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
     display: grid;
-    grid-template-rows: 80px 20px;
-    grid-template-columns: 100px 1fr 100px;
+    grid-template-columns: 1fr 2rem; /* Title on left, button on right */
     align-items: center;
-    justify-content: center; /* Centrer les éléments horizontalement */
-    background-color: #111E29;
-    color: #FAFDFF;
-/*    padding: 0.5em;*/
     position: relative;
-    width: 100%;
+    z-index: 10; /* Keep header above navbar */
 }
 
-.title {
-    grid-column-start: 2;
-/*    grid-column-end:;*/
-    /*grid-column-start:;*/
-    grid-row-start: 1;
-/*    justify-content: center;*/
-/*    align-items: center;*/
-    width: 100%;
-    text-align: center;
-    position: relative;
-}
-
-    #h1-container h1 {
-        text-align: center;
-        align-items: center;
-        font-size: 3.5vw;
+    .dashboard-header h1 {
+        transition: transform 0.5s ease; /* Smooth animation for h1 */
+        justify-self: start; /* Default: aligned to the left */
     }
 
-/* Arrow under the h1 */
-.arrow {
-    grid-column-start: 2;
-    grid-row-start: 2;
-    font-size: 2em;
-    color: #FAFDFF;
+body.nav-expanded .dashboard-header h1 {
+    transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
+}
+
+.dashboard-header button {
+    background-color: var(--white-text);
+    border: none;
+    border-radius: 50%;
     cursor: pointer;
-    text-align: center;
-    margin-bottom: 40px;
-    transition: transform 0.3s ease;
+    width: 2rem;
+    height: 2rem;
+    justify-self: end;
 }
-
-    .arrow.rotate {
-        transform: rotate(180deg);
-    }
+        .dashboard-header button:hover {
+            background-color: var(--on-hover); /* Slight color change on hover */
+            transform: scale(1.1); /* Slight scale-up effect */
+        }
 /*#endregion*/
 
-/*#region NAVIGATION BAR*/
-
-nav {
-    box-sizing: border-box;
-    border: 0 solid #2F6874;
-    margin-bottom: auto;
-    display: flex;
-    height: auto;
-    align-items: center;
-    justify-content: center;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    text-align: center;
-}
-
-    nav li {
-        background-color: #2F6874;
-    }
-
-.navbar-fixed {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-}
-.topnav a {
-    font-size: 16px;
-    color: black;
-}
-.main-margin {
-    margin-top: 50px;
-}
-
-#menu-toggle {
-    display: none;
-}
-
-.menu-icon {
-    display: block;
-    cursor: pointer;
+/*#region NAVBAR*/
+.dashboard-navbar {
     position: absolute;
-    top: 25px;
-    right: 10px;
-    text-align: center;
-    color: #FAFDFF;
-    font-size: 1.5em;
+    top: 0; /* Start at the top of the page */
+    left: 0;
+    width: 100%;
+    color: var(--white-text);
+    background-color: var(--dark-blue);
+    padding: 2rem;
+    transform: translateY(-100%); /* Hidden above the screen initially */
+    transition: transform 0.5s ease; /*Smooth transition */
+    z-index: 5;
+    height: calc(100vh - 4.5rem);
+    overflow-y: auto;
 }
-/*#endregion*/
 
-/*#region NAVIGATION LINKS */
+body.nav-expanded .dashboard-navbar {
+    transform: translateY(4.5rem); /* Slide down when expanded */
+}
 
-.nav-links {
+/*#region NAVBAR LIST*/
+.dashboard-navbar ul {
     list-style: none;
-    display: flex;
-    margin: 10px;
-    padding: 0px 18px 0px 18px;
-    border-radius: 40px;
-    background: #829AA3;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Skapar en snygg skugga */
 }
-
-    .nav-links li {
-        margin: 10px;
-        padding: 10px;
-        position: relative;
-        border-radius: 8px;
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
+    .dashboard-navbar li {
+        margin: 1rem 0;
     }
-        .nav-links li:hover {
-            background: #829AA3;
-            color: white;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); /* Skapar en snygg skugga */
+        .dashboard-navbar a {
+            color: var(--white-text);
+            text-decoration: none;
+            font-size: 1.2rem;
         }
+/*#endregion*/
 
-    .nav-links a {
-        text-decoration: none;
-        color: whitesmoke;
-        font-size: 2em;
-    }
-
-    /* Animation for nav-links border */
-    @keyframes slideDown {
-        from {
-            transform: translateY(-100%);
-        }
-
-        to {
-            transform: translateY(0);
-        }
-    }
-
-    .nav-links.animate {
-        animation: slideDown 0.5s forwards;
-    }
-
-.dropdown {
-    position: relative;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #33c15b;
-    max-width: 10em;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-
-    .dropdown-content li {
-        text-align: left;
-        padding: 8px 12px;
-    }
-
-        .dropdown-content li a {
-            color: white;
-            font-size: 1em;
-        }
-
-            .dropdown-content li a:hover {
-                background-color: #034b1e;
-            }
-
-.dropdown:hover .dropdown-content {
-    display: block;
-}
 /*#endregion*/
 
 /*#region MAIN*/
-main {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 20px;
-    justify-items: center;
-    align-items: center;
-    background-color: #829AA3;
-    padding: 2em;
+.dashboard-main {
+    grid-area: main;
+    padding: 1.25rem;
+    transition: opacity 0.3s ease; /* Optional: fade out effect */
 }
 
-    main img {
-        width: 100%;
-        max-width: 450px;
-    }
-
-#main_image {
-    max-width: 450px;
-}
-
-.RecepieContainer {
-    display: contents; /* Use contents to make the children participate in the grid layout */
-}
-
-.recipe-card {
-    background: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
-    max-width: 250px; /* Sätter en maxbredd */
-    margin: 0 auto; /* Centrerar boxarna */
-}
-
-    .recipe-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-        border-radius: 8px;
-    }
-
-    .recipe-card h3 {
-        margin: 10px 0;
-    }
-
-    .recipe-card p {
-        font-size: 14px;
-        color: #666;
-    }
-
-.recipe-image:hover {
-    opacity: 0.7;
-    transform: scale(1.025);
-}
-
-.recipe-label:hover {
-    background-color: rgba(255, 204, 102, 1);
+body.nav-expanded .dashboard-main {
+    opacity: 0;
 }
 /*#endregion*/
 
 /*#region FOOTER*/
-footer h2 {
-    font-weight: bold;
-    font-size: 1.5em;
-}
-
-footer a {
-    color: whitesmoke;
-}
-
-footer {
-    background-color: #111E29;
-    color: white;
-    padding: 20px 0;
+.dashboard-footer {
+    grid-area: footer;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
     text-align: center;
+    transition: opacity 0.3s ease; /* Optional: fade out effect */
 }
 
-.footer-container {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
+body.nav-expanded .dashboard-footer {
+    opacity: 0;
 }
-
-.footer-section {
-    flex: 1;
-    min-width: 150px;
-}
-
-    .footer-section h3 {
-        margin-bottom: 15px;
-        font-size: 1.2em;
-    }
-
-    .footer-section ul {
-        list-style: none;
-        padding: 0;
-    }
-
-        .footer-section ul li {
-            margin: 5px 0;
-        }
-
-            .footer-section ul li a {
-                color: white;
-                text-decoration: none;
-                font-size: 1em;
-            }
-
-                .footer-section ul li a:hover {
-                    text-decoration: underline;
-                }
-
-.footer-bottom {
-    margin-top: 20px;
-    font-size: 0.9em;
-}
-
-    .footer-bottom a {
-        color: white;
-        text-decoration: none;
-        margin: 0 5px;
-    }
-
-        .footer-bottom a:hover {
-            text-decoration: underline;
-        }
 /*#endregion*/
-
-
-
-/*@media (max-width: 800px) {
-    #search-form {
-        display: none;
-    }
-
-    #search-form-title {
-        display: flex;
-        align-items: center;
-        padding: 0.25em;
-    }
-
-    .menu-icon {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        background-color: #33c15b;
-        position: relative;
-        width: 100%;
-        text-align: center;*/ /* Center text within the menu */
-    /*}
-
-        .nav-links li {
-            text-align: center;
-            padding: 0.5em;
-        }
-
-        .nav-links a {
-            font-size: 1em;
-        }*/
-
-    /* Show menu when checkbox is checked */
-    /*#menu-toggle:checked ~ .nav-links {
-        display: flex;
-    }
-
-    nav {
-        padding: 0;
-    }
-
-    .dropdown-content {
-        position: static;*/ /* Change to static to display below */
-        /*width: 100%;
-        display: none;*/ /* Hide by default */
-        /*text-align: center;*/ /* Center the dropdown items */
-        /*margin: auto;*/ /* Center the dropdown container */
-    /*}
-
-        .dropdown-content li {
-            text-align: center;
-            padding: 8px 12px;
-        }
-
-            .dropdown-content li a {
-                color: white;
-                font-size: 1em;
-            }
-
-                .dropdown-content li a:hover {
-                    background-color: #034b1e;
-                }
-
-    .dropdown:hover .dropdown-content {
-        display: block;*/ /* Show on hover */
-    /*}
-
-    main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .recipe-card {
-        width: 80%;*/ /* Ajuster la largeur à 80% de l'écran */
-        /*max-width: 250px;*/ /* Réduire la largeur maximale */
-        /*margin-bottom: 20px;
-    }
-
-    .RecepieContainer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-}*/
