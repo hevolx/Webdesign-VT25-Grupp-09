@@ -26,10 +26,20 @@ header {
     width: 100%;
 }
 
-header .logo {
+header #logo-link {
+    display: block;
+    height: 100%;
+    width: auto;
+    z-index: 1;
+}
+
+header #logo {
+    height: 100%;
+    width: auto;
+    display: block;
     position: absolute;
-    left: 0px;
-    height: 100%; /* Ajuster la hauteur de l'image du logo */
+    left: 0;
+    top: 0;
 }
 
 #h1-container {
@@ -94,17 +104,18 @@ nav {
     justify-content: center;
     align-items: center;
     padding: 0.5em;
+    height: 55px;
 }
 
 .navbar-fixed {
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 1000;
+    z-index: 1;
 }
 
 .main-margin {
-    margin-top: 50px;
+    margin-top: 55px;
 }
 
 #menu-toggle {
@@ -152,14 +163,20 @@ nav {
     display: none;
     position: absolute;
     background-color: #33c15b;
-    max-width: 10em;
+    width: auto;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
+    white-space: nowrap;
+    column-count: 3; /* Ajoutez cette ligne pour créer trois colonnes */
+    column-gap: 10px; /* Ajoutez cette ligne pour définir l'espace entre les colonnes */
+    left: 50%; /* Centre le dropdown par rapport à l'élément parent */
+    transform: translateX(-45%); /* Déplace le dropdown vers la gauche de 50% de sa propre largeur */
 }
 
 .dropdown-content li {
     text-align: left;
     padding: 8px 12px;
+    break-inside: avoid; /* Empêche la rupture des éléments entre les colonnes */
 }
 
 .dropdown-content li a {
@@ -173,68 +190,6 @@ nav {
 
 .dropdown:hover .dropdown-content {
     display: block;
-}
-
-/* MAIN */
-
-main {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 20px;
-    justify-items: center;
-    align-items: center;
-    background-color: #FFF2F2;
-    padding: 2em;
-}
-
-main img {
-    width: 100%;
-    max-width: 450px;
-}
-
-#main_image {
-    max-width: 450px;
-}
-
-.RecepieContainer {
-    display: contents; /* Use contents to make the children participate in the grid layout */
-}
-
-.recipe-card {
-    position: relative;
-    width: 25vw; /* Adjust the width as needed */
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.recipe-image {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.recipe-label {
-    position: relative;
-    background-color: rgba(255, 204, 102, 0.6); /* Yellowish background */
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 1em;
-    font-weight: bold;
-    text-transform: uppercase;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    text-align: center;
-}
-
-.recipe-image:hover {
-    opacity: 0.7;
-    transform: scale(1.025);
-}
-
-.recipe-label:hover {
-    background-color: rgba(255, 204, 102, 1);
 }
 
 /* FOOTER */
@@ -350,7 +305,10 @@ footer {
 
     .dropdown-content {
         position: static; /* Change to static to display below */
-        width: 100%;
+        column-count: 1;
+        left: 0;
+        transform: none;
+        width: 70%;
         display: none; /* Hide by default */
         text-align: center; /* Center the dropdown items */
         margin: auto; /* Center the dropdown container */
@@ -372,23 +330,5 @@ footer {
 
     .dropdown:hover .dropdown-content {
         display: block; /* Show on hover */
-    }
-
-    main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .recipe-card {
-        width: 80%; /* Ajuster la largeur à 80% de l'écran */
-        max-width: 250px; /* Réduire la largeur maximale */
-        margin-bottom: 20px;
-    }
-
-    .RecepieContainer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
     }
 }

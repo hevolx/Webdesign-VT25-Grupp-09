@@ -4,17 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="../main.css" rel="stylesheet" />
+    <link href="recipes.css" rel="stylesheet" />
     <link rel="icon" href="../img/logo.png" />
     <title>Spaghetti Recipe</title>
   </head>
 
   <body>
     <header id="top">
-      <img src="../img/logo.png" alt="Logo" class="logo" />
+      <a href="../index.html" id="logo-link">
+        <img src="../img/logo.png" alt="Logo" id="logo" />
+      </a>
       <div id="h1-container">
         <h1>StudentRecepies.com</h1>
+        <form id="search-form-title">
+          <input
+            type="text"
+            id="search-bar-title"
+            placeholder="Search for a recipe..."
+          />
+          <button type="submit">Search</button>
+        </form>
       </div>
+      <form id="search-form">
+        <input
+          type="text"
+          id="search-bar"
+          placeholder="Search for a recipe..."
+        />
+        <button type="submit">Search</button>
+      </form>
     </header>
+
     <nav class="navbar">
       <!-- Hidden checkbox to toggle menu -->
       <input type="checkbox" id="menu-toggle" />
@@ -25,13 +45,26 @@
 
       <!-- Navigation Links -->
       <ul class="nav-links">
-        <li><a href="#">Home</a></li>
+        <li><a href="../index.html">Home</a></li>
         <li class="dropdown">
           <a href="#">Recipes</a>
           <ul class="dropdown-content">
-            <li><a href="#">Popular</a></li>
-            <li><a href="#">Fast</a></li>
-            <li><a href="#">Vegetarian</a></li>
+            <li><a href="../categories_homepage/popular.html">Popular</a></li>
+            <li>
+              <a href="../categories_homepage/budget_friendly.html"
+                >Budget-Friendly</a
+              >
+            </li>
+            <li><a href="../categories_homepage/fast.html">Fast</a></li>
+            <li><a href="../categories_homepage/healthy.html">Healthy</a></li>
+            <li><a href="../categories_homepage/one_pot.html">One Pot</a></li>
+            <li>
+              <a href="../categories_homepage/vegetarian.html">Vegetarian</a>
+            </li>
+            <li>
+              <a href="../categories_homepage/meal_prep.html">Meal Prep</a>
+            </li>
+            <li><a href="../categories_homepage/other.html">Other</a></li>
           </ul>
         </li>
         <li><a href="#">About</a></li>
@@ -52,7 +85,7 @@
         <li>4 tbsp olive oil</li>
         <li>1 tbsp red pepper flakes (optional)</li>
         <li>Parsley (optional)</li>
-        <li>Parmean cheese (optional)</li>
+        <li>Parmesan cheese (optional)</li>
       </ul>
       <h2>Instructions</h2>
       <ol>
@@ -84,6 +117,37 @@
           desired.
         </li>
       </ol>
+
+      <h2>You might like these too</h2>
+      <div class="suggestions">
+        <div class="recipe-card">
+          <img
+            src="../img/blueberry_pancake_recipe.avif"
+            alt="Blueberry Pancakes"
+          />
+          <h2>Easy Blueberry Pancakes</h2>
+          <p>12 pancakes</p>
+          <p>30 mins</p>
+        </div>
+        <div class="recipe-card">
+          <img src="smoothie.jpg" alt="Smoothie vert santé" />
+          <h2>Healthy Green Smoothie</h2>
+          <p>1 portion</p>
+          <p>5 mins</p>
+        </div>
+        <div class="recipe-card">
+          <img src="latte.jpg" alt="Latte glacé maison" />
+          <h2>Iced Latte at Home</h2>
+          <p>1 verre</p>
+          <p>2 mins</p>
+        </div>
+        <div class="recipe-card">
+          <img src="hummus.jpg" alt="Houmous fait maison" />
+          <h2>Smoothie-Maker Homemade Hummus</h2>
+          <p>Remplit un petit bol</p>
+          <p>10 mins</p>
+        </div>
+      </div>
     </main>
 
     <footer>
@@ -126,10 +190,10 @@
       document.addEventListener("DOMContentLoaded", function () {
         const navbar = document.querySelector(".navbar");
         const mainContent = document.querySelector("main");
-        const scrollThreshold = 138;
+        const scrollThreshold = 80.8;
 
         window.addEventListener("scroll", function () {
-          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 650)) {
+          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 800)) {
             navbar.classList.add("navbar-fixed");
             mainContent.classList.add("main-margin");
           } else {
