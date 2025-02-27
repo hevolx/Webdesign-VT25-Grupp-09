@@ -1,4 +1,12 @@
-﻿* {  
+﻿/*
+    White-text: #FAFDFF
+    Black-text: #0A1016
+    Header/Nav: #111E29
+    Dark blue: #2F6874
+    Light blue: #829AA3
+*/
+
+* {  
    margin: 0;  
    padding: 0;  
    box-sizing: border-box;  
@@ -11,44 +19,60 @@ html, body {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
-/* HEADER */
-
+/*#region HEADER*/
 header {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-rows: 80px 20px;
+    grid-template-columns: 100px 1fr 100px;
     align-items: center;
     justify-content: center; /* Centrer les éléments horizontalement */
-    background-color: #262B27;
-    color: #FFF2F2;
-    padding: 0.5em;
+    background-color: #111E29;
+    color: #FAFDFF;
+/*    padding: 0.5em;*/
     position: relative;
     width: 100%;
 }
 
-#h1-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
+.title {
+    grid-column-start: 2;
+/*    grid-column-end:;*/
+    /*grid-column-start:;*/
+    grid-row-start: 1;
+/*    justify-content: center;*/
+/*    align-items: center;*/
     width: 100%;
     text-align: center;
     position: relative;
 }
 
     #h1-container h1 {
-        flex: 1;
         text-align: center;
         align-items: center;
         font-size: 3.5vw;
     }
 
-/* NAVIGATION BAR */
+/* Arrow under the h1 */
+.arrow {
+    grid-column-start: 2;
+    grid-row-start: 2;
+    font-size: 2em;
+    color: #FAFDFF;
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 40px;
+    transition: transform 0.3s ease;
+}
+
+    .arrow.rotate {
+        transform: rotate(180deg);
+    }
+/*#endregion*/
+
+/*#region NAVIGATION BAR*/
 
 nav {
-    background-color: #EFF0DE;
     box-sizing: border-box;
-    border: 0 solid #e5e7eb;
+    border: 0 solid #2F6874;
     margin-bottom: auto;
     display: flex;
     height: auto;
@@ -57,23 +81,12 @@ nav {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
     text-align: center;
-    /*background-color: #4a5dbb;  Mörkblå bakgrund 
-    color: white;  Vit text 
-    display: flex;
-    justify-content: space-between;  Loggan till vänster, texten till höger 
-    padding: 20px;
-    width: 100%;
-    text-align: center;
-    position: sticky;
-    background: #fff;
-    justify-content: center;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);  Skapar en snygg skugga 
-    /*    border-bottom: 1px solid #e8e7e5;*/
 }
 
     nav li {
-        background-color: white;
+        background-color: #2F6874;
     }
+
 .navbar-fixed {
     position: fixed;
     top: 0;
@@ -96,13 +109,15 @@ nav {
     display: block;
     cursor: pointer;
     position: absolute;
-    top: 10px;
+    top: 25px;
     right: 10px;
-    color: antiquewhite;
+    text-align: center;
+    color: #FAFDFF;
     font-size: 1.5em;
 }
+/*#endregion*/
 
-/* Navigation Links */
+/*#region NAVIGATION LINKS */
 
 .nav-links {
     list-style: none;
@@ -110,8 +125,8 @@ nav {
     margin: 10px;
     padding: 0px 18px 0px 18px;
     border-radius: 40px;
-    background: #FFF2F2;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
+    background: #829AA3;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Skapar en snygg skugga */
 }
 
     .nav-links li {
@@ -122,18 +137,31 @@ nav {
         box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Skapar en snygg skugga */
     }
         .nav-links li:hover {
-            background: #EFF0DE;
+            background: #829AA3;
+            color: white;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); /* Skapar en snygg skugga */
         }
 
     .nav-links a {
         text-decoration: none;
-        color: black;
+        color: whitesmoke;
         font-size: 2em;
     }
 
-        .nav-links a:hover {
-            text-decoration: underline;
+    /* Animation for nav-links border */
+    @keyframes slideDown {
+        from {
+            transform: translateY(-100%);
         }
+
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    .nav-links.animate {
+        animation: slideDown 0.5s forwards;
+    }
 
 .dropdown {
     position: relative;
@@ -165,9 +193,9 @@ nav {
 .dropdown:hover .dropdown-content {
     display: block;
 }
+/*#endregion*/
 
-/* MAIN */
-
+/*#region MAIN*/
 main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -175,7 +203,7 @@ main {
     gap: 20px;
     justify-items: center;
     align-items: center;
-    background-color: #EFF0DE;
+    background-color: #829AA3;
     padding: 2em;
 }
 
@@ -226,9 +254,9 @@ main {
 .recipe-label:hover {
     background-color: rgba(255, 204, 102, 1);
 }
+/*#endregion*/
 
-/* FOOTER */
-
+/*#region FOOTER*/
 footer h2 {
     font-weight: bold;
     font-size: 1.5em;
@@ -239,7 +267,7 @@ footer a {
 }
 
 footer {
-    background-color: #262B27;
+    background-color: #111E29;
     color: white;
     padding: 20px 0;
     text-align: center;
@@ -295,6 +323,9 @@ footer {
         .footer-bottom a:hover {
             text-decoration: underline;
         }
+/*#endregion*/
+
+
 
 /*@media (max-width: 800px) {
     #search-form {
