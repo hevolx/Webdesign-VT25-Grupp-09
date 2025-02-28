@@ -20,11 +20,18 @@ main img {
 }
 
 main h2 {
-    padding: 1em;
+    margin-left: 1em;
+    margin-bottom: 1em;
+}
+
+main h3 {
+    margin-left: 1.5em;
+    margin-bottom: 1em;
 }
 
 main ol, ul {
-    margin-left: 3em;
+    margin-left: 3.5em;
+    margin-bottom: 1.5em;
 }
 
 main ol li, ul li {
