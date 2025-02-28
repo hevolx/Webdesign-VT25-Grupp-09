@@ -48,12 +48,17 @@ body {
 }
 
     .dashboard-header h1 {
-        transition: transform 0.5s ease; /* Smooth animation for h1 */
+        transition: transform 0.75s ease; /* Smooth animation for h1 */
         justify-self: start; /* Default: aligned to the left */
     }
 
 body.nav-expanded .dashboard-header h1 {
     transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
+}
+
+/*new*/
+body.nav-closing .dashboard-header h1 {
+    transform: translateX(0); /* Back to left */
 }
 
 .dashboard-header button {
@@ -86,8 +91,6 @@ body.nav-expanded .dashboard-header h1 {
     height: calc(100vh - 4.5rem);
     overflow-y: auto;
     display: flex; /* Added to center content */
-    /*justify-content: center;*/ /* Center horizontally */
-
     flex-direction: column; /* Stack the two <ul> elements vertically */
     align-items: center; /* Center horizontally */
 }
@@ -96,6 +99,9 @@ body.nav-expanded .dashboard-navbar {
     transform: translateY(4.5rem); /* Slide down when expanded */
 }
 
+body.nav-closing .dashboard-navbar {
+    transform: translateY(-100%); /* Hidden */
+}
 /*#region NAVBAR LIST*/
 .dashboard-navbar .nav-links {
     list-style: none;
@@ -107,7 +113,6 @@ body.nav-expanded .dashboard-navbar {
     text-align: left;
     position: relative; /* For dot positioning */
     padding-left: 2.5rem; /* Space for the dot */
-
     transition: all 0.3s ease; /* Smooth transition for any changes */
 }
     /*Style for the dot*/

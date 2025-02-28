@@ -16,13 +16,15 @@ document.addEventListener('DOMContentLoaded', () => {
             e.currentTarget.classList.add('active');
         });
     });
-
-    // Optional: Set active based on current URL
-    const currentPath = window.location.hash;
-    navLinks.forEach(link => {
-        const href = link.querySelector('a').getAttribute('href');
-        if (href === currentPath) {
-            link.classList.add('active');
-        }
-    });
 });
+
+function handleClick(e) {
+    // Fallback for browsers that don't support this API:
+    if (!document.startViewTransition) {
+        updateTheDOMSomehow();
+        return;
+    }
+
+    // With a View Transition:
+    document.startViewTransition(() => updateTheDOMSomehow());
+}
