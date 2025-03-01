@@ -8,50 +8,92 @@
     <title></title>
 </head>
 <body>
-    <header class="dashboard-header">
-        <h1>Studentrecipe</h1>
-        <button type="button" id="resize">&#9776;</button>
-    </header>
-    <nav class="dashboard-navbar">
-        <ul class="nav-links">
-            <li>
-                <a href="index.html">Home</a>
-            </li>
-            <li class="active">
-                <a href="recipe.html">Recipes</a>
-            </li>
-            <li>
-                <a href="contact.html">Contact</a>
-            </li>
-        </ul>
-        <ul class="social-media">
-            <li class="instagram">
-                <a href="https://www.instagram.com/">
-                    <img src="images/instagram_icon.svg" alt="Instagram" />
-                </a>
-            </li>
-            <li class="facebook">
-                <a href="https://www.facebook.com/">
-                    <img src="images/facebook_icon.svg" alt="Facebook" />
-                </a>
-            </li>
-            <li class="youtube">
-                <a href="https://www.youtube.com/">
-                    <img src="images/youtube_icon.svg" alt="Youtube" />
-                </a>
-            </li>
-        </ul>
-    </nav>
+    <?php $IPATH = $_SERVER["DOCUMENT_ROOT"]."/assets/php/"; include($IPATH."headernav.html"); ?>
     <main class="dashboard-main">
         This is recipes
+        <section class="mosaic mosaic-layout-2">
+            <div class="mosaic-block">
+                <img class="recipe-background" src="images/recipes/carbonara.jpg" />
+                <div class="mosaic-block-header">
+                    <img src="images/heart-deactive.png" />
+                    <h3>Carbonara</h3>
+                    <h5>30 min</h5>
+                </div>
+                <div class="expense-level">
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                </div>
+            </div>
+
+            <div class="mosaic-block">
+                <img class="recipe-background" src="images/recipes/lasagne.jpg" />
+                <div class="mosaic-block-header">
+                    <img src="images/heart-deactive.png" />
+                    <h3>Lasagne</h3>
+                    <h5>60 min</h5>
+                </div>
+                <div class="expense-level">
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                </div>
+            </div>
+
+            <div class="mosaic-block">
+                <img class="recipe-background" src="images/recipes/spaghetti-bolognese.jpg" />
+                <div class="mosaic-block-header">
+                    <img src="images/heart-deactive.png" />
+                    <h3>Spaghetti bolognese</h3>
+                    <h5>40 min</h5>
+                </div>
+                <div class="expense-level">
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                </div>
+            </div>
+
+            <div class="mosaic-block">
+                <img class="recipe-background" src="images/recipes/beef-stew.jpg" />
+                <div class="mosaic-block-header">
+                    <img src="images/heart-deactive.png" />
+                    <h3>Beef stew</h3>
+                    <h5>40 min</h5>
+                </div>
+                <div class="expense-level">
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                </div>
+            </div>
+
+            <div class="mosaic-block">
+                <img class="recipe-background" src="images/recipes/pasta-salad.jpg" />
+                <div class="mosaic-block-header">
+                    <img src="images/heart-deactive.png" />
+                    <h3>Pasta salad</h3>
+                    <h5>20 min</h5>
+                </div>
+                <div class="expense-level">
+                    <img class="dollar-active" src="images/dollar-active.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                    <img class="dollar-deactive" src="images/dollar-deactive.png" />
+                </div>
+            </div>
+        </section>
     </main>
-    <section class="mosaic layout-1">
-    </section>
-    <footer class="dashboard-footer">
-        <div class="copyright">
-            <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
-        </div>
-    </footer>
+    <?php include($IPATH."footer.html"); ?>
     <script src="JavaScript.js"></script>
 </body>
 </html>

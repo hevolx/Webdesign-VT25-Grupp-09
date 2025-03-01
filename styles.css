@@ -42,9 +42,12 @@ body {
     display: grid;
     grid-template-columns: 1fr 2rem; /* Title on left, button on right */
     align-items: center;
-    position: relative;
-    z-index: 10; /* Keep header above navbar */
+    position: fixed; /* relative before */
+    z-index: 100;  /* Keep header above navbar */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
+    overflow: hidden;
+    top: 0;
+    width: 100%; /* Ensures it spans the full width */
 }
 
     .dashboard-header h1 {
@@ -56,7 +59,6 @@ body.nav-expanded .dashboard-header h1 {
     transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
 }
 
-/*new*/
 body.nav-closing .dashboard-header h1 {
     transform: translateX(0); /* Back to left */
 }
@@ -78,8 +80,8 @@ body.nav-closing .dashboard-header h1 {
 
 /*#region NAVBAR*/
 .dashboard-navbar {
-    position: absolute;
-    top: 0; /* Start at the top of the page */
+    position: fixed; /*absolute before*/
+    top: 4.5rem; /*0 before */ /* Start at the top of the page */
     left: 0;
     width: 100%;
     color: var(--white-text);
@@ -89,19 +91,20 @@ body.nav-closing .dashboard-header h1 {
     transition: transform 0.75s ease; /*Smooth transition */
     z-index: 5;
     height: calc(100vh - 4.5rem);
-    overflow-y: auto;
+    overflow-y: hidden; /* auto before */ /* Prevents scrolling */
     display: flex; /* Added to center content */
     flex-direction: column; /* Stack the two <ul> elements vertically */
     align-items: center; /* Center horizontally */
 }
 
 body.nav-expanded .dashboard-navbar {
-    transform: translateY(4.5rem); /* Slide down when expanded */
+    transform: translateY(0); /*4.5rem before*/ /* Slide down when expanded */
 }
 
 body.nav-closing .dashboard-navbar {
-    transform: translateY(-100%); /* Hidden */
+    transform: translateY(-100%);  /* Hidden */
 }
+
 /*#region NAVBAR LIST*/
 .dashboard-navbar .nav-links {
     list-style: none;
@@ -115,7 +118,7 @@ body.nav-closing .dashboard-navbar {
     padding-left: 2.5rem; /* Space for the dot */
     transition: all 0.3s ease; /* Smooth transition for any changes */
 }
-    /*Style for the dot*/
+/*Style for the dot*/
 .dashboard-navbar .nav-links li::before {
     content: '•'; /* Dot character */
     position: absolute;
@@ -127,14 +130,14 @@ body.nav-closing .dashboard-navbar {
     transition: all 0.5s ease;
 }
 
-    /* Hover state */
+/* Hover state */
 .dashboard-navbar .nav-links li:hover::before {
     opacity: 1;
     left: 0;
     transition: all 0.75s ease;
 }
 
-    /* Static dot for active state */
+/* Static dot for active state */
 .dashboard-navbar .nav-links li.active::before {
     opacity: 1; /* Always visible for active item */
     left: 0; /* Stay on left for active item */
@@ -195,13 +198,199 @@ body.nav-closing .dashboard-navbar {
 /*#region MAIN*/
 .dashboard-main {
     grid-area: main;
+    width: 100%;
+    margin-top: 100px;
+/*    margin: auto;*/
     padding: 1.25rem;
-    transition: opacity 0.3s ease; /* Optional: fade out effect */
+    transition: opacity 0.5s ease; /* Smooth fade effect */
 }
 
-body.nav-expanded .dashboard-main {
-    opacity: 0;
+.dashboard-main img {
+    max-width: 100%;
 }
+
+    body.nav-expanded .dashboard-main {
+        opacity: 0;
+    }
+
+.mosaic {
+    display: grid;
+    gap: 1rem;
+    max-width: 1200px; /* Add a max-width to prevent excessive stretching */
+    margin: 0 auto; /* Center the grid */
+}
+
+.mosaic-block {
+    /*position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 400px;
+    min-width: 300px;
+    display: inline-block;*/ /* Keeps mosaic blocks side by side if multiple exist */
+
+    position: relative;
+    display: grid;
+    border-radius: 4px;
+    grid-template-columns: 1fr auto; /* Left column for text, right for heart */
+    grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
+    min-width: 300px; /* Adjust as needed */
+    min-height: 400px; /* Adjust as needed */
+    overflow: hidden;
+    cursor: pointer; /* Indicates it's clickable */
+}
+
+    /* Main recipe image */
+    .mosaic-block > img:first-child { /* Targets the recipe image */
+        grid-column: 1 / -1; /* Spans all columns */
+        grid-row: 1 / -1; /* Spans all rows */
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+        display: block;
+        z-index: 1; /* Keeps it behind other content */
+    }
+
+    /*.mosaic-block > img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        object-fit: cover;
+
+        display: block;*/ /* Ensures it takes up space */
+    /*}*/
+
+    .mosaic-block:hover .recipe-background {
+        transform: scale(1.05); /* Add this line for compatibility */
+    }
+
+/*    .mosaic-block h3 {
+        position: relative;
+        padding: 1.5rem;
+        font-size: 1.3125rem;
+        font-weight: 500;
+        color: var(--white-text);
+        background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
+        user-select: none;
+    }*/
+
+.mosaic-layout-2 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/*.expense-level {
+    position: absolute;
+    bottom: 10px;*/ /* Distance from bottom */
+    /*right: 10px;*/ /* Distance from right */
+    /*display: flex;*/ /* Horizontal alignment */
+    /*gap: 5px;*/ /* Space between icons */
+
+    /*z-index: 10;*/ /* Ensures icons appear above the main image */
+/*}*/
+
+/* Expense level */
+.expense-level {
+    grid-column: 1 / -1; /* Spans all columns */
+    grid-row: 4; /* Bottom row */
+    display: flex;
+    gap: 5px;
+    justify-self: end; /* Aligns to right */
+    padding: 10px; /* Consistent spacing from edges */
+    z-index: 10;
+}
+
+.dollar-active,
+.dollar-deactive {
+    width: 30px; /* Adjust size as needed */
+    height: 30px;
+    display: block;
+    object-fit: contain; /* Maintains aspect ratio */
+}
+
+/* Heart icon */
+.mosaic-block > img:not(:first-child) { /* Targets heart image */
+    grid-column: 2; /* Right column */
+    grid-row: 1 / span 2; /* Spans title and time rows */
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    padding: 10px; /* Spacing from top-right corner */
+    z-index: 10;
+}
+
+/* Title */
+.mosaic-block h3 {
+    grid-column: 1; /* Left column */
+    grid-row: 1; /* Top row */
+    margin: 0;
+    padding: 10px; /* Consistent spacing */
+    color: white;
+    z-index: 10;
+}
+
+/* Time */
+.mosaic-block h5 {
+    grid-column: 1; /* Left column */
+    grid-row: 2; /* Second row */
+    margin: 0;
+    padding: 0 10px 10px 10px; /* Spacing below time */
+    color: white;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.mosaic-block-header {
+    position: absolute; /* Position it over the image */
+    top: 0; /* Aligns it to the top of the parent container (recipe image) */
+    left: 0; /* Aligns it to the left of the parent container */
+    right: 0; /* Ensures it stretches across the full width */
+    font-size: 1.3125rem;
+    font-weight: 500;
+    color: var(--white-text);
+    background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
+    user-select: none;
+    display: grid;
+    grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
+    grid-template-rows: 40px auto; /* Two rows for title and time */
+    align-items: start; /* Aligns content to top */
+    z-index: 10;
+}
+
+    /* Heart icon */
+    .mosaic-block-header img {
+        grid-column: 2; /* Places heart in second column */
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        margin-right: 10px;
+        align-self: end; /* Moves the heart to the bottom of the row */
+        justify-self: end; /* Aligns to right within its grid cell */
+    }
+
+        /* Active state when clicked */
+        .mosaic-block-header img.active {
+            content: url('images/heart-active.png'); /* Replace with white version */
+        }
+
+    /* Title */
+    .mosaic-block-header h3 {
+        grid-column: 1; /* First column */
+        grid-row: 1; /* First row */
+        margin: 0;
+        color: white;
+    }
+
+    /* Time */
+    .mosaic-block-header h5 {
+        grid-column: 1; /* First column */
+        grid-row: 2; /* Second row */
+        margin: 5px 0 0 0; /* Small top margin for spacing */
+        color: white;
+        font-size: 14px;
+    }
+
+
 /*#endregion*/
 
 /*#region FOOTER*/

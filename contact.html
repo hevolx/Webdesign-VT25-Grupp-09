@@ -8,50 +8,13 @@
     <title></title>
 </head>
 <body>
-    <header class="dashboard-header">
-        <h1>Studentrecipe</h1>
-        <button type="button" id="resize">&#9776;</button>
-    </header>
-    <nav class="dashboard-navbar">
-        <ul class="nav-links">
-            <li>
-                <a href="index.html">Home</a>
-            </li>
-            <li>
-                <a href="recipe.html">Recipes</a>
-            </li>
-            <li class="active">
-                <a href="contact.html">Contact</a>
-            </li>
-        </ul>
-        <ul class="social-media">
-            <li class="instagram">
-                <a href="https://www.instagram.com/">
-                    <img src="images/instagram_icon.svg" alt="Instagram" />
-                </a>
-            </li>
-            <li class="facebook">
-                <a href="https://www.facebook.com/">
-                    <img src="images/facebook_icon.svg" alt="Facebook" />
-                </a>
-            </li>
-            <li class="youtube">
-                <a href="https://www.youtube.com/">
-                    <img src="images/youtube_icon.svg" alt="Youtube" />
-                </a>
-            </li>
-        </ul>
-    </nav>
+    <?php $IPATH = $_SERVER["DOCUMENT_ROOT"]."/assets/php/"; include($IPATH."headernav.html"); ?>
     <main class="dashboard-main">
         This is contact
     </main>
     <section class="mosaic layout-1">
     </section>
-    <footer class="dashboard-footer">
-        <div class="copyright">
-            <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
-        </div>
-    </footer>
+    <?php include($IPATH."footer.html"); ?>
     <script src="JavaScript.js"></script>
 </body>
 </html>

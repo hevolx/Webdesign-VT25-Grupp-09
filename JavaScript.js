@@ -28,3 +28,17 @@ function handleClick(e) {
     // With a View Transition:
     document.startViewTransition(() => updateTheDOMSomehow());
 }
+
+// Wait for the DOM to load
+document.addEventListener('DOMContentLoaded', () => {
+    // Get the heart icon
+    const heartIcons = document.querySelectorAll('.mosaic-block-header img');
+    heartIcons.forEach(icon => {
+
+        // Add click event listener
+        icon.addEventListener('click', () => {
+            // Toggle the 'active' class
+            icon.classList.toggle('active');
+        });
+    });
+});
