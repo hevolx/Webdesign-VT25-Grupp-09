@@ -1,0 +1,43 @@
+.recipe-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10vw;
+    padding: 20px;
+}
+
+.recipe-container a {
+    text-decoration: none;
+}
+
+.recipe-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 20vw;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+    text-decoration: underline;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: auto;
+}
+
+.recipe-card h2 {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.recipe-card p {
+    font-size: 0.9em;
+    color: #555;
+    margin: 5px 0;
+}

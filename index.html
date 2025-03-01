@@ -4,13 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="main.css" rel="stylesheet" />
+    <link href="homepage.css" rel="stylesheet" />
     <link rel="icon" href="img/logo.png" />
     <title>Student Recipies</title>
   </head>
 
   <body>
     <header id="top">
-      <img src="img/logo.png" alt="Logo" class="logo" />
+      <a href="index.html" id="logo-link">
+        <img src="img/logo.png" alt="Logo" id="logo" />
+      </a>
       <div id="h1-container">
         <h1>StudentRecepies.com</h1>
         <form id="search-form-title">
@@ -46,11 +49,23 @@
         <li class="dropdown">
           <a href="#">Recipes</a>
           <ul class="dropdown-content">
-            <li><a href="#">Popular</a></li>
-            <li><a href="#">Fast</a></li>
-            <li><a href="#">Vegetarian</a></li>
+            <li><a href="categories_homepage/popular.html">Popular</a></li>
+            <li>
+              <a href="categories_homepage/budget_friendly.html"
+                >Budget-Friendly</a
+              >
+            </li>
+            <li><a href="categories_homepage/fast.html">Fast</a></li>
+            <li><a href="categories_homepage/healthy.html">Healthy</a></li>
+            <li><a href="categories_homepage/one_pot.html">One Pot</a></li>
+            <li>
+              <a href="categories_homepage/vegetarian.html">Vegetarian</a>
+            </li>
+            <li><a href="categories_homepage/meal_prep.html">Meal Prep</a></li>
+            <li><a href="categories_homepage/other.html">Other</a></li>
           </ul>
         </li>
+        <li><a href="#">Favorites</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
@@ -59,77 +74,113 @@
     <main>
       <div class="RecepieContainer">
         <div class="recipe-card">
-          <img
-            src="img/spaghetti.avif"
-            alt="Spaghetti recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">POPULAR</div>
+          <a href="categories_homepage/popular.html">
+            <img
+              src="img/spaghetti.avif"
+              alt="Spaghetti recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/popular.html"
+            ><div class="recipe-label">POPULAR</div></a
+          >
         </div>
 
         <div class="recipe-card">
-          <img
-            src="img/potatoes_recipe.avif"
-            alt="Potatoes recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">BUDGET-FRIENDLY</div>
+          <a href="categories_homepage/budget_friendly.html">
+            <img
+              src="img/potatoes_recipe.avif"
+              alt="Potatoes recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/budget_friendly.html"
+            ><div class="recipe-label">BUDGET-FRIENDLY</div></a
+          >
         </div>
 
         <div class="recipe-card">
-          <img
-            src="img/pesto_pasta_recipe.avif"
-            alt="Pesto Pasta recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">FAST</div>
+          <a href="categories_homepage/fast.html">
+            <img
+              src="img/pesto_pasta_recipe.avif"
+              alt="Pesto Pasta recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/fast.html"
+            ><div class="recipe-label">FAST</div></a
+          >
         </div>
 
         <div class="recipe-card">
-          <img
-            src="img/healthy_recipe.avif"
-            alt="Healthy recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">HEALTHY</div>
+          <a href="categories_homepage/healthy.html">
+            <img
+              src="img/healthy_recipe.avif"
+              alt="Healthy recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/healthy.html"
+            ><div class="recipe-label">HEALTHY</div></a
+          >
         </div>
 
-        <img id="main_image" src="img/happy_student.jpg" alt="Happy student cooking" />
+        <img
+          id="main_image"
+          src="img/happy_student.jpg"
+          alt="Happy student cooking"
+        />
 
         <div class="recipe-card">
-          <img
-            src="img/chili_con_carne_recipe.avif"
-            alt="Chili Con Carne recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">ONE POT</div>
-        </div>
-
-        <div class="recipe-card">
-          <img
-            src="img/quinoa_salad_recipe.avif"
-            alt="Quinoa Salad recipe"
-            class="recipe-image"
-          />
-          <div class="recipe-label">VEGETARIAN</div>
-        </div>
-
-        <div class="recipe-card">
-          <img
-            src="img/meal_prep_recipe.avif"
-            alt="Meal Prep"
-            class="recipe-image"
-          />
-          <div class="recipe-label">MEAL PREP</div>
+          <a href="categories_homepage/one_pot.html">
+            <img
+              src="img/chili_con_carne_recipe.avif"
+              alt="Chili Con Carne recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/one_pot.html"
+            ><div class="recipe-label">ONE POT</div></a
+          >
         </div>
 
         <div class="recipe-card">
-          <img
-            src="img/blueberry_pancake_recipe.avif"
-            alt="Blueberry Pancake"
-            class="recipe-image"
-          />
-          <div class="recipe-label">OTHER</div>
+          <a href="categories_homepage/vegetarian.html">
+            <img
+              src="img/quinoa_salad_recipe.avif"
+              alt="Quinoa Salad recipe"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/vegetarian.html"
+            ><div class="recipe-label">VEGETARIAN</div></a
+          >
+        </div>
+
+        <div class="recipe-card">
+          <a href="categories_homepage/meal_prep.html">
+            <img
+              src="img/meal_prep_recipe.avif"
+              alt="Meal Prep"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/meal_prep.html"
+            ><div class="recipe-label">MEAL PREP</div></a
+          >
+        </div>
+
+        <div class="recipe-card">
+          <a href="categories_homepage/other.html">
+            <img
+              src="img/blueberry_pancake_recipe.avif"
+              alt="Blueberry Pancake"
+              class="recipe-image"
+            />
+          </a>
+          <a href="categories_homepage/other.html"
+            ><div class="recipe-label">OTHER</div></a
+          >
         </div>
       </div>
     </main>
