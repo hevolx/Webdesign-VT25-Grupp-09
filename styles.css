@@ -313,7 +313,6 @@ body.nav-closing .dashboard-navbar {
     font-weight: 500;
     color: var(--white-text);
     background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
-    user-select: none;
     display: grid;
     grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
     grid-template-rows: 40px auto; /* Two rows for title and time */

@@ -1,8 +1,11 @@
-﻿const resizeBtn = document.getElementById('resize');
+﻿document.addEventListener('DOMContentLoaded', () => {
+    const resizeBtn = document.getElementById('resize');
 
-resizeBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    document.body.classList.toggle('nav-expanded');
+
+    resizeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.body.classList.toggle('nav-expanded');
+    });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,16 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-function handleClick(e) {
-    // Fallback for browsers that don't support this API:
-    if (!document.startViewTransition) {
-        updateTheDOMSomehow();
-        return;
-    }
-
-    // With a View Transition:
-    document.startViewTransition(() => updateTheDOMSomehow());
-}
 
 // Wait for the DOM to load
 document.addEventListener('DOMContentLoaded', () => {
@@ -42,3 +35,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
