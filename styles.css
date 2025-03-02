@@ -200,7 +200,6 @@ body.nav-closing .dashboard-navbar {
     grid-area: main;
     width: 100%;
     margin-top: 100px;
-/*    margin: auto;*/
     padding: 1.25rem;
     transition: opacity 0.5s ease; /* Smooth fade effect */
 }
@@ -221,13 +220,6 @@ body.nav-closing .dashboard-navbar {
 }
 
 .mosaic-block {
-    /*position: relative;
-    border-radius: 4px;
-    overflow: hidden;
-    min-height: 400px;
-    min-width: 300px;
-    display: inline-block;*/ /* Keeps mosaic blocks side by side if multiple exist */
-
     position: relative;
     display: grid;
     border-radius: 4px;
@@ -237,6 +229,8 @@ body.nav-closing .dashboard-navbar {
     min-height: 400px; /* Adjust as needed */
     overflow: hidden;
     cursor: pointer; /* Indicates it's clickable */
+
+    text-decoration: none;
 }
 
     /* Main recipe image */
@@ -251,43 +245,13 @@ body.nav-closing .dashboard-navbar {
         z-index: 1; /* Keeps it behind other content */
     }
 
-    /*.mosaic-block > img {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        transition: transform 0.5s;
-        object-fit: cover;
-
-        display: block;*/ /* Ensures it takes up space */
-    /*}*/
-
     .mosaic-block:hover .recipe-background {
         transform: scale(1.05); /* Add this line for compatibility */
     }
 
-/*    .mosaic-block h3 {
-        position: relative;
-        padding: 1.5rem;
-        font-size: 1.3125rem;
-        font-weight: 500;
-        color: var(--white-text);
-        background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
-        user-select: none;
-    }*/
-
 .mosaic-layout-2 {
     grid-template-columns: 1fr 1fr 1fr;
 }
-
-/*.expense-level {
-    position: absolute;
-    bottom: 10px;*/ /* Distance from bottom */
-    /*right: 10px;*/ /* Distance from right */
-    /*display: flex;*/ /* Horizontal alignment */
-    /*gap: 5px;*/ /* Space between icons */
-
-    /*z-index: 10;*/ /* Ensures icons appear above the main image */
-/*}*/
 
 /* Expense level */
 .expense-level {
