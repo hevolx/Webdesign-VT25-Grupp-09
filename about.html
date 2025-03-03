@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="main.css" rel="stylesheet" />
+    <link href="about.css" rel="stylesheet" />
+    <link rel="icon" href="img/logo.png" />
+    <title>Student Recipies</title>
+  </head>
+
+  <body>
+    <header id="top">
+      <a href="index.html" id="logo-link">
+        <img src="img/logo.png" alt="Logo" id="logo" />
+      </a>
+      <div id="h1-container">
+        <h1>StudentRecepies.com</h1>
+        <form id="search-form-title">
+          <input
+            type="text"
+            id="search-bar-title"
+            placeholder="Search for a recipe..."
+          />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <form id="search-form">
+        <input
+          type="text"
+          id="search-bar"
+          placeholder="Search for a recipe..."
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <nav class="navbar">
+      <!-- Hidden checkbox to toggle menu -->
+      <input type="checkbox" id="menu-toggle" />
+
+      <!-- This line creates a clickable hamburger menu icon (☰) that controls a hidden checkbox (#menu-toggle)-->
+      <!-- Label acts as a clickable hamburger menu -->
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Recipes</a>
+          <ul class="dropdown-content">
+            <li><a href="categories_homepage/popular.html">Popular</a></li>
+            <li>
+              <a href="categories_homepage/budget_friendly.html"
+                >Budget-Friendly</a
+              >
+            </li>
+            <li><a href="categories_homepage/fast.html">Fast</a></li>
+            <li><a href="categories_homepage/healthy.html">Healthy</a></li>
+            <li><a href="categories_homepage/one_pot.html">One Pot</a></li>
+            <li>
+              <a href="categories_homepage/vegetarian.html">Vegetarian</a>
+            </li>
+            <li><a href="categories_homepage/meal_prep.html">Meal Prep</a></li>
+            <li><a href="categories_homepage/other.html">Other</a></li>
+          </ul>
+        </li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="container about-us">
+        <h1>About Us</h1>
+        <p>
+          Welcome to <strong>Student Recipes</strong>! We are a passionate team
+          of amateur cooks and students dedicated to making cooking accessible,
+          fun, and delicious for all students.
+        </p>
+
+        <h3>Our Mission</h3>
+        <p>
+          Our mission is to provide simple, budget-friendly, and tasty recipes
+          that fit perfectly with the student lifestyle. We understand that time
+          and budget can be limited, which is why we strive to create recipes
+          that are quick to prepare and don't require expensive or hard-to-find
+          ingredients.
+        </p>
+
+        <h3>Who We Are</h3>
+        <ul>
+          <li>
+            <strong> Students at the university of Borås (Sweden)</strong>, we
+            decided that our web development project would focus on a cooking
+            website for students.
+          </li>
+          <li>
+            <strong>Team Members </strong>: Gwendal, Love, Charlie, Sam, Habib,
+            James
+          </li>
+        </ul>
+
+        <h3>What We Offer</h3>
+        <ul>
+          <li>
+            <strong>Simple Recipes</strong>: Easy-to-follow recipes perfect for
+            cooking beginners.
+          </li>
+          <li>
+            <strong>Budget-Friendly Options</strong>: Meals that won't break
+            your budget.
+          </li>
+          <li>
+            <strong>Tips and Tricks</strong>: Tips to save time and money in the
+            kitchen.
+          </li>
+          <li>
+            <strong>Community</strong>: A space to share your own recipes and
+            connect with other students.
+          </li>
+        </ul>
+
+        <h3>Join Us!</h3>
+        <p>
+          We'd love to hear from you! Share your favorite recipes, ask
+          questions, or just give us your feedback. Together, let's make cooking
+          an enjoyable and accessible experience for all students.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <h2><a href="#top">Go to the TOP of the page </a></h2>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>Let's Cook</h3>
+          <ul>
+            <li><a href="#">Main Courses</a></li>
+            <li><a href="#">Sides & Snacks</a></li>
+            <li><a href="#">Desserts</a></li>
+            <li><a href="#">Breakfasts</a></li>
+            <li><a href="#">Drinks</a></li>
+            <li><a href="#">Super Healthy</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#">Articles</a></li>
+            <li><a href="#">Share a Recipe</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">For Universities</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const navbar = document.querySelector(".navbar");
+        const mainContent = document.querySelector("main");
+        const scrollThreshold = 80.8;
+
+        window.addEventListener("scroll", function () {
+          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 800)) {
+            navbar.classList.add("navbar-fixed");
+            mainContent.classList.add("main-margin");
+          } else {
+            navbar.classList.remove("navbar-fixed");
+            mainContent.classList.remove("main-margin");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

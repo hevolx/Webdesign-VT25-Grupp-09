@@ -1,0 +1,31 @@
+.about-us {
+    padding: 20px;
+    background: #fff;
+    margin-top: 20px;
+}
+
+.about-us h1 {
+    text-align: center;
+    padding: 0.5em;
+}
+
+.about-us h2 {
+    color: #333;
+    padding: 1em;
+}
+
+.about-us h3 {
+    padding: 1em;
+}
+
+.about-us p {
+    padding: 0.5em;
+}
+
+.about-us ul {
+    padding: 1em;;
+}
+
+.about-us li {
+    padding: 0.5em;
+}
