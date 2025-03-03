@@ -35,42 +35,8 @@
       </form>
     </header>
 
-    <nav class="navbar">
-      <!-- Hidden checkbox to toggle menu -->
-      <input type="checkbox" id="menu-toggle" />
-
-      <!-- This line creates a clickable hamburger menu icon (☰) that controls a hidden checkbox (#menu-toggle)-->
-      <!-- Label acts as a clickable hamburger menu -->
-      <label for="menu-toggle" class="menu-icon">&#9776;</label>
-
-      <!-- Navigation Links -->
-      <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li class="dropdown">
-          <a href="#">Recipes</a>
-          <ul class="dropdown-content">
-            <li><a href="../categories_homepage/popular.html">Popular</a></li>
-            <li>
-              <a href="../categories_homepage/budget_friendly.html"
-                >Budget-Friendly</a
-              >
-            </li>
-            <li><a href="../categories_homepage/fast.html">Fast</a></li>
-            <li><a href="../categories_homepage/healthy.html">Healthy</a></li>
-            <li><a href="../categories_homepage/one_pot.html">One Pot</a></li>
-            <li>
-              <a href="../categories_homepage/vegetarian.html">Vegetarian</a>
-            </li>
-            <li>
-              <a href="../categories_homepage/meal_prep.html">Meal Prep</a>
-            </li>
-            <li><a href="../categories_homepage/other.html">Other</a></li>
-          </ul>
-        </li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </nav>
+    <div id="navbar-container"></div>
+    <script src="../navbar.js"></script>
 
     <main>
       <h1>Spaghetti Aglio e Olio</h1>
@@ -188,22 +154,6 @@
       </div>
     </footer>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const navbar = document.querySelector(".navbar");
-        const mainContent = document.querySelector("main");
-        const scrollThreshold = 80.8;
-
-        window.addEventListener("scroll", function () {
-          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 800)) {
-            navbar.classList.add("navbar-fixed");
-            mainContent.classList.add("main-margin");
-          } else {
-            navbar.classList.remove("navbar-fixed");
-            mainContent.classList.remove("main-margin");
-          }
-        });
-      });
-    </script>
+    <script src="../script.js" ;></script>
   </body>
 </html>
