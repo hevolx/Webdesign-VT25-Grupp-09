@@ -71,7 +71,7 @@
     <Content Include="contact.html" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
-    <Content Include="recipes\recipe-styles.css" />
+    <Content Include="recipes\recipe-style.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>

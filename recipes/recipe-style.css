@@ -1,4 +1,4 @@
-/* Color Theme */
+ï»¿/* Color Theme */
 :root {
     --white-text: #FAFDFF;
     --black-text: #0A1016;
@@ -123,7 +123,7 @@ body.nav-closing .dashboard-navbar {
     }
         /*Style for the dot*/
         .dashboard-navbar .nav-links li::before {
-            content: '•'; /* Dot character */
+            content: '\2022'; /* Dot character */
             position: absolute;
             color: var(--white-text);
             font-size: 3.5rem; /* Adjust dot size */
