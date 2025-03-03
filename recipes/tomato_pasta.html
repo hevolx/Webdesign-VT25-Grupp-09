@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../main.css" rel="stylesheet" />
+    <link href="recipes.css" rel="stylesheet" />
+    <link rel="icon" href="../img/logo.png" />
+    <title>Tomato Pasta</title>
+  </head>
+
+  <body>
+    <header id="top">
+      <a href="../index.html" id="logo-link">
+        <img src="../img/logo.png" alt="Logo" id="logo" />
+      </a>
+      <div id="h1-container">
+        <h1>StudentRecepies.com</h1>
+        <form id="search-form-title">
+          <input
+            type="text"
+            id="search-bar-title"
+            placeholder="Search for a recipe..."
+          />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <form id="search-form">
+        <input
+          type="text"
+          id="search-bar"
+          placeholder="Search for a recipe..."
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <nav class="navbar">
+      <!-- Hidden checkbox to toggle menu -->
+      <input type="checkbox" id="menu-toggle" />
+
+      <!-- This line creates a clickable hamburger menu icon (☰) that controls a hidden checkbox (#menu-toggle)-->
+      <!-- Label acts as a clickable hamburger menu -->
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Recipes</a>
+          <ul class="dropdown-content">
+            <li><a href="../categories_homepage/popular.html">Popular</a></li>
+            <li>
+              <a href="../categories_homepage/budget_friendly.html"
+                >Budget-Friendly</a
+              >
+            </li>
+            <li><a href="../categories_homepage/fast.html">Fast</a></li>
+            <li><a href="../categories_homepage/healthy.html">Healthy</a></li>
+            <li><a href="../categories_homepage/one_pot.html">One Pot</a></li>
+            <li>
+              <a href="../categories_homepage/vegetarian.html">Vegetarian</a>
+            </li>
+            <li>
+              <a href="../categories_homepage/meal_prep.html">Meal Prep</a>
+            </li>
+            <li><a href="../categories_homepage/other.html">Other</a></li>
+          </ul>
+        </li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1>Tomato Pasta</h1>
+      <img src="../img/creamy_tomato_pasta.jpg" alt="Tomato Pasta Image" />
+      <h2>Ingredients</h2>
+      <ul>
+        <li>200g pasta (such as fusilli)</li>
+        <li>2 medium tomatoes, diced</li>
+        <li>1 clove garlic, minced</li>
+        <li>1 tbsp olive oil</li>
+        <li>Salt and pepper to taste</li>
+        <li>Grated Parmesan cheese for serving</li>
+        <li>Fresh basil leaves for garnish (optional)</li>
+      </ul>
+
+      <h2>Instructions</h2>
+      <ol>
+        <li>
+          Cook the Pasta: Boil the pasta according to the package instructions
+          until al dente. Drain and set aside.
+        </li>
+        <li>
+          Sauté Garlic: In a large skillet, heat the olive oil over medium heat.
+          Add the minced garlic and sauté until fragrant, about 1 minute.
+        </li>
+        <li>
+          Add Tomatoes: Add the diced tomatoes to the skillet and cook until
+          they start to soften, about 3-5 minutes.
+        </li>
+        <li>
+          Combine: Add the cooked pasta to the skillet with the tomatoes. Toss
+          well to combine.
+        </li>
+        <li>Season: Season with salt and pepper to taste.</li>
+        <li>
+          Serve: Serve the pasta hot, topped with grated Parmesan cheese and
+          garnished with fresh basil leaves if desired. Enjoy!
+        </li>
+      </ol>
+
+      <h2>You might like these too</h2>
+      <div class="suggestions">
+        <a href="../recipes/blueberry_pancake.html">
+          <div class="recipe-card">
+            <img
+              src="../img/blueberry_pancake_recipe.avif"
+              alt="Blueberry Pancakes"
+            />
+            <h2>Easy Blueberry Pancakes</h2>
+            <p>12 pancakes</p>
+            <p>30 mins</p>
+          </div>
+        </a>
+        <div class="recipe-card">
+          <img src="smoothie.jpg" alt="Smoothie vert santé" />
+          <h2>Healthy Green Smoothie</h2>
+          <p>1 portion</p>
+          <p>5 mins</p>
+        </div>
+        <div class="recipe-card">
+          <img src="latte.jpg" alt="Latte glacé maison" />
+          <h2>Iced Latte at Home</h2>
+          <p>1 verre</p>
+          <p>2 mins</p>
+        </div>
+        <div class="recipe-card">
+          <img src="hummus.jpg" alt="Houmous fait maison" />
+          <h2>Smoothie-Maker Homemade Hummus</h2>
+          <p>Remplit un petit bol</p>
+          <p>10 mins</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <h2><a href="#top">Go to the TOP of the page </a></h2>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>Let's Cook</h3>
+          <ul>
+            <li><a href="#">Main Courses</a></li>
+            <li><a href="#">Sides & Snacks</a></li>
+            <li><a href="#">Desserts</a></li>
+            <li><a href="#">Breakfasts</a></li>
+            <li><a href="#">Drinks</a></li>
+            <li><a href="#">Super Healthy</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#">Articles</a></li>
+            <li><a href="#">Share a Recipe</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>About</h3>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">For Universities</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Student Recipe. Made with ❤️ in Borås</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const navbar = document.querySelector(".navbar");
+        const mainContent = document.querySelector("main");
+        const scrollThreshold = 80.8;
+
+        window.addEventListener("scroll", function () {
+          if ((window.scrollY > scrollThreshold) & (window.innerWidth > 800)) {
+            navbar.classList.add("navbar-fixed");
+            mainContent.classList.add("main-margin");
+          } else {
+            navbar.classList.remove("navbar-fixed");
+            mainContent.classList.remove("main-margin");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
