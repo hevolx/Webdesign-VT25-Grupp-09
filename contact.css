@@ -1,0 +1,52 @@
+.contact-us {
+    padding: 20px;
+    background: #fff;
+    margin-top: 20px;
+}
+
+.contact-us h1 {
+    text-align: center;
+    padding: 0.5em;
+}
+
+.contact-us h2 {
+    color: #333;
+    padding: 1em;
+}
+
+.contact-us h3 {
+    padding: 1em;
+}
+
+.contact-us p {
+    padding: 0.5em;
+}
+
+.contact-us ul {
+    padding: 1em;;
+}
+
+.contact-us li {
+    padding: 0.5em;
+}
+.contact-form {
+    margin-top: 20px;
+}
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 10px 0;
+    border: 1px solid #ddd;
+}
+.contact-form button {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.logo {
+    height: 1.5em;
+    transform: translateY(0.25em);
+}
