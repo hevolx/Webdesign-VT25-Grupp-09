@@ -45,7 +45,7 @@ body {
     position: fixed; /* relative before */
     z-index: 100; /* Keep header above navbar */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
-    /*overflow: hidden;*/
+/*    overflow: hidden;*/
     top: 0;
     width: 100%; /* Ensures it spans the full width */
 }
@@ -151,7 +151,7 @@ body.nav-closing .dashboard-navbar {
 }
 
 .hide-nav {
-    display: none !important; /* Klass som döljer menyvalen när hamburgarmenyn klickas */
+    transform: translateY(0); ; /* Klass som döljer menyvalen när hamburgarmenyn klickas */
 }
 
 /* Öppnad hamburgarmeny */
