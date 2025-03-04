@@ -67,22 +67,27 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="recipe.html" />
+    <Content Include="recipes\breakfast.html" />
+    <Content Include="recipes\breakfast\porridge.html" />
+    <Content Include="recipes\breakfast\blueberry-smoothie.html" />
+    <Content Include="recipes\breakfast\egg-caviar-sandwhich.html" />
+    <Content Include="recipes\main-meal.html" />
+    <Content Include="recipes.html" />
     <Content Include="contact.html" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
-    <Content Include="recipes\moule-frites.html" />
-    <Content Include="recipes\pasta-salad.html" />
-    <Content Include="recipes\beef-stew.html" />
-    <Content Include="recipes\spaghetti-bolognese.html" />
-    <Content Include="recipes\lasagne.html" />
+    <Content Include="recipes\main-meal\moule-frites.html" />
+    <Content Include="recipes\main-meal\pasta-salad.html" />
+    <Content Include="recipes\main-meal\beef-stew.html" />
+    <Content Include="recipes\main-meal\spaghetti-bolognese.html" />
+    <Content Include="recipes\main-meal\lasagne.html" />
     <Content Include="recipes\recipe-style.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Content Include="recipes\pasta-carbonara.html" />
+    <Content Include="recipes\main-meal\pasta-carbonara.html" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
