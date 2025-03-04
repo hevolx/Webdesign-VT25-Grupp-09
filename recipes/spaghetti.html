@@ -44,12 +44,18 @@
         src="../img/spaghetti_aglio_e_olio.jpg"
         alt="Spaghetti Aglio e Olio image"
       />
+
+      <div id="quantity-container">
+        <label for="num-people">Number of People:</label>
+        <input type="number" id="num-people" value="2" min="1" />
+      </div>
+
       <h2>Ingredients</h2>
-      <ul>
-        <li>200g spaghetti</li>
-        <li>3 cloves garlic</li>
-        <li>4 tbsp olive oil</li>
-        <li>1 tbsp red pepper flakes (optional)</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="100">100 g spaghetti</li>
+        <li data-base-quantity="1.5">1.5 cloves garlic</li>
+        <li data-base-quantity="2">2 tbsp olive oil</li>
+        <li data-base-quantity="0.5">0.5 tbsp red pepper flakes (optional)</li>
         <li>Parsley (optional)</li>
         <li>Parmesan cheese (optional)</li>
       </ul>

@@ -19,6 +19,31 @@ main img {
     margin-right: auto;
 }
 
+/* Style pour le label */
+label[for="num-people"] {
+    font-size: 18px;
+    margin: 1vw;
+  }
+
+/* Style pour le champ de saisie */
+#num-people {
+    padding: 0.5vw;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 0.5vw;
+    margin-left: 1vw;
+    width: 60px;
+    text-align: center;
+  }
+
+  /* Style pour le conteneur du champ de saisie et du bouton */
+  #quantity-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+
 main h2 {
     margin-left: 1em;
     margin-bottom: 1em;

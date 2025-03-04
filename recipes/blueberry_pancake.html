@@ -44,17 +44,24 @@
         src="../img/blueberry_pancake_recipe.avif"
         alt="Blueberry Pancake Image"
       />
+
+      <div id="quantity-container">
+        <label for="num-people">Number of People:</label>
+        <input type="number" id="num-people" value="4" min="1" />
+        <!-- Valeur par défaut ici -->
+      </div>
+
       <h2>Pancake</h2>
 
       <h3>Ingredients</h3>
-      <ul>
-        <li>1/2 cups all-purpose flour</li>
-        <li>3/2 teaspoons baking powder</li>
-        <li>1 teaspoon salt</li>
-        <li>1 tablespoon white sugar</li>
-        <li>1/4 cups milk</li>
-        <li>1 egg</li>
-        <li>3 tablespoons butter, melted</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="0.5">0.5 cups all-purpose flour</li>
+        <li data-base-quantity="1.5">1.5 teaspoons baking powder</li>
+        <li data-base-quantity="1">1 teaspoon salt</li>
+        <li data-base-quantity="1">1 tablespoon white sugar</li>
+        <li data-base-quantity="0.25">0.25 cups milk</li>
+        <li data-base-quantity="1">1 egg</li>
+        <li data-base-quantity="3">3 tablespoons butter, melted</li>
       </ul>
 
       <h3>Instructions</h3>

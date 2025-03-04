@@ -41,17 +41,27 @@
     <main>
       <h1>Easy Fried Rice</h1>
       <img src="../img/fried_rice.jpg" alt="Fried Rice Image" />
+
+      <div id="quantity-container">
+        <label for="num-people">Number of People:</label>
+        <input type="number" id="num-people" value="2" min="1" />
+      </div>
+
       <h2>Ingredients</h2>
-      <ul>
-        <li>2 cups cooked rice</li>
-        <li>1 cup mixed vegetables (frozen or fresh)</li>
-        <li>2 eggs</li>
-        <li>2 tbsp soy sauce</li>
-        <li>1 tbsp vegetable oil</li>
-        <li>2 cloves garlic, minced</li>
-        <li>1 small onion, finely chopped</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="1">1 cup cooked rice</li>
+        <li data-base-quantity="0.5">
+          0.5 cup mixed vegetables (frozen or fresh)
+        </li>
+        <li data-base-quantity="1">1 egg</li>
+        <li data-base-quantity="1">1 tbsp soy sauce</li>
+        <li data-base-quantity="0.5">0.5 tbsp vegetable oil</li>
+        <li data-base-quantity="1">1 clove garlic, minced</li>
+        <li data-base-quantity="1">0.5 small onion, finely chopped</li>
         <li>Salt and pepper to taste</li>
-        <li>Optional: 1 cup cooked chicken or tofu, diced</li>
+        <li data-base-quantity="0.5">
+          0.5 cup cooked chicken or tofu, diced (Optional)
+        </li>
       </ul>
 
       <h2>Instructions</h2>

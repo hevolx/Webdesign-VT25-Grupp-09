@@ -41,12 +41,18 @@
     <main>
       <h1>Tomato Pasta</h1>
       <img src="../img/creamy_tomato_pasta.jpg" alt="Tomato Pasta Image" />
+
+      <div id="quantity-container">
+        <label for="num-people">Number of People:</label>
+        <input type="number" id="num-people" value="2" min="1" />
+      </div>
+
       <h2>Ingredients</h2>
-      <ul>
-        <li>200g pasta (such as fusilli)</li>
-        <li>2 medium tomatoes, diced</li>
-        <li>1 clove garlic, minced</li>
-        <li>1 tbsp olive oil</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="100">100 g pasta (such as fusilli)</li>
+        <li data-base-quantity="1">1 medium tomatoes, diced</li>
+        <li data-base-quantity="0.5">0.5 clove garlic, minced</li>
+        <li data-base-quantity="0.5">0.5 tbsp olive oil</li>
         <li>Salt and pepper to taste</li>
         <li>Grated Parmesan cheese for serving</li>
         <li>Fresh basil leaves for garnish (optional)</li>

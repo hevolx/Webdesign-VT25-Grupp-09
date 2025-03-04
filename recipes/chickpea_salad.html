@@ -41,19 +41,26 @@
     <main>
       <h1>Quick Chickpea Salad</h1>
       <img src="../img/chickpea_salad.jpg" alt="Spaghetti Aglio e Olio image" />
+
+      <div id="quantity-container">
+        <label for="num-people">Number of People:</label>
+        <input type="number" id="num-people" value="2" min="1" />
+      </div>
+
       <h2>Ingredients</h2>
-      <ul>
-        <li>1 can (400g) chickpeas, drained and rinsed</li>
-        <li>1 cucumber, diced</li>
-        <li>1 tomato, diced</li>
-        <li>1/2 red onion, finely chopped</li>
-        <li>1/2 cup crumbled feta cheese</li>
-        <li>2 tbsp olive oil</li>
-        <li>2 tbsp lemon juice</li>
-        <li>1 tsp dried oregano</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="200">200 g chickpeas, drained and rinsed</li>
+        <li data-base-quantity="0.5">0.5 cucumber, diced</li>
+        <li data-base-quantity="0.5">0.5 tomato, diced</li>
+        <li data-base-quantity="0.25">0.25 red onion, finely chopped</li>
+        <li data-base-quantity="0.25">0.25 cup crumbled feta cheese</li>
+        <li data-base-quantity="1">1 tbsp olive oil</li>
+        <li data-base-quantity="1">1 tbsp lemon juice</li>
+        <li data-base-quantity="0.5">0.5 tsp dried oregano</li>
         <li>Salt and pepper to taste</li>
         <li>Fresh parsley, chopped (optional)</li>
       </ul>
+
       <h2>Instructions</h2>
       <ol>
         <li>
