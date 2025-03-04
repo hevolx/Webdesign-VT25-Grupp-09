@@ -71,6 +71,11 @@
     <Content Include="contact.html" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
+    <Content Include="recipes\moule-frites.html" />
+    <Content Include="recipes\pasta-salad.html" />
+    <Content Include="recipes\beef-stew.html" />
+    <Content Include="recipes\spaghetti-bolognese.html" />
+    <Content Include="recipes\lasagne.html" />
     <Content Include="recipes\recipe-style.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />

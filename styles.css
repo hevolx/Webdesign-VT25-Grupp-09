@@ -222,7 +222,7 @@ body.nav-closing .dashboard-navbar {
 .mosaic-block {
     position: relative;
     display: grid;
-    border-radius: 4px;
+    border-radius: 0px;
     grid-template-columns: 1fr auto; /* Left column for text, right for heart */
     grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
     min-width: 300px; /* Adjust as needed */

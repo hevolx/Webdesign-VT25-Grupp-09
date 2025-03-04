@@ -203,7 +203,10 @@ body.nav-closing .dashboard-navbar {
     grid-area: main;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        'moasic-block title-info-ingredients'
+        'ingredient-instruction ingredient-instruction';
     justify-content: right;
     width: 100%;
     margin-top: 100px;
@@ -229,32 +232,66 @@ body.nav-expanded .dashboard-main {
 .mosaic-block {
     position: relative;
     display: grid;
-    border-radius: 4px;
-    grid-template-columns: 1fr auto; /* Left column for text, right for heart */
-    grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
-    width: 500px;
-    height: 500px;
-    min-width: 300px;
-    min-height: 400px;
-    overflow: hidden;
+    /*    width: auto;
+    height: auto;*/
+    min-width: 425px;
+    min-height: 540px;
+    overflow: hidden
 }
 
     /* Main recipe image */
     .mosaic-block > img:first-child { /* Targets the recipe image */
+        grid-area: moasic-block;
         grid-column: 1 / -1; /* Spans all columns */
         grid-row: 1 / -1; /* Spans all rows */
         width: 100%;
         height: 100%;
+        width: 1fr;
+        height: 1fr;
+        
+        border-radius: 60px;
+        padding: 20px;
         object-fit: cover;
         display: block;
         z-index: 1; /* Keeps it behind other content */
     }
+.title-info-ingredients {
+    display: grid;
+    grid-area: title-info-ingredients;
+    grid-template-columns: 1fr;
+    grid-template-rows: max-content max-content min-content auto;
+    grid-template-areas:
+        'title'
+        'recipe-info'
+        'paragraph'
+        'ingredients';
+}
 
+    .title-info-ingredients h1 {
+        margin-top: 20px;
+        grid-area: title;
+    }
+
+    .title-info-ingredients .recipe-info {
+        grid-area: recipe-info;
+        display: flex;
+        align-items: center;
+        gap: 1rem; /* Adjust the gap between items as needed */
+    }
+
+    .title-info-ingredients p {
+        grid-area: paragraph;
+    }
+
+    .title-info-ingredients .ingredient {
+        grid-area: ingredients;
+    }
 /* Expense level */
 .expense-level {
     grid-column: 1 / -1; /* Spans all columns */
     grid-row: 4; /* Bottom row */
     display: flex;
+    align-items: center;
     gap: 5px;
     justify-self: end; /* Aligns to right */
     padding: 10px; /* Consistent spacing from edges */
@@ -280,79 +317,47 @@ body.nav-expanded .dashboard-main {
     z-index: 10;
 }
 
-/* Title */
-.mosaic-block h3 {
-    grid-column: 1; /* Left column */
-    grid-row: 1; /* Top row */
-    margin: 0;
-    padding: 10px; /* Consistent spacing */
-    color: white;
-    z-index: 10;
-}
-
-/* Time */
-.mosaic-block h5 {
-    grid-column: 1; /* Left column */
-    grid-row: 2; /* Second row */
-    margin: 0;
-    padding: 0 10px 10px 10px; /* Spacing below time */
-    color: white;
-    font-size: 14px;
-    z-index: 10;
-}
-
-.mosaic-block-header {
-    position: absolute; /* Position it over the image */
-    top: 0; /* Aligns it to the top of the parent container (recipe image) */
-    left: 0; /* Aligns it to the left of the parent container */
-    right: 0; /* Ensures it stretches across the full width */
-    font-size: 1.3125rem;
-    font-weight: 500;
-    color: var(--white-text);
-    background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
+.ingredient-instruction {
     display: grid;
-    grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
-    grid-template-rows: 40px auto; /* Two rows for title and time */
-    align-items: start; /* Aligns content to top */
-    z-index: 10;
+    grid-area: ingredient-instruction;
+    grid-template-columns: auto auto;
+}
+.ingredient {
+    display: flex; /* Added to center content */
+    flex-direction: column; /* Stack the two <ul> elements vertically */
+    margin: auto;
+    background: var(--light-blue);
+    border-radius: 20px;
+    padding: 30px;
+    height: fit-content;
+    width: 500px;
+    color: var(--black-text);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
+
 }
 
-    /* Heart icon */
-    .mosaic-block-header img {
-        grid-column: 2; /* Places heart in second column */
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
-        margin-right: 10px;
-        align-self: end; /* Moves the heart to the bottom of the row */
-        justify-self: end; /* Aligns to right within its grid cell */
-    }
+.instruction {
+    display: flex; /* Added to center content */
+    flex-direction: column; /* Stack the two <ul> elements vertically */
+    margin: 20px;
+    background: var(--light-blue);
+    border-radius: 20px;
+    padding: 20px;
+    width: 1fr; /* Ensure it takes the full width available */
+    color: var(--black-text);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
+    height:fit-content; /* Allow height to adjust based on content */
+}
 
-        /* Active state when clicked */
-        .mosaic-block-header img.active {
-            content: url('images/heart-active.png'); /* Replace with white version */
-        }
+.instruction li {
+    margin: 20px;
+}
 
-    /* Title */
-    .mosaic-block-header h3 {
-        grid-column: 1; /* First column */
-        grid-row: 1; /* First row */
-        margin: 0;
-        color: white;
-    }
-
-    /* Time */
-    .mosaic-block-header h5 {
-        grid-column: 1; /* First column */
-        grid-row: 2; /* Second row */
-        margin: 5px 0 0 0; /* Small top margin for spacing */
-        color: white;
-        font-size: 14px;
-    }
-
-
+content {
+    list-style-type: none;
+    font-weight: 900;
+}
 /*#endregion*/
-
 /*#region FOOTER*/
 .dashboard-footer {
     grid-area: footer;
