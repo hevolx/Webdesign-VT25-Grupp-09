@@ -1,12 +1,17 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
     const resizeBtn = document.getElementById('resize');
-
+    const navLinks = document.querySelector('.header-nav-links');
+    const body = document.body;
 
     resizeBtn.addEventListener('click', function (e) {
         e.preventDefault();
-        document.body.classList.toggle('nav-expanded');
+        body.classList.toggle('nav-expanded'); // Öppnar/stänger hamburgarmenyn
+        navLinks.classList.toggle('hide-nav'); // Döljer menyvalen i mitten
     });
 });
+
+
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.dashboard-navbar li');
