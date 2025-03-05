@@ -88,7 +88,7 @@ body.nav-closing .dashboard-header h1 {
     color: var(--white-text);
     background-color: var(--dark-blue);
     padding: 2rem;
-    transform: translateY(-100%); /* Hidden above the screen initially */
+    transform: translateY(-150%); /* Hidden above the screen initially */
     transition: transform 0.75s ease; /*Smooth transition */
     z-index: 5;
     height: calc(100vh - 4.5rem);
@@ -106,6 +106,7 @@ body.nav-expanded .dashboard-navbar {
 
 body.nav-closing .dashboard-navbar {
     transform: translateY(-100%);  /* Hidden */
+    transition: transform 1s ease;
 }
 /*#region Meny i mitten av navbar*/
 .header-nav {
@@ -151,7 +152,10 @@ body.nav-closing .dashboard-navbar {
 }
 
 .hide-nav {
-    transform: translateY(0); ; /* Klass som döljer menyvalen när hamburgarmenyn klickas */
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
 }
 
 /* Öppnad hamburgarmeny */

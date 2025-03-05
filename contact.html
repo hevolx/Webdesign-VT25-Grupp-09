@@ -11,17 +11,39 @@
     <!--#region "header / nav"-->
     <header class="dashboard-header">
         <h1>Studentrecipe</h1>
+        <div class="header-nav">
+            <ul class="header-nav-links">
+                <li class="not-active-links">
+                    <a href="index.html">Home</a>
+                </li>
+                <li class="dropdown">
+                    <a href="recipes.html" class="dropdown-button">Recipes</a>
+                    <div class="dropdown-content">
+                        <a href="recipes/breakfast.html">Breakfast</a>
+                        <a href="recipes/main-meal.html">Meals</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
         <button type="button" id="resize">&#9776;</button>
+
     </header>
     <nav class="dashboard-navbar">
         <ul class="nav-links">
             <li class="active">
                 <a href="index.html">Home</a>
             </li>
-            <li>
-                <a href="recipes.html">Recipes</a>
+            <li class="dropdown">
+                <a href="recipes.html" class="dropdown-button">Recipes</a>
+                <div class="dropdown-content">
+                    <a href="recipes/breakfast.html">Breakfast</a>
+                    <a href="recipes/main-meal.html">Meals</a>
+                </div>
             </li>
-            <li class="active">
+            <li>
                 <a href="contact.html">Contact</a>
             </li>
         </ul>
