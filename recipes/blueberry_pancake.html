@@ -48,7 +48,8 @@
       <div id="quantity-container">
         <label for="num-people">Number of People:</label>
         <input type="number" id="num-people" value="4" min="1" />
-        <!-- Valeur par défaut ici -->
+        <span id="pancake-count">(20 pancakes)</span>
+        <!-- Ajout de l'affichage -->
       </div>
 
       <h2>Pancake</h2>
@@ -96,12 +97,16 @@
       <h2>Blueberry Topping</h2>
 
       <h3>Ingredients</h3>
-      <ul>
-        <li>1 cup fresh blueberries</li>
-        <li>1 tablespoon white sugar</li>
-        <li>1/2 teaspoon lemon juice</li>
-        <li>1 teaspoon cornstarch (optional, for thickening)</li>
-        <li>1 tablespoon water (if using cornstarch)</li>
+      <ul id="ingredients-list">
+        <li data-base-quantity="0.25">0.25 cup fresh blueberries</li>
+        <li data-base-quantity="0.25">0.25 tablespoon white sugar</li>
+        <li data-base-quantity="0.125">0.125 teaspoon lemon juice</li>
+        <li data-base-quantity="0.25">
+          0.25 teaspoon cornstarch (optional, for thickening)
+        </li>
+        <li data-base-quantity="0.25">
+          0.25 tablespoon water (if using cornstarch)
+        </li>
       </ul>
 
       <h3>Instructions</h3>

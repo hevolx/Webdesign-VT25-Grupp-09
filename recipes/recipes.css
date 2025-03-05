@@ -19,6 +19,13 @@ main img {
     margin-right: auto;
 }
 
+/* Style pour le conteneur du champ de saisie et du bouton */
+#quantity-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 /* Style pour le label */
 label[for="num-people"] {
     font-size: 18px;
@@ -31,18 +38,15 @@ label[for="num-people"] {
     font-size: 16px;
     border: 2px solid #ccc;
     border-radius: 0.5vw;
-    margin-left: 1vw;
+    margin-left: 0.75vw;
     width: 60px;
     text-align: center;
   }
 
-  /* Style pour le conteneur du champ de saisie et du bouton */
-  #quantity-container {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
+#pancake-count {
+    font-size: 1em;
+    margin: 1vw;
+}
 
 main h2 {
     margin-left: 1em;

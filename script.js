@@ -36,7 +36,6 @@ document.getElementById('num-people').addEventListener('input', function() {
   const numPeople = this.value;
   updateIngredientQuantities(numPeople);
 });
-
 function updateIngredientQuantities(numPeople) {
   const ingredients = document.querySelectorAll('#ingredients-list li[data-base-quantity]');
 
@@ -51,7 +50,10 @@ function updateIngredientQuantities(numPeople) {
     ingredient.textContent = `${newQuantity} ${unitAndOptional}`;
   });
 
-  document.getElementById('portion-indicator').textContent = `This recipe serves ${numPeople} people.`;
+  // 🔥 Mise à jour du nombre de pancakes
+  const pancakesPerPerson = 5; // Nombre de pancakes par personne
+  const totalPancakes = numPeople * pancakesPerPerson;
+  document.getElementById("pancake-count").textContent = `(${totalPancakes} pancakes)`;
 }
 
 
