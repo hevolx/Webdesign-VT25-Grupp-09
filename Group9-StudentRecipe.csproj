@@ -67,13 +67,28 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="recipes\breakfast.html" />
+    <Content Include="recipes\breakfast\porridge.html" />
+    <Content Include="recipes\breakfast\blueberry-smoothie.html" />
+    <Content Include="recipes\breakfast\egg-caviar-sandwhich.html" />
+    <Content Include="recipes\main-meal.html" />
+    <Content Include="recipes.html" />
+    <Content Include="contact.html" />
     <Content Include="index.html" />
     <Content Include="JavaScript.js" />
+    <Content Include="recipes\main-meal\moule-frites.html" />
+    <Content Include="recipes\main-meal\pasta-salad.html" />
+    <Content Include="recipes\main-meal\beef-stew.html" />
+    <Content Include="recipes\main-meal\spaghetti-bolognese.html" />
+    <Content Include="recipes\main-meal\lasagne.html" />
+    <Content Include="recipes\recipe-style.css" />
+    <Content Include="contact.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="recipes\main-meal\pasta-carbonara.html" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -83,6 +98,9 @@
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="images\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
