@@ -88,6 +88,7 @@
     <Content Include="recipes\main-meal\lasagne.html" />
     <Content Include="recipes\recipe-style.css" />
     <Content Include="contact.css" />
+    <Content Include="recipes.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>

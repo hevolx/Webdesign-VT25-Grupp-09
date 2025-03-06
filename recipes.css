@@ -1,0 +1,528 @@
+﻿/* Color Theme */
+:root {
+    --white-text: #FAFDFF;
+    --black-text: #0A1016;
+    --header-nav: #111E29;
+    --dark-blue: #2F6874;
+    --light-blue: #829AA3;
+    --on-hover: #e0f0ff;
+}
+
+* {  
+   margin: 0;  
+   padding: 0;  
+   box-sizing: border-box;  
+}
+
+body {
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 16px; /* 1rem = 16px */
+    line-height: 1.7;
+    color: var(--black-text);
+    background-color: whitesmoke;
+    min-block-size: 100vh;
+    min-block-size: 100dvh; /* Good for mobile devices. Dynamic viewport hight */
+
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout */
+    grid-template-rows: auto 1fr auto; /* Header, main, footer */
+    grid-template-areas:
+        'header'
+        'main'
+        'footer';
+    transition: grid-template-rows 0.5s ease;
+}
+
+/*#region HEADER*/
+.dashboard-header {
+    grid-area: header;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1rem 1fr 2rem; /* Title on left, button on right */
+    align-items: center;
+    position: fixed; /* relative before */
+    z-index: 100; /* Keep header above navbar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
+/*    overflow: hidden;*/
+    top: 0;
+    width: 100%; /* Ensures it spans the full width */
+}
+
+
+.dashboard-header h1 {
+    transition: transform 0.75s ease; /* Smooth animation for h1 */
+    justify-self: start; /* Default: aligned to the left */
+}
+
+body.nav-expanded .dashboard-header h1 {
+    transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
+}
+
+body.nav-closing .dashboard-header h1 {
+    transform: translateX(0); /* Back to left */
+}
+
+.dashboard-header button {
+    background-color: var(--white-text);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    justify-self: end;
+}
+.dashboard-header button:hover {
+    background-color: var(--on-hover); /* Slight color change on hover */
+    transform: scale(1.1); /* Slight scale-up effect */
+}
+/*#endregion*/
+
+/*#region NAVBAR*/
+.dashboard-navbar {
+    position: fixed; /*absolute before*/
+    top: 4.5rem; /*0 before */ /* Start at the top of the page */
+    left: 0;
+    width: 100%;
+    color: var(--white-text);
+    background-color: var(--dark-blue);
+    padding: 2rem;
+    transform: translateY(-150%); /* Hidden above the screen initially */
+    transition: transform 0.75s ease; /*Smooth transition */
+    z-index: 5;
+    height: calc(100vh - 4.5rem);
+    overflow-y: visible; 
+    display: flex; /* Added to center content */
+    flex-direction: column; /* Stack the two <ul> elements vertically */
+    align-items: center; /* Center horizontally */
+    
+}
+
+body.nav-expanded .dashboard-navbar {
+    transform: translateY(0); /*4.5rem before*/ /* Slide down when expanded */
+    
+}
+
+body.nav-closing .dashboard-navbar {
+    transform: translateY(-100%);  /* Hidden */
+    transition: transform 1s ease;
+}
+/*#region Meny i mitten av navbar*/
+.header-nav {
+    display: flex; /* Se till att flexbox används */
+    justify-content: center; /* Centrerar innehållet horisontellt */
+    align-items: center; /* Centrerar innehållet vertikalt */
+}
+/**/
+.header-nav-links {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+}
+.header-nav-links li {
+    display: inline-block;
+}
+
+.header-nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+-not-active-links a {
+}
+/* Standard: Visa menyvalen i mitten när skärmen är stor */
+@media (min-width: 769px) {
+    .header-nav-links {
+        display: flex; /* Visar menyvalen i mitten */
+    }
+
+    .dashboard-header button {
+        display: block; /* Säkerställer att hamburgarknappen alltid visas */
+    }
+}
+
+/* När skärmen är liten: Dölj menyvalen i mitten */
+@media (max-width: 768px) {
+    .header-nav-links {
+        display: none; /* Döljs som standard på små skärmar */
+    }
+}
+
+.hide-nav {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+/* Öppnad hamburgarmeny */
+body.nav-expanded .dashboard-navbar {
+    transform: translateY(0); /* Visar hamburgarmenyn */
+}
+
+/*#region Drop down*/
+.dropdown {
+    position: relative;
+}
+
+.dropdown-button {
+    text-decoration: none;
+    
+    display: block;
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 10;
+    top: 100%;
+    z-index: 101;
+    
+}
+
+/* Ändringen är här: trigga bara på dropdown-knappen */
+.dropdown-button:hover + .dropdown-content,
+.dropdown-content:hover {
+    display: block;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dashboard-navbar .dropdown-content {
+    background-color: white;
+    left: 2.5rem;
+}
+
+.dashboard-navbar .dropdown-content a {
+    color: black;
+    font-size: 2rem;
+}
+
+.dashboard-navbar .dropdown-content a:hover {
+    background-color: var(--on-hover);
+}
+/*#endregion*/
+
+/*#endregion*/
+
+/*#region NAVBAR LIST*/
+.dashboard-navbar .nav-links {
+    list-style: none;
+    max-width: 300px; /* Optional: limit width of menu */
+}
+
+.dashboard-navbar .nav-links li {
+    margin: 1rem 0;
+    text-align: left;
+    position: relative; /* For dot positioning */
+    padding-left: 2.5rem; /* Space for the dot */
+    transition: all 0.3s ease; /* Smooth transition for any changes */
+}
+/*Style for the dot*/
+.dashboard-navbar .nav-links li::before {
+    content: '•'; /* Dot character */
+    position: absolute;
+    color: var(--white-text);
+    font-size: 3.5rem; /* Adjust dot size */
+    line-height: 4.5rem; /* Align with text */
+    opacity: 0;
+    left: 10%;
+    transition: all 0.5s ease;
+}
+
+/* Hover state */
+.dashboard-navbar .nav-links li:hover::before {
+    opacity: 1;
+    left: 0;
+    transition: all 0.75s ease;
+}
+
+/* Static dot for active state */
+.dashboard-navbar .nav-links li.active::before {
+    opacity: 1; /* Always visible for active item */
+    left: 0; /* Stay on left for active item */
+    transition: none; /* No transition on hover */
+    animation: none; /* No animation on hover */
+}
+
+/*#region SOCIAL MEDIA ICONS*/
+.dashboard-navbar .social-media {
+    list-style: none;
+    display: flex; /* Horizontal layout */
+    gap: 1rem; /* Space between icons */
+    margin-top: 2rem; /* Space below nav-links */
+}
+
+    .dashboard-navbar .social-media li {
+        margin: 0; /* Remove vertical spacing */
+        padding-left: 0; /* No space for dot */
+    }
+
+        /* Explicitly remove dot from social media */
+        .dashboard-navbar .social-media li::before {
+            content: none; /* No dot */
+        }
+
+    .dashboard-navbar .social-media a {
+        display: block;
+        width: 3rem; /* Icon size */
+        height: 3rem;
+    }
+
+    .dashboard-navbar .social-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Optional hover effect for social media icons */
+    .dashboard-navbar .social-media a:hover img {
+        opacity: 0.8;
+    }
+/*#endregion*/
+
+.dashboard-navbar a {
+    color: var(--white-text);
+    text-decoration: none;
+    font-size: 3rem;
+    display: block; /* Makes the whole line clickable */
+}
+
+    .dashboard-navbar a:hover {
+        color: var(--on-hover);
+    }
+/*#endregion*/
+
+/*#endregion*/
+
+/*#region MAIN*/
+.dashboard-main {
+    grid-area: main;
+    width: 100%;
+    margin-top: 100px;
+    padding: 1.25rem;
+    transition: opacity 0.5s ease; /* Smooth fade effect */
+    position: relative;
+    z-index: 1;
+    min-height: 100vh; /* Gör så att main täcker hela skärmhöjden */
+    background-color: whitesmoke;
+    
+}
+.hero-container {
+    display: flex;
+    justify-content: space-around; /* Sprider ut boxarna jämnt */
+    align-items: center;
+    height: 70vh; /* Behåller höjden för boxarna */
+    width: 80%;
+    margin: 0 auto; /* Centrera containern horisontellt */
+    position: relative;
+    text-align: center;
+}
+.main-text-box {
+    background-color: rgba(0, 0, 0, 0.3); /* Slight dark overlay for readability */
+    padding: 2rem;
+    border-radius: 10px; /* Rounded corners for a modern look */
+    text-align: center;
+}
+    .main-text-box h2 {
+        font-size: 1.5rem; /* Larger font for emphasis */
+        font-weight: bold;
+        margin-bottom: 1rem;
+        color: #ffffff; /* Ensure white text */
+    }
+.main-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #ffd700; /* Gold-like color for the button */
+    color: #000000; /* Black text for contrast */
+    text-decoration: none;
+    border-radius: 25px; /* Rounded button */
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+    .main-btn:hover {
+        background-color: #b39500; /* Darker gold on hover */
+    }
+
+.dashboard-main img {
+    max-width: 100%;
+}
+
+body.nav-expanded .dashboard-main {
+    opacity: 0;
+}
+
+.mosaic {
+    display: grid;
+    gap: 1rem;
+    max-width: 1200px; /* Add a max-width to prevent excessive stretching */
+    margin: 0 auto; /* Center the grid */
+}
+
+.mosaic-block {
+    position: relative;
+    display: grid;
+    border-radius: 20px;
+    grid-template-columns: 1fr auto; /* Left column for text, right for heart */
+    grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
+    min-width: 300px; /* Adjust as needed */
+    min-height: 400px; /* Adjust as needed */
+    overflow: hidden;
+    cursor: pointer; /* Indicates it's clickable */
+
+    text-decoration: none;
+}
+
+/* Main recipe image */
+.mosaic-block > img:first-child { /* Targets the recipe image */
+    grid-column: 1 / -1; /* Spans all columns */
+    grid-row: 1 / -1; /* Spans all rows */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    display: block;
+    z-index: 1; /* Keeps it behind other content */
+}
+
+.mosaic-block:hover .recipe-background {
+    transform: scale(1.05); /* Add this line for compatibility */
+}
+
+.mosaic-layout-2 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Expense level */
+.expense-level {
+    grid-column: 1 / -1; /* Spans all columns */
+    grid-row: 4; /* Bottom row */
+    display: flex;
+    gap: 5px;
+    justify-self: end; /* Aligns to right */
+    padding: 10px; /* Consistent spacing from edges */
+    z-index: 10;
+}
+
+.dollar-active,
+.dollar-deactive {
+    width: 30px; /* Adjust size as needed */
+    height: 30px;
+    display: block;
+    object-fit: contain; /* Maintains aspect ratio */
+}
+
+/* Heart icon */
+.mosaic-block > img:not(:first-child) { /* Targets heart image */
+    grid-column: 2; /* Right column */
+    grid-row: 1 / span 2; /* Spans title and time rows */
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    padding: 10px; /* Spacing from top-right corner */
+    z-index: 10;
+}
+
+/* Title */
+.mosaic-block h3 {
+    grid-column: 1; /* Left column */
+    grid-row: 1; /* Top row */
+    margin: 0;
+    padding: 10px; /* Consistent spacing */
+    color: white;
+    z-index: 10;
+}
+
+/* Time */
+.mosaic-block h5 {
+    grid-column: 1; /* Left column */
+    grid-row: 2; /* Second row */
+    margin: 0;
+    padding: 0 10px 10px 10px; /* Spacing below time */
+    color: white;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.mosaic-block-header {
+    position: absolute; /* Position it over the image */
+    top: 0; /* Aligns it to the top of the parent container (recipe image) */
+    left: 0; /* Aligns it to the left of the parent container */
+    right: 0; /* Ensures it stretches across the full width */
+    font-size: 1.3125rem;
+    font-weight: 500;
+    color: var(--white-text);
+    background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
+    display: grid;
+    grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
+    grid-template-rows: 40px auto; /* Two rows for title and time */
+    align-items: start; /* Aligns content to top */
+    z-index: 10;
+}
+
+/* Heart icon */
+.mosaic-block-header img {
+    grid-column: 2; /* Places heart in second column */
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 10px;
+    align-self: end; /* Moves the heart to the bottom of the row */
+    justify-self: end; /* Aligns to right within its grid cell */
+}
+
+/* Active state when clicked */
+.mosaic-block-header img.active {
+    content: url('images/heart-active.png'); /* Replace with white version */
+}
+
+    /* Title */
+.mosaic-block-header h3 {
+    grid-column: 1; /* First column */
+    grid-row: 1; /* First row */
+    margin: 0;
+    color: white;
+}
+
+/* Time */
+.mosaic-block-header h5 {
+    grid-column: 1; /* First column */
+    grid-row: 2; /* Second row */
+    margin: 5px 0 0 0; /* Small top margin for spacing */
+    color: white;
+    font-size: 14px;
+}
+
+
+/*#endregion*/
+
+/*#region FOOTER*/
+.dashboard-footer {
+    grid-area: footer;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
+    text-align: center;
+    transition: opacity 0.5s ease; /* Optional: fade out effect */
+}
+
+body.nav-expanded .dashboard-footer {
+    opacity: 0;
+}
+/*#endregion*/
