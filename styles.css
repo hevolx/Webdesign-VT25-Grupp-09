@@ -320,15 +320,39 @@ body.nav-expanded .dashboard-navbar {
     transition: opacity 0.5s ease; /* Smooth fade effect */
     position: relative;
     z-index: 1;
+    min-height: 100vh; /* Gör så att main täcker hela skärmhöjden */
+    background-image: linear-gradient(rgba(50, 50, 50, 0.5), rgba(50, 50, 50, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
+    background-size: cover; /* Täcker hela ytan */
+    background-position: center;
+}
+.hero-container {
+    display: flex;
+    justify-content: space-around; /* Sprider ut boxarna jämnt */
+    align-items: center;
+    height: 70vh; /* Behåller höjden för boxarna */
+    width: 80%;
+    margin: 0 auto; /* Centrera containern horisontellt */
+    position: relative;
+}
+.grid-item.text-box {
+    grid-column: 3 / 4; /* Placera textrutan i den tredje kolumnen */
+    grid-row: 1 / 3; /* Spänner över båda raderna */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.5rem;
+    text-align: left;
 }
 
 .dashboard-main img {
     max-width: 100%;
 }
 
-    body.nav-expanded .dashboard-main {
-        opacity: 0;
-    }
+body.nav-expanded .dashboard-main {
+    opacity: 0;
+}
 
 .mosaic {
     display: grid;
@@ -351,21 +375,21 @@ body.nav-expanded .dashboard-navbar {
     text-decoration: none;
 }
 
-    /* Main recipe image */
-    .mosaic-block > img:first-child { /* Targets the recipe image */
-        grid-column: 1 / -1; /* Spans all columns */
-        grid-row: 1 / -1; /* Spans all rows */
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-        display: block;
-        z-index: 1; /* Keeps it behind other content */
-    }
+/* Main recipe image */
+.mosaic-block > img:first-child { /* Targets the recipe image */
+    grid-column: 1 / -1; /* Spans all columns */
+    grid-row: 1 / -1; /* Spans all rows */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    display: block;
+    z-index: 1; /* Keeps it behind other content */
+}
 
-    .mosaic-block:hover .recipe-background {
-        transform: scale(1.05); /* Add this line for compatibility */
-    }
+.mosaic-block:hover .recipe-background {
+    transform: scale(1.05); /* Add this line for compatibility */
+}
 
 .mosaic-layout-2 {
     grid-template-columns: 1fr 1fr 1fr;
@@ -438,38 +462,38 @@ body.nav-expanded .dashboard-navbar {
     z-index: 10;
 }
 
-    /* Heart icon */
-    .mosaic-block-header img {
-        grid-column: 2; /* Places heart in second column */
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
-        margin-right: 10px;
-        align-self: end; /* Moves the heart to the bottom of the row */
-        justify-self: end; /* Aligns to right within its grid cell */
-    }
+/* Heart icon */
+.mosaic-block-header img {
+    grid-column: 2; /* Places heart in second column */
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 10px;
+    align-self: end; /* Moves the heart to the bottom of the row */
+    justify-self: end; /* Aligns to right within its grid cell */
+}
 
-        /* Active state when clicked */
-        .mosaic-block-header img.active {
-            content: url('images/heart-active.png'); /* Replace with white version */
-        }
+/* Active state when clicked */
+.mosaic-block-header img.active {
+    content: url('images/heart-active.png'); /* Replace with white version */
+}
 
     /* Title */
-    .mosaic-block-header h3 {
-        grid-column: 1; /* First column */
-        grid-row: 1; /* First row */
-        margin: 0;
-        color: white;
-    }
+.mosaic-block-header h3 {
+    grid-column: 1; /* First column */
+    grid-row: 1; /* First row */
+    margin: 0;
+    color: white;
+}
 
-    /* Time */
-    .mosaic-block-header h5 {
-        grid-column: 1; /* First column */
-        grid-row: 2; /* Second row */
-        margin: 5px 0 0 0; /* Small top margin for spacing */
-        color: white;
-        font-size: 14px;
-    }
+/* Time */
+.mosaic-block-header h5 {
+    grid-column: 1; /* First column */
+    grid-row: 2; /* Second row */
+    margin: 5px 0 0 0; /* Small top margin for spacing */
+    color: white;
+    font-size: 14px;
+}
 
 
 /*#endregion*/
