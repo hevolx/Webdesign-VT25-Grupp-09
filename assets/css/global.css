@@ -1,0 +1,42 @@
+﻿/*----------------------------------------*/
+/*            Color Theme Variables       */
+/*----------------------------------------*/
+:root {
+    --white-text: #FAFDFF;
+    --black-text: #0A1016;
+    --header-nav: #111E29;
+    --dark-blue: #2F6874;
+    --light-blue: #829AA3;
+    --on-hover: #e0f0ff;
+}
+
+/*----------------------------------------*/
+/*       Global Reset and Box Sizing      */
+/*----------------------------------------*/
+* {  
+   margin: 0;  
+   padding: 0;  
+   box-sizing: border-box;  
+}
+
+/*----------------------------------------*/
+/*              Body Styles               */
+/*----------------------------------------*/
+body {
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 16px; /* 1rem = 16px */
+    line-height: 1.7;
+    color: var(--black-text);
+    background-color: var(--light-blue);
+    min-block-size: 100vh;
+    min-block-size: 100dvh; /* Good for mobile devices. Dynamic viewport hight */
+
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout */
+    grid-template-rows: auto 1fr auto; /* Header, main, footer */
+    grid-template-areas:
+        'header'
+        'main'
+        'footer';
+    transition: grid-template-rows 0.5s ease;
+}
