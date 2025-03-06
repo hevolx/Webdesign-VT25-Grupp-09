@@ -68,10 +68,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="images\food-background.jpg" />
-    <Content Include="images\hero-image-dark.jpg" />
-    <Content Include="images\hero-image-food.jpg" />
-    <Content Include="images\hero-image-vegetables.jpg" />
-    <Content Include="images\hero-image-white.jpg" />
     <Content Include="recipes\breakfast.html" />
     <Content Include="recipes\breakfast\porridge.html" />
     <Content Include="recipes\breakfast\blueberry-smoothie.html" />
