@@ -19,7 +19,7 @@ body {
     font-size: 16px; /* 1rem = 16px */
     line-height: 1.7;
     color: var(--black-text);
-    background-color: var(--light-blue);
+    background-color: whitesmoke;
     min-block-size: 100vh;
     min-block-size: 100dvh; /* Good for mobile devices. Dynamic viewport hight */
 
@@ -269,32 +269,32 @@ body.nav-expanded .dashboard-navbar {
     margin-top: 2rem; /* Space below nav-links */
 }
 
-    .dashboard-navbar .social-media li {
-        margin: 0; /* Remove vertical spacing */
-        padding-left: 0; /* No space for dot */
-    }
+.dashboard-navbar .social-media li {
+    margin: 0; /* Remove vertical spacing */
+    padding-left: 0; /* No space for dot */
+}
 
-        /* Explicitly remove dot from social media */
-        .dashboard-navbar .social-media li::before {
-            content: none; /* No dot */
-        }
+/* Explicitly remove dot from social media */
+.dashboard-navbar .social-media li::before {
+    content: none; /* No dot */
+}
 
-    .dashboard-navbar .social-media a {
-        display: block;
-        width: 3rem; /* Icon size */
-        height: 3rem;
-    }
+.dashboard-navbar .social-media a {
+    display: block;
+    width: 3rem; /* Icon size */
+    height: 3rem;
+}
 
-    .dashboard-navbar .social-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+.dashboard-navbar .social-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
-    /* Optional hover effect for social media icons */
-    .dashboard-navbar .social-media a:hover img {
-        opacity: 0.8;
-    }
+/* Optional hover effect for social media icons */
+.dashboard-navbar .social-media a:hover img {
+    opacity: 0.8;
+}
 /*#endregion*/
 
 .dashboard-navbar a {
@@ -314,164 +314,55 @@ body.nav-expanded .dashboard-navbar {
 /*#region MAIN*/
 .dashboard-main {
     grid-area: main;
-    width: 100%;
-    margin-top: 100px;
+    padding-top: 4.5rem; /* Justerad till ungefär header-höjden + padding (ca 72px baserat på 1.25rem + innehåll) */
+    padding-bottom: 1rem;
     padding: 1.25rem;
     transition: opacity 0.5s ease; /* Smooth fade effect */
     position: relative;
     z-index: 1;
-}
-
-.dashboard-main img {
-    max-width: 100%;
-}
-
-    body.nav-expanded .dashboard-main {
-        opacity: 0;
-    }
-
-.mosaic {
-    display: grid;
-    gap: 1rem;
-    max-width: 1200px; /* Add a max-width to prevent excessive stretching */
-    margin: 0 auto; /* Center the grid */
-}
-
-.mosaic-block {
-    position: relative;
-    display: grid;
-    border-radius: 20px;
-    grid-template-columns: 1fr auto; /* Left column for text, right for heart */
-    grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
-    min-width: 300px; /* Adjust as needed */
-    min-height: 400px; /* Adjust as needed */
-    overflow: hidden;
-    cursor: pointer; /* Indicates it's clickable */
-
-    text-decoration: none;
-}
-
-    /* Main recipe image */
-    .mosaic-block > img:first-child { /* Targets the recipe image */
-        grid-column: 1 / -1; /* Spans all columns */
-        grid-row: 1 / -1; /* Spans all rows */
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-        display: block;
-        z-index: 1; /* Keeps it behind other content */
-    }
-
-    .mosaic-block:hover .recipe-background {
-        transform: scale(1.05); /* Add this line for compatibility */
-    }
-
-.mosaic-layout-2 {
-    grid-template-columns: 1fr 1fr 1fr;
-}
-
-/* Expense level */
-.expense-level {
-    grid-column: 1 / -1; /* Spans all columns */
-    grid-row: 4; /* Bottom row */
+    min-height: 100vh; /* Gör så att main täcker hela skärmhöjden */
+    background-image: linear-gradient(rgba(50, 50, 50, 0.5), rgba(50, 50, 50, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
+    background-size: cover; /* Täcker hela ytan */
+    background-position: center;
+    color: #ffffff; /* White text for contrast */
     display: flex;
-    gap: 5px;
-    justify-self: end; /* Aligns to right */
-    padding: 10px; /* Consistent spacing from edges */
-    z-index: 10;
 }
-
-.dollar-active,
-.dollar-deactive {
-    width: 30px; /* Adjust size as needed */
-    height: 30px;
-    display: block;
-    object-fit: contain; /* Maintains aspect ratio */
+.background-container {
+    display: flex;
+    justify-content: space-around; /* Sprider ut boxarna jämnt */
+    align-items: flex-start;
+    height: 70vh; /* Behåller höjden för boxarna */
+    width: 80%;
+    margin: 0 auto; /* Centrera containern horisontellt */
+    position: relative;
+    text-align: center;
 }
-
-/* Heart icon */
-.mosaic-block > img:not(:first-child) { /* Targets heart image */
-    grid-column: 2; /* Right column */
-    grid-row: 1 / span 2; /* Spans title and time rows */
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    padding: 10px; /* Spacing from top-right corner */
-    z-index: 10;
+.main-text-box {
+    background-color: rgba(0, 0, 0, 0.3); /* Slight dark overlay for readability */
+    padding: 2rem;
+    border-radius: 10px; /* Rounded corners for a modern look */
+    text-align: center;
+    margin-top : 16rem; /* Space from the top */
 }
-
-/* Title */
-.mosaic-block h3 {
-    grid-column: 1; /* Left column */
-    grid-row: 1; /* Top row */
-    margin: 0;
-    padding: 10px; /* Consistent spacing */
-    color: white;
-    z-index: 10;
-}
-
-/* Time */
-.mosaic-block h5 {
-    grid-column: 1; /* Left column */
-    grid-row: 2; /* Second row */
-    margin: 0;
-    padding: 0 10px 10px 10px; /* Spacing below time */
-    color: white;
-    font-size: 14px;
-    z-index: 10;
-}
-
-.mosaic-block-header {
-    position: absolute; /* Position it over the image */
-    top: 0; /* Aligns it to the top of the parent container (recipe image) */
-    left: 0; /* Aligns it to the left of the parent container */
-    right: 0; /* Ensures it stretches across the full width */
-    font-size: 1.3125rem;
-    font-weight: 500;
-    color: var(--white-text);
-    background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
-    display: grid;
-    grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
-    grid-template-rows: 40px auto; /* Two rows for title and time */
-    align-items: start; /* Aligns content to top */
-    z-index: 10;
-}
-
-    /* Heart icon */
-    .mosaic-block-header img {
-        grid-column: 2; /* Places heart in second column */
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
-        margin-right: 10px;
-        align-self: end; /* Moves the heart to the bottom of the row */
-        justify-self: end; /* Aligns to right within its grid cell */
+    .main-text-box h2 {
+        font-size: 1.5rem; /* Larger font for emphasis */
+        font-weight: bold;
+        margin-bottom: 1rem;
+        color: #ffffff; /* Ensure white text */
     }
-
-        /* Active state when clicked */
-        .mosaic-block-header img.active {
-            content: url('images/heart-active.png'); /* Replace with white version */
-        }
-
-    /* Title */
-    .mosaic-block-header h3 {
-        grid-column: 1; /* First column */
-        grid-row: 1; /* First row */
-        margin: 0;
-        color: white;
+.main-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #ffd700; /* Gold-like color for the button */
+    color: #000000; /* Black text for contrast */
+    text-decoration: none;
+    border-radius: 25px; /* Rounded button */
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+    .main-btn:hover {
+        background-color: #b39500; /* Darker gold on hover */
     }
-
-    /* Time */
-    .mosaic-block-header h5 {
-        grid-column: 1; /* First column */
-        grid-row: 2; /* Second row */
-        margin: 5px 0 0 0; /* Small top margin for spacing */
-        color: white;
-        font-size: 14px;
-    }
-
-
 /*#endregion*/
 
 /*#region FOOTER*/
