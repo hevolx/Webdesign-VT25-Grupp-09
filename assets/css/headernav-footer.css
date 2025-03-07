@@ -1,0 +1,342 @@
+﻿/*#region HEADER*/
+/*----------------------------------------*/
+/*             Header Styles              */
+/*----------------------------------------*/
+.dashboard-header {
+    grid-area: header;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1rem 1fr 2rem; /* Title on left, button on right */
+    align-items: center;
+    position: fixed;
+    z-index: 100; /* Keep header above navbar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow */
+    top: 0;
+    width: 100%; /* Ensures it spans the full width */
+}
+
+    /* Header Title */
+    .dashboard-header h1 {
+        transition: transform 0.75s ease; /* Smooth animation for h1 */
+        justify-self: start; /* Default: aligned to the left */
+    }
+
+    /* Header Title Animation when Navigation is Expanded */
+    body.nav-expanded .dashboard-header h1 {
+        transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
+    }
+
+    /* Header Title Animation when Navigation is Closing */
+    body.nav-closing .dashboard-header h1 {
+        transform: translateX(0); /* Back to left */
+    }
+
+    /* Header Navigation Button */
+    .dashboard-header button {
+        background-color: var(--white-text);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        width: 2rem;
+        height: 2rem;
+        justify-self: end;
+    }
+    .dashboard-header button:hover {
+        background-color: var(--on-hover); /* Slight color change on hover */
+        transform: scale(1.1); /* Slight scale-up effect */
+    }
+/*#endregion*/
+
+/*#region NAVBAR*/
+/*----------------------------------------*/
+/*         Navigation Bar Styles          */
+/*----------------------------------------*/
+.dashboard-navbar {
+    position: fixed;
+    top: 4.5rem; /* Start below the header */
+    left: 0;
+    width: 100%;
+    color: var(--white-text);
+    background-color: var(--dark-blue);
+    padding: 2rem;
+    transform: translateY(-150%); /* Hidden above the screen initially */
+    transition: transform 0.75s ease; /*Smooth transition */
+    z-index: 5;
+    height: calc(100vh - 4.5rem);
+    overflow-y: visible;
+    display: flex; /* Center content */
+    flex-direction: column; /* Stack the two <ul> elements vertically */
+    align-items: center; /* Center horizontally */
+}
+
+/* Navigation Bar when Expanded */
+body.nav-expanded .dashboard-navbar {
+    transform: translateY(0); /* Slide down when expanded */
+}
+
+/* Navigation Bar when Closing */
+body.nav-closing .dashboard-navbar {
+    transform: translateY(-100%);  /* Hidden */
+    transition: transform 1s ease;
+}
+/* Header Navigation (Menu in the Middle of Navbar) */
+.header-nav {
+    display: flex; /* Ensure flexbox is used */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+}
+
+/* Combined Styles for Navigation Links */
+.nav-links,
+.header-nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+    /* Styles for Navigation List Items */
+    .nav-links li,
+    .header-nav-links li {
+        position: relative; /* For dot positioning */
+        transition: all 0.3s ease; /* Smooth transition for any changes */
+    }
+
+    /* Additional Styles for Header Navigation Links */
+    .header-nav-links li {
+        display: inline-block; /* Keep items inline */
+        padding-left: 0; /* No space for dot in header */
+        margin: 0 1.5rem; /* Spacing between menu items */
+    }
+
+    /* Additional Styles for Sidebar Navigation Links */
+    .dashboard-navbar .nav-links li {
+        margin: 1rem 0;
+        text-align: left;
+        padding-left: 2.5rem; /* Space for the dot */
+    }
+        /* Style for the Dot in Sidebar Navigation */
+        .dashboard-navbar .nav-links li::before {
+            content: '•'; /* Dot character */
+            position: absolute;
+            color: var(--white-text);
+            font-size: 3.5rem; /* Adjust dot size */
+            line-height: 4.5rem; /* Align with text */
+            opacity: 0;
+            left: 10%;
+            transition: all 0.5s ease;
+        }
+
+        /* Hover State for Dot in Sidebar Navigation */
+        .dashboard-navbar .nav-links li:hover::before {
+            opacity: 1;
+            left: 0;
+            transition: all 0.75s ease;
+        }
+
+        /* Active State for Dot in Sidebar Navigation */
+        .dashboard-navbar .nav-links li.active::before {
+            opacity: 1; /* Always visible for active item */
+            left: 0; /* Stay on left for active item */
+            transition: none; /* No transition on hover */
+
+            animation: none; /* No animation */
+        }
+
+/* Style for the Dot Under Text in Header Navigation */
+.header-nav-links li::after {
+    content: '•'; /* Dot character */
+    display: block;
+    color: var(--white-text);
+    font-size: 2rem; /* Adjust dot size as needed */
+    line-height: 0; /* Align with text */
+    opacity: 0;
+    text-align: center;
+    margin-top: 2px; /* Space between text and dot */
+    transition: opacity 0.5s ease;
+}
+
+    /* Hover State for Dot in Header Navigation */
+    .header-nav-links li:hover::after {
+        opacity: 1;
+        transition: opacity 0.75s ease;
+    }
+
+    /* Active State for Dot in Header Navigation */
+    .header-nav-links li.active::after {
+        opacity: 1; /* Always visible for active item */
+        transition: none; /* No transition on hover */
+    }
+
+    /* Header Navigation Links */
+    .header-nav-links a {
+        color: white;
+        text-decoration: none;
+    }
+
+/* Show Header Navigation Links on Larger Screens */
+@media (min-width: 769px) {
+    .header-nav-links {
+        display: flex; /* Show menu items in header */
+    }
+
+    .dashboard-header button {
+        display: block; /* Ensure button is always visible */
+    }
+}
+
+/* Hide Header Navigation Links on Smaller Screens */
+@media (max-width: 768px) {
+    .header-nav-links {
+        display: none; /* Hide menu items by default on small screens */
+    }
+}
+
+/* Initial position of header-nav-links */
+.header-nav-links {
+    transform: translateY(0);
+    transition: transform 0.5s ease;
+}
+
+/* When navigation is expanded, move header-nav-links upwards */
+body.nav-expanded .header-nav-links {
+    transform: translateY(-250%);
+}
+
+/* When navigation is closing, return header-nav-links to original position */
+body.nav-closing .header-nav-links {
+    transform: translateY(0);
+}
+
+/*#region Drop down*/
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+}
+
+/* Show Dropdown Content on Hover of the Parent .dropdown */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Dropdown Content */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    top: 100%;
+    z-index: 101;
+    
+}
+
+    /* Dropdown Links */
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+
+    /* Dropdown Hover Effect */
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+
+    /* Dropdown Styles in Sidebar Navigation */
+    .dashboard-navbar .dropdown-content {
+        background-color: white;
+        left: 2.5rem;
+    }
+
+    .dashboard-navbar .dropdown-content a {
+        color: black;
+        font-size: 2rem;
+    }
+
+    .dashboard-navbar .dropdown-content a:hover {
+        background-color: var(--on-hover);
+}
+/*#endregion*/
+
+/*#endregion*/
+
+/*#region NAVBAR LIST*/
+/*----------------------------------------*/
+/*    Navigation Links in Sidebar         */
+/*----------------------------------------*/
+.dashboard-navbar .nav-links {
+    list-style: none;
+    max-width: 300px;
+}
+
+/* Styles for Navigation Links in Sidebar */
+.dashboard-navbar a {
+    color: var(--white-text);
+    text-decoration: none;
+    font-size: 3rem;
+    display: block; /* Makes the whole line clickable */
+}
+
+    .dashboard-navbar a:hover {
+        color: var(--on-hover);
+    }
+/* #endregion */
+/* #region SOCIAL MEDIA ICONS */
+/*----------------------------------------*/
+/*         Social Media Icons             */
+/*----------------------------------------*/
+.dashboard-navbar .social-media {
+    list-style: none;
+    display: flex; /* Horizontal layout */
+    gap: 1rem; /* Space between icons */
+    margin-top: 2rem; /* Space below nav-links */
+}
+
+    .dashboard-navbar .social-media li {
+        margin: 0; /* Remove vertical spacing */
+        padding-left: 0; /* No space for dot */
+    }
+
+        /* Explicitly remove dot from social media */
+        .dashboard-navbar .social-media li::before {
+            content: none; /* No dot */
+        }
+
+    .dashboard-navbar .social-media a {
+        display: block;
+        width: 3rem; /* Icon size */
+        height: 3rem;
+    }
+
+    .dashboard-navbar .social-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Hover Effect for Social Media Icons */
+    .dashboard-navbar .social-media a:hover img {
+        opacity: 0.6;
+    }
+
+/*#endregion*/
+
+/*#region FOOTER*/
+/*----------------------------------------*/
+/*              Footer Styles             */
+/*----------------------------------------*/
+.dashboard-footer {
+    grid-area: footer;
+    background-color: var(--header-nav);
+    color: var(--white-text);
+    padding: 1.25rem;
+    text-align: center;
+    transition: opacity 0.5s ease; /* fade out effect */
+}
+
+body.nav-expanded .dashboard-footer {
+    opacity: 0;
+}
+/*#endregion*/
