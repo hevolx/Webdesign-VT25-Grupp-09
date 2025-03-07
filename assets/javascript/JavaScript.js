@@ -1,0 +1,100 @@
+﻿document.addEventListener('DOMContentLoaded', async () => {
+    await includeHTML();
+    // Toggle navigation menu
+    const resizeBtn = document.getElementById('resize');
+    const body = document.body;
+
+    resizeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        body.classList.toggle('nav-expanded'); // Öppnar/stänger hamburgarmenyn
+    });
+
+    //const navLinks = document.querySelectorAll('.dashboard-navbar li');
+
+    //// Navigation link active state
+    //navLinks.forEach(link => {
+    //    link.addEventListener('click', (e) => {
+    //        // Remove active class from all items
+    //        navLinks.forEach(item => item.classList.remove('active'));
+    //        // Add active class to clicked item
+    //        e.currentTarget.classList.add('active');
+    //    });
+    //});
+
+    // Get the current page path
+    const currentPath = window.location.pathname.split('/').pop();
+
+    // Select all navigation links in header and navbar
+    const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
+
+    navLinks.forEach(link => {
+        // Get the href attribute of each link
+        const linkPath = link.getAttribute('href');
+
+        // Compare the current path with the link's href
+        if (linkPath === currentPath) {
+            // Add 'active' class to the parent <li> element
+            link.parentElement.classList.add('active');
+        } else {
+            // Remove 'active' class if it's there
+            link.parentElement.classList.remove('active');
+        }
+    });
+
+    // Heart icon toggle
+    const heartIcons = document.querySelectorAll('.mosaic-block-header img');
+    heartIcons.forEach(icon => {
+
+        // Add click event listener
+        icon.addEventListener('click', () => {
+            // Toggle the 'active' class
+            icon.classList.toggle('active');
+        });
+    });
+});
+
+
+function includeHTML() {
+    const includes = document.querySelectorAll('[id$="-placeholder"]');
+
+    const fetchPromises = Array.from(includes).map((el) => {
+        const id = el.id;
+        let file = '';
+
+        switch (id) {
+            case 'headernav-main-placeholder':
+                file = '/assets/html/headernav-main.html';
+                break;
+            case 'headernav-recipes-placeholder':
+                file = '/assets/html/headernav-recipes.html';
+                break;
+            case 'headernav-recipes-mainmeal-placeholder':
+                file = '/assets/html/headernav-recipes-mainmeal.html';
+                break;
+            case 'headernav-recipes-breakfast-placeholder':
+                file = '/assets/html/headernav-recipes-breakfast.html';
+                break;
+            case 'footer-placeholder':
+                file = '/assets/html/footer.html';
+                break;
+            // Add more cases if you have additional placeholders
+            default:
+                return Promise.resolve(); // No file to fetch
+        }
+
+        return fetch(file)
+            .then(response => {
+                if (response.ok) return response.text();
+                else return `<div>Error loading ${file}: ${response.statusText}</div>`;
+            })
+            .then(content => {
+                el.outerHTML = content;
+            })
+            .catch(error => {
+                el.outerHTML = `<div>Error loading ${file}: ${error.message}</div>`;
+            });
+    });
+
+    // Return a Promise that resolves when all includes are loaded
+    return Promise.all(fetchPromises);
+}
