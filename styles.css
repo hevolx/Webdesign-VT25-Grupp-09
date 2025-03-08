@@ -8,7 +8,7 @@
     position: relative;
     z-index: 1;
     min-height: 100vh; /* Gör så att main täcker hela skärmhöjden */
-    background-image: linear-gradient(rgba(50, 50, 50, 0.5), rgba(50, 50, 50, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
     background-size: cover; /* Täcker hela ytan */
     background-position: center;
     color: #ffffff; /* White text for contrast */
@@ -23,6 +23,7 @@
     margin: 0 auto; /* Centrera containern horisontellt */
     position: relative;
     text-align: center;
+    
 }
 .main-text-box {
     background-color: rgba(0, 0, 0, 0.3); /* Slight dark overlay for readability */
