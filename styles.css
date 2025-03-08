@@ -127,10 +127,12 @@
 /* Why Us */
 .why-us {
     padding: 3rem 1.25rem;
-    background-color: rgba(0, 0, 0, 0.7); /* Mörkare bakgrund */
+    background-color: white; /* Mörkare bakgrund */
     border-radius: 15px;
     max-width: 1200px;
     margin: 2rem auto;
+    color: black;
+    
 }
 
     .why-us h2 {
@@ -154,6 +156,7 @@
         width: 60px;
         height: 60px;
         margin-bottom: 1rem;
+        colo
     }
 
     .why-item h3 {

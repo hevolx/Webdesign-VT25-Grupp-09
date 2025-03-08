@@ -76,6 +76,8 @@
     <Content Include="assets\html\headernav-recipes.html" />
     <Content Include="assets\html\headernav-main.html" />
     <Content Include="images\money-bag-icon.png" />
+    <Content Include="images\student-icon.png" />
+    <Content Include="images\time-icon.png" />
     <Content Include="recipes\breakfast.html" />
     <Content Include="recipes\breakfast\porridge.html" />
     <Content Include="recipes\breakfast\blueberry-smoothie.html" />
