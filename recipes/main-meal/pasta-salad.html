@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Pasta salad | Studentrecipe</title>
 </head>
 <body>
@@ -34,22 +35,28 @@
                     </div>
                     <p>A vibrant and refreshing pasta salad bursting with juicy tomatoes, briny olives, peppery arugula, and crisp cucumber, paired with sweet corn and tender pasta, all tossed in a zesty dressing. Ideal for a sunny picnic or a light weekday lunch.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>Salad</content>
-                        <li>225g pasta (e.g., fusilli, penne, or farfalle)</li>
-                        <li>150g cherry tomatoes, halved</li>
-                        <li>75g black or green olives, pitted and sliced</li>
-                        <li>1 medium cucumber, diced</li>
-                        <li>150g canned corn</li>
-                        <li>1 bell pepper (red or yellow), diced</li>
-                        <li>50g fresh arugula (optional)</li>
+                        <li data-base-quantity="225">225g pasta (e.g., fusilli, penne, or farfalle)</li>
+                        <li data-base-quantity="150">150g cherry tomatoes, halved</li>
+                        <li data-base-quantity="75">75g black or green olives, pitted and sliced</li>
+                        <li data-base-quantity="1">1 medium cucumber, diced</li>
+                        <li data-base-quantity="150">150g canned corn</li>
+                        <li data-base-quantity="1">1 bell pepper (red or yellow), diced</li>
+                        <li data-base-quantity="50">50g fresh arugula (optional)</li>
                         <content>Dressing</content>
-                        <li>3 tbsp olive oil</li>
-                        <li>1 tsp dijon mustard</li>
-                        <li>1 garlic clove, diced</li>
-                        <li>1 tbsp lemon juice</li>
+                        <li data-base-quantity="3">3 tbsp olive oil</li>
+                        <li data-base-quantity="1">1 tsp dijon mustard</li>
+                        <li data-base-quantity="1">1 garlic clove, diced</li>
+                        <li data-base-quantity="1">1 tbsp lemon juice</li>
                     </ul>
                 </div>
             </div>
@@ -71,6 +78,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

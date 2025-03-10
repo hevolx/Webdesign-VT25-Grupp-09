@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Beef stew | Studentrecipe</title>
 </head>
 <body>
@@ -34,20 +35,26 @@
                     </div>
                     <p>A comforting beef stew brimming with tender chunks of meat, hearty potatoes, and sweet carrots, all simmered in a rich, savory broth. Ideal for a chilly evening or a soul-warming weekend meal.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>For the Stew</content>
-                        <li>900g beef chuck or stewing beef</li>
-                        <li>1 large onion, chopped</li>
-                        <li>2-3 garlic cloves, minced</li>
-                        <li>1L beef broth</li>
-                        <li>680g potatoes</li>
-                        <li>450g carrots</li>
-                        <li>1 tbsp flour (optional, for thickening)</li>
+                        <li data-base-quantity="900">900g beef chuck or stewing beef</li>
+                        <li data-base-quantity="1">1 large onion, chopped</li>
+                        <li data-base-quantity="3">3 garlic cloves, minced</li>
+                        <li data-base-quantity="1">1L beef broth</li>
+                        <li data-base-quantity="680">680g potatoes</li>
+                        <li data-base-quantity="450">450g carrots</li>
+                        <li data-base-quantity="1">1 tbsp flour (optional, for thickening)</li>
                         <li>fresh parsley (optional)</li>
-                        <li>1 tsp dried thyme (optional)</li>
-                        <li>1 tsp dried rosemary (optional)</li>
+                        <li data-base-quantity="1">1 tsp dried thyme (optional)</li>
+                        <li data-base-quantity="1">1 tsp dried rosemary (optional)</li>
                     </ul>
                 </div>
             </div>
@@ -72,6 +79,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

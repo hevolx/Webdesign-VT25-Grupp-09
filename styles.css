@@ -42,8 +42,8 @@
 .main-btn {
     display: inline-block;
     padding: 1rem 2rem;
-    background-color: #ffd700;
-    color: #000000;
+    background-color: var(--header-nav);
+    color: var(--white-text);
     text-decoration: none;
     border-radius: 25px;
     font-weight: bold;
@@ -51,83 +51,14 @@
 }
 
     .main-btn:hover {
-        background-color: #b39500;
+        background-color: var(--light-blue);
     }
 
-/* Featured Recipes */
-.featured-recipes {
-    padding: 3rem 1.25rem;
-    background-color: rgba(255, 255, 255, 0.95); /* Nästan helt vit för tydlighet */
-    color: #333;
-    border-radius: 15px;
-    max-width: 1200px;
-    margin: 2rem auto; /* Centrera med marginal */
-}
-
-    .featured-recipes h2 {
-        text-align: center;
-        font-size: 2rem;
-        margin-bottom: 2rem;
-        color: #333;
-    }
-
-.recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Flexibel grid */
-    gap: 2rem;
-    padding: 0 1rem;
-}
-
-.recipe-card {
-    background-color: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    transition: transform 0.3s ease;
-}
-
-    .recipe-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .recipe-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .recipe-card h3 {
-        font-size: 1.5rem;
-        margin: 1rem 0 0.5rem;
-        color: #333;
-    }
-
-    .recipe-card p {
-        font-size: 1rem;
-        color: #666;
-        margin-bottom: 1rem;
-    }
-
-.recipe-btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background-color: #ffd700;
-    color: #000;
-    text-decoration: none;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    transition: background-color 0.3s ease;
-}
-
-    .recipe-btn:hover {
-        background-color: #b39500;
-    }
 
 /* Why Us */
 .why-us {
     padding: 3rem 1.25rem;
-    background-color: white; /* Mörkare bakgrund */
+    background-color: white;
     border-radius: 15px;
     max-width: 1200px;
     margin: 2rem auto;
@@ -156,7 +87,6 @@
         width: 60px;
         height: 60px;
         margin-bottom: 1rem;
-        colo
     }
 
     .why-item h3 {
@@ -173,7 +103,7 @@
     padding: 3rem 1.25rem;
     text-align: center;
     background-color: rgba(255, 255, 255, 0.95);
-    color: #333;
+    color: black;
     border-radius: 15px;
     max-width: 800px;
     margin: 2rem auto;

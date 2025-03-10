@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Moule frites | Studentrecipe</title>
 </head>
 <body>
@@ -34,19 +35,25 @@
                     </div>
                     <p>A steaming bowl of plump, tender mussels bathed in a fragrant white wine and garlic broth, paired with golden, crispy fries. A delightful seaside classic perfect for a casual dinner or a special weekend indulgence.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>For the Mussels</content>
-                        <li>900g fresh mussels, cleaned and debearded</li>
-                        <li>2 tbsp unsalted butter</li>
-                        <li>2 shallots, finely chopped</li>
-                        <li>2-3 garlic cloves, minced</li>
-                        <li>240 ml dry white wine (e.g., Sauvignon Blanc)</li>
-                        <li>1 tbsp fresh parsley, chopped</li>
-                        <li>120ml heavy cream (optional, for a richer broth)</li>
+                        <li data-base-quantity="900">900g fresh mussels, cleaned and debearded</li>
+                        <li data-base-quantity="2">2 tbsp unsalted butter</li>
+                        <li data-base-quantity="2">2 shallots, finely chopped</li>
+                        <li data-base-quantity="2">2 garlic cloves, minced</li>
+                        <li data-base-quantity="240">240 ml dry white wine (e.g., Sauvignon Blanc)</li>
+                        <li data-base-quantity="1">1 tbsp fresh parsley, chopped</li>
+                        <li data-base-quantity="120">120ml heavy cream (optional, for a richer broth)</li>
                         <content>For the Fries</content>
-                        <li>800g frozen fries</li>
+                        <li data-base-quantity="800">800g frozen fries</li>
                         <li>Salt and pepper</li>
                     </ul>
                 </div>
@@ -70,6 +77,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>
