@@ -2,11 +2,12 @@
 .dashboard-main {
     grid-area: main;
     width: 100%;
-    margin-top: 100px;
+    margin-top: 94px;
     padding: 1.25rem;
     transition: opacity 0.5s ease; /* Smooth fade effect */
     position: relative;
     z-index: 1;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
 }
 
 .dashboard-main img {
@@ -34,7 +35,7 @@
     min-height: 400px; /* Adjust as needed */
     overflow: hidden;
     cursor: pointer; /* Indicates it's clickable */
-
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     text-decoration: none;
 }
 
@@ -120,9 +121,10 @@
     background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
     display: grid;
     grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
-    grid-template-rows: 40px auto; /* Two rows for title and time */
+    grid-template-rows: auto auto; 
     align-items: start; /* Aligns content to top */
     z-index: 10;
+    padding: 15px;
 }
 
     /* Heart icon */
@@ -157,4 +159,76 @@
         color: white;
         font-size: 14px;
     }
+/*#endregion*/
+
+/*#region Responsive*/
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    .mosaic-layout-2 {
+        grid-template-columns: 1fr 1fr; /* Två kolumner istället för tre */
+    }
+
+    .mosaic-block {
+        min-width: 0; /* Ta bort min-width så att den anpassar sig */
+        min-height: 300px; /* Minska höjden för mindre skärmar */
+    }
+
+    .mosaic-block-header {
+        font-size: 1.1rem; /* Mindre textstorlek */
+    }
+
+    .dollar-active,
+    .dollar-deactive {
+        width: 25px; /* Mindre dollar-ikoner */
+        height: 25px;
+    }
+
+    .mosaic-block-header img {
+        width: 25px; /* Mindre hjärta */
+        height: 25px;
+    }
+
+    .dashboard-main {
+        padding: 0.75rem; /* Minska padding på mindre skärmar */
+        margin-top: 70px; /* Justera marginal för att passa mindre header */
+    }
+}
+
+/* Mobiler (max-width: 480px) */
+@media (max-width: 480px) {
+    .mosaic-layout-2 {
+        grid-template-columns: 1fr; /* En kolumn för små skärmar */
+    }
+
+    .mosaic-block {
+        min-height: 250px; /* Ännu mindre höjd */
+    }
+
+    .mosaic-block-header {
+        font-size: 1rem; /* Ännu mindre text */
+    }
+
+    .dollar-active,
+    .dollar-deactive {
+        width: 20px; /* Mindre ikoner */
+        height: 20px;
+    }
+
+    .mosaic-block-header img {
+        width: 20px; /* Mindre hjärta */
+        height: 20px;
+    }
+
+    .expense-level {
+        padding: 5px; /* Mindre padding för att spara utrymme */
+    }
+
+    .mosaic {
+        gap: 0.5rem; /* Minska mellanrum mellan boxar */
+    }
+
+    .dashboard-main {
+        padding: 0.5rem; /* Ännu mindre padding */
+    }
+}
 /*#endregion*/
