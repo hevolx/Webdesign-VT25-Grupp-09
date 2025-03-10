@@ -21,25 +21,25 @@
     //    });
     //});
 
-    // Get the current page path
-    const currentPath = window.location.pathname.split('/').pop();
+    //// Get the current page path
+    //const currentPath = window.location.pathname.split('/').pop();
 
-    // Select all navigation links in header and navbar
-    const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
+    //// Select all navigation links in header and navbar
+    //const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
 
-    navLinks.forEach(link => {
-        // Get the href attribute of each link
-        const linkPath = link.getAttribute('href');
+    //navLinks.forEach(link => {
+    //    // Get the href attribute of each link
+    //    const linkPath = link.getAttribute('href');
 
-        // Compare the current path with the link's href
-        if (linkPath === currentPath) {
-            // Add 'active' class to the parent <li> element
-            link.parentElement.classList.add('active');
-        } else {
-            // Remove 'active' class if it's there
-            link.parentElement.classList.remove('active');
-        }
-    });
+    //    // Compare the current path with the link's href
+    //    if (linkPath === currentPath) {
+    //        // Add 'active' class to the parent <li> element
+    //        link.parentElement.classList.add('active');
+    //    } else {
+    //        // Remove 'active' class if it's there
+    //        link.parentElement.classList.remove('active');
+    //    }
+    //});
 
     // Heart icon toggle
     const heartIcons = document.querySelectorAll('.mosaic-block-header img');
@@ -77,9 +77,8 @@ function includeHTML() {
             case 'footer-placeholder':
                 file = '/assets/html/footer.html';
                 break;
-            // Add more cases if you have additional placeholders
             default:
-                return Promise.resolve(); // No file to fetch
+                return Promise.resolve();
         }
 
         return fetch(file)
@@ -95,6 +94,30 @@ function includeHTML() {
             });
     });
 
-    // Return a Promise that resolves when all includes are loaded
-    return Promise.all(fetchPromises);
+    return Promise.all(fetchPromises).then(() => {
+        markActiveLink();
+    });
+}
+
+function markActiveLink() {
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
+
+    navLinks.forEach(link => {
+        // Använd data-path om det finns, annars omvandla href till absolut sökväg
+        const linkPath = link.getAttribute('data-path') || new URL(link.href, window.location.origin).pathname;
+
+        // Ta bort 'active' från alla länkar först
+        link.parentElement.classList.remove('active');
+
+        // Markera länken som aktiv om linkPath matchar currentPath
+        if (linkPath === currentPath) {
+            link.parentElement.classList.add('active');
+        }
+
+        // Särskild regel för "Recipes"-länken på undersidor
+        if (link.getAttribute('href').includes('recipes.html') && currentPath.startsWith('/recipes/')) {
+            link.parentElement.classList.add('active');
+        }
+    });
 }

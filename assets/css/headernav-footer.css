@@ -95,6 +95,16 @@ body.nav-closing .dashboard-navbar {
     margin: 0;
     padding: 0;
 }
+    .nav-links a,
+    .header-nav-links a {
+        text-decoration: none;
+    }
+
+        .nav-links a[data-path="${window.location.pathname}"],
+        .header-nav-links a[data-path="${window.location.pathname}"] {
+            font-weight: bold;
+            color: #ff0000;
+        }
     /* Styles for Navigation List Items */
     .nav-links li,
     .header-nav-links li {
@@ -223,17 +233,17 @@ body.nav-closing .header-nav-links {
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #f9f9f9;
     min-width: 120px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    background-color: var(--white-text);
     top: 100%;
     z-index: 101;
-    
 }
 
     /* Dropdown Links */
     .dropdown-content a {
-        color: black;
+        color: var(--header-nav);
         padding: 12px 16px;
         text-decoration: none;
         display: block;
@@ -241,23 +251,17 @@ body.nav-closing .header-nav-links {
 
     /* Dropdown Hover Effect */
     .dropdown-content a:hover {
-        background-color: #f1f1f1;
-    }
-
-    /* Dropdown Styles in Sidebar Navigation */
-    .dashboard-navbar .dropdown-content {
-        background-color: white;
-        left: 2.5rem;
+        color: var(--dark-blue);
     }
 
     .dashboard-navbar .dropdown-content a {
-        color: black;
+        color: var(--header-nav);
         font-size: 2rem;
     }
 
-    .dashboard-navbar .dropdown-content a:hover {
-        background-color: var(--on-hover);
-}
+        .dashboard-navbar .dropdown-content a:hover {
+            color: var(--dark-blue);
+        }
 /*#endregion*/
 
 /*#endregion*/

@@ -3,8 +3,7 @@
 /*         Contact Us Section             */
 /*----------------------------------------*/
 main {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
-
+    background-image: linear-gradient(rgba(239, 239, 239, 0.5), rgba(245, 245, 245, 0.5));
 }
 
 .contact-us {

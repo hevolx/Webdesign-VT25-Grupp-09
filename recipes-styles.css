@@ -7,7 +7,7 @@
     transition: opacity 0.5s ease; /* Smooth fade effect */
     position: relative;
     z-index: 1;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/food-background.jpg'); /* Gradient över bilden */
+    background-image: linear-gradient(rgba(239, 239, 239, 0.5), rgba(245, 245, 245, 0.5));
 }
 
 .dashboard-main img {
@@ -121,10 +121,9 @@
     background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
     display: grid;
     grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
-    grid-template-rows: auto auto; 
+    grid-template-rows: 40px auto; /* Two rows for title and time */
     align-items: start; /* Aligns content to top */
     z-index: 10;
-    padding: 15px;
 }
 
     /* Heart icon */
@@ -133,7 +132,7 @@
         width: 30px;
         height: 30px;
         object-fit: contain;
-        margin-right: 10px;
+        margin-right: 20px;
         align-self: end; /* Moves the heart to the bottom of the row */
         justify-self: end; /* Aligns to right within its grid cell */
     }
@@ -147,7 +146,7 @@
     .mosaic-block-header h3 {
         grid-column: 1; /* First column */
         grid-row: 1; /* First row */
-        margin: 0;
+        margin: 0px;
         color: white;
     }
 
