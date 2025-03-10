@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Beef stew | Studentrecipe</title>
 </head>
 <body>
@@ -34,16 +35,22 @@
                     </div>
                     <p>A warm and creamy breakfast porridge, gently spiced with cinnamon and sweetened with a touch of honey, crowned with soft, caramelized banana slices. A cozy start to a chilly morning or a wholesome treat to fuel your day.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>For the Porridge</content>
-                        <li>90g rolled oats</li>
-                        <li>480ml milk</li>
-                        <li>240ml water</li>
-                        <li>1/2 tsp ground cinnamon</li>
+                        <li data-base-quantity="180">180g rolled oats</li>
+                        <li data-base-quantity="650">650ml milk</li>
+                        <li data-base-quantity="240">240ml water</li>
+                        <li data-base-quantity="1">1 tsp ground cinnamon</li>
                         <li>Pinch of salt</li>
-                        <li>1 large banana, sliced (topping)</li>
+                        <li data-base-quantity="1">1 large banana, sliced (topping)</li>
                     </ul>
                 </div>
             </div>
@@ -61,6 +68,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

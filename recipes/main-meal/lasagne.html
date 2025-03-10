@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Lasagne | Studentrecipe</title>
 </head>
 <body>
@@ -34,21 +35,27 @@
                     </div>
                     <p>A rich and hearty lasagna layered with tender pasta, savory meat sauce, creamy ricotta, and melted mozzarella, finished with a sprinkle of Parmesan. Perfect for a cozy Sunday dinner or a comforting midweek treat.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>Meat Sauce</content>
-                        <li>450g ground beef</li>
-                        <li>3 cloves garlic, minced</li>
-                        <li>600g crushed tomatoes</li>
-                        <li>140g tomato paste</li>
-                        <li>1 tsp dried basil (optional)</li>
-                        <li>1 tsp dried oregano (optional)</li>
+                        <li data-base-quantity="450">450g ground beef</li>
+                        <li data-base-quantity="3">3 cloves garlic, minced</li>
+                        <li data-base-quantity="600">600g crushed tomatoes</li>
+                        <li data-base-quantity="140">140g tomato paste</li>
+                        <li data-base-quantity="1">1 tsp dried basil (optional)</li>
+                        <li data-base-quantity="1">1 tsp dried oregano (optional)</li>
                         <content>Ricotta layer</content>
-                        <li>425g ricotta cheese</li>
-                        <li>1 package of lasagna sheets</li>
-                        <li>2 tbsp</li>
-                        <li>1 large egg</li>
+                        <li data-base-quantity="425">425g ricotta cheese</li>
+                        <li data-base-quantity="1">1 package of lasagna sheets</li>
+                        <li data-base-quantity="2">2 tbsp</li>
+                        <li data-base-quantity="1">1 large egg</li>
                     </ul>
                 </div>
             </div>
@@ -75,6 +82,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

@@ -102,6 +102,31 @@ content {
     margin: 1rem 0 0.5rem;
 }
 
+#quantity-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F5F5F5;
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#num-people {
+    padding: 0.5vw;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 0.5vw;
+    margin-left: 0.75vw;
+    width: 60px;
+    text-align: center;
+}
+
+label[for="num-people"] {
+    font-size: 18px;
+    margin: 1vw;
+}
+
 /* Responsivitet */
 @media (max-width: 768px) {
     .top-section {

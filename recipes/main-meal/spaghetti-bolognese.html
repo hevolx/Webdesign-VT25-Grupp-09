@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Spaghetti bolognese | Studentrecipe</title>
 </head>
 <body>
@@ -34,23 +35,29 @@
                     </div>
                     <p>A robust and flavorful spaghetti Bolognese, featuring a slow-simmered sauce of tender ground beef, rich tomatoes, and aromatic herbs, clinging perfectly to al dente spaghetti. A comforting classic for a weeknight dinner or a hearty weekend feast.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
+                    <ul id="ingredients-list">
                         <content>For the Bolognese Sauce</content>
-                        <li>450g ground beef</li>
-                        <li>1 medium onion, chopped</li>
-                        <li>1 medium carrot, chopped</li>
-                        <li>2-3 garlic cloves, minced</li>
-                        <li>800g crushed tomatoes</li>
-                        <li>450g carrots</li>
-                        <li>2 tbsp tomato paste</li>
-                        <li>240 ml water or beef broth</li>
+                        <li data-base-quantity="450">450g ground beef</li>
+                        <li data-base-quantity="1">1 medium onion, chopped</li>
+                        <li data-base-quantity="1">1 medium carrot, chopped</li>
+                        <li data-base-quantity="2">2 garlic cloves, minced</li>
+                        <li data-base-quantity="800">800g crushed tomatoes</li>
+                        <li data-base-quantity="450">450g carrots</li>
+                        <li data-base-quantity="2">2 tbsp tomato paste</li>
+                        <li data-base-quantity="240">240 ml water or beef broth</li>
                         <li>fresh parsley (optional)</li>
-                        <li>1 tsp dried oregano (optional)</li>
-                        <li>1 tsp dried basil (optional)</li>
+                        <li data-base-quantity="1">1 tsp dried oregano (optional)</li>
+                        <li data-base-quantity="1">1 tsp dried basil (optional)</li>
                         <content>For the Pasta</content>
-                        <li>450g spaghetti (depending on servings)</li>
+                        <li data-base-quantity="450">450g spaghetti (depending on servings)</li>
                     </ul>
                 </div>
             </div>
@@ -75,6 +82,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

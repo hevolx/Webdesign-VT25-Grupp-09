@@ -7,6 +7,7 @@
     <link href="../recipe-style.css" rel="stylesheet" />
     <link href="../../assets/css/global.css" rel="stylesheet" />
     <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
+    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
     <title>Pasta carbonara | Studentrecipe</title>
 </head>
 <body>
@@ -34,15 +35,21 @@
                     </div>
                     <p>A wonderfully creamy carbonara with crispy fried bacon, parmesan cheese and smooth cream topped with freshly ground black pepper. Equally delicious on a Friday night or as a luxurious lunch on the weekend.</p>
                 </div>
+
+                <div id="quantity-container">
+                    <label for="num-people">Number of Portions:</label>
+                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                </div>
+
                 <div class="ingredient">
                     <h2>Ingredients</h2>
-                    <ul>
-                        <li>200g spaghetti</li>
-                        <li>3 cloves garlic</li>
-                        <li>4 tbsp olive oil</li>
-                        <li>140g bacon</li>
-                        <li>2 eggs</li>
-                        <li>2 dl cooking cream</li>
+                    <ul id="ingredients-list">
+                        <li data-base-quantity="200">200g spaghetti</li>
+                        <li data-base-quantity="3">3 cloves garlic</li>
+                        <li data-base-quantity="4">4 tbsp olive oil</li>
+                        <li data-base-quantity="140">140g bacon</li>
+                        <li data-base-quantity="2">2 eggs</li>
+                        <li data-base-quantity="2">2 dl cooking cream</li>
                         <li>Parmesan cheese (optional)</li>
                         <li>Parsley (optional)</li>
                     </ul>
@@ -62,6 +69,31 @@
                 </ol>
             </div>
         </div>
+
+        <!-- featured recipes -->
+        <section class="featured-recipes">
+            <h2>Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
+                    <h3>Pasta Carbonara</h3>
+                    <p>30 min | $$</p>
+                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                    <h3>Blueberry Smoothie</h3>
+                    <p>15 min | $$</p>
+                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
+                </div>
+                <div class="recipe-card">
+                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>40 min | $$</p>
+                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+                </div>
+            </div>
+        </section>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

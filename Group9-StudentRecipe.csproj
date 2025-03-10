@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="assets\css\popular-recipes.css" />
     <Content Include="images\food-background.jpg" />
     <Content Include="assets\css\global.css" />
     <Content Include="assets\css\headernav-footer.css" />
