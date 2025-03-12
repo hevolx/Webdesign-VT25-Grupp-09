@@ -96,6 +96,7 @@
     <Content Include="recipes\recipe-style.css" />
     <Content Include="contact-styles.css" />
     <Content Include="recipes-styles.css" />
+    <Content Include="samtest.css" />
     <Content Include="styles.css" />
     <Content Include="Web.config" />
   </ItemGroup>
