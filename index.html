@@ -1,87 +1,71 @@
 ﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <meta lang="en" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/assets/css/global.css" rel="stylesheet" />
-    <link href="/assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="/assets/css/popular-recipes.css" rel="stylesheet"/>
-    <link href="styles.css" rel="stylesheet" />
-    <title>Studentrecipe</title>
-</head>
-<body>
-    <!--#region "header / nav"-->
-    <div id="headernav-main-placeholder"></div>
-    <!--#endregion-->
-    <main class="dashboard-main">
-        <!-- Introduction -->
-        <div class="intro-section">
-            <div class="main-text-box">
+<html lang="en">
+    <head>
+        <!--#region meta-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+        <meta http-equiv="refresh" content="30">
+        <meta property="og:title" content="Studentrecipe">
+        <!--#endregion-->
 
-                <h1>Simplify Everyday Life</h1>
-                <p>Discover convenient, budget-friendly meals designed for students.</p>
-                <a href="recipes.html" class="main-btn">Find Recipes →</a>
-            </div>
-        </div>
-
-        <!-- Featured recipes -->
-        <section class="featured-recipes">
-            <h2>Featured Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="recipes/main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="recipes/breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="recipes/main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
+        <!--#region css-->
+        <link href="/assets/css/global.css" rel="stylesheet">
+        <link href="/assets/css/headernav-footer.css" rel="stylesheet">
+        <link href="/assets/css/featured-recipes.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <!--#endregion-->
+        <title>Home | Studentrecipe</title>
+    </head>
+    <body>
+        <!--#region "header / nav"-->
+        <div id="headernav-main-placeholder"></div>
+        <!--#endregion-->
+        <main class="dashboard-main">
+            <!-- Introduction -->
+            <div class="intro-section">
+                <div class="main-text-box">
+                    <h1>Simplify Everyday Life</h1>
+                    <p>Discover convenient, budget-friendly meals designed for students.</p>
+                    <a href="recipes.html" class="main-btn">Find Recipes →</a>
                 </div>
             </div>
-        </section>
 
-        <!-- Why should you use Studentrecipe -->
-        <section class="why-us">
-            <h2>Why Studentrecipe?</h2>
-            <div class="why-grid">
-                <div class="why-item">
-                    <img src="images/money-bag-icon.png" alt="Budget Icon">
-                    <h3>Budget-Friendly</h3>
-                    <p>Save money with affordable ingredients.</p>
-                </div>
-                <div class="why-item">
-                    <img src="images/time-icon.png" alt="Time Icon">
-                    <h3>Quick & Easy</h3>
-                    <p>Meals ready in under an hour.</p>
-                </div>
-                <div class="why-item">
-                    <img src="images/student-icon.png" alt="Student Icon">
-                    <h3>For Students</h3>
-                    <p>Perfect for busy schedules.</p>
-                </div>
-            </div>
-        </section>
+            <!-- Featured recipes -->
+            <div id="featured-recipes-homepage-placeholder"></div>
 
-        <!-- CTA-section -->
-        <section class="cta-section">
-            <h2>Want to Reach us?</h2>
-            <p>Feel free to come with recomendations for recipes to add</p>
-            <a href="contact.html" class="main-btn">Reach us here</a>
-        </section>
-    </main>
-    <!--#region "footer"-->
-    <div id="footer-placeholder"></div>
-    <!--#endregion-->
-    <script src="assets/javascript/JavaScript.js"></script>
-</body>
+            <!-- Why should you use Studentrecipe -->
+            <section class="why-us">
+                <h2>Why Studentrecipe?</h2>
+                <div class="why-grid">
+                    <div class="why-item">
+                        <img src="images/money-bag-icon.png" alt="Budget Icon">
+                        <h3>Budget-Friendly</h3>
+                        <p>Save money with affordable ingredients.</p>
+                    </div>
+                    <div class="why-item">
+                        <img src="images/time-icon.png" alt="Time Icon">
+                        <h3>Quick & Easy</h3>
+                        <p>Meals ready in under an hour.</p>
+                    </div>
+                    <div class="why-item">
+                        <img src="images/student-icon.png" alt="Student Icon">
+                        <h3>For Students</h3>
+                        <p>Perfect for busy schedules.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA-section -->
+            <section class="cta-section">
+                <h2>Want to Reach us?</h2>
+                <p>Feel free to come with recomendations for recipes to add</p>
+                <a href="contact.html" class="main-btn">Reach us here</a>
+            </section>
+        </main>
+        <!--#region "footer"-->
+        <div id="footer-placeholder"></div>
+        <!--#endregion-->
+        <script src="assets/javascript/JavaScript.js"></script>
+    </body>
 </html>

@@ -1,116 +1,101 @@
 ﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
+<html lang="en">
+    <head>
+        <!--#region meta-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+        <meta http-equiv="refresh" content="30">
+        <meta property="og:title" content="Studentrecipe">
+        <!--#endregion-->
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
-    <title>Lasagne | Studentrecipe</title>
-</head>
-<body>
-    <!--#region "header / nav"-->
-    <div id="headernav-recipes-mainmeal-placeholder"></div>
-    <!--#endregion-->
-    <main class="dashboard-main">
-        <div class="top-section">
-            <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/main-meal/lasagne.jpg" alt="Lasagne" />
-            </div>
-            <div class="right-column">
-                <div class="recipe-introduction">
-                    <h1>Lasagne</h1>
-                    <div class="recipe-info">
-                        <h2>60min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+        <!--#region css-->
+        <link href="../recipe-style.css" rel="stylesheet">
+        <link href="../../assets/css/global.css" rel="stylesheet">
+        <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+        <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+        <!--#endregion-->
+        <title>Lasagne | Studentrecipe</title>
+    </head>
+    <body>
+        <!--#region "header / nav"-->
+        <div id="headernav-recipes-mainmeal-placeholder"></div>
+        <!--#endregion-->
+        <main class="dashboard-main">
+            <div class="top-section">
+                <div class="mosaic-block">
+                    <img class="recipe-background" src="../../images/recipes/main-meal/lasagne.jpg" alt="Lasagne">
+                </div>
+                <div class="right-column">
+                    <div class="recipe-introduction">
+                        <h1>Lasagne</h1>
+                        <div class="recipe-info">
+                            <h2>60min</h2>
+                            <div class="expense-level" role="img" aria-label="Cost rating: 3 out of 5">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            </div>
+                            <h2>Hard</h2>
                         </div>
-                        <h2>Hard</h2>
+                        <p>A rich and hearty lasagna layered with tender pasta, savory meat sauce, creamy ricotta, and melted mozzarella, finished with a sprinkle of Parmesan. Perfect for a cozy Sunday dinner or a comforting midweek treat.</p>
                     </div>
-                    <p>A rich and hearty lasagna layered with tender pasta, savory meat sauce, creamy ricotta, and melted mozzarella, finished with a sprinkle of Parmesan. Perfect for a cozy Sunday dinner or a comforting midweek treat.</p>
-                </div>
 
-                <div id="quantity-container">
-                    <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
-                </div>
+                    <div id="quantity-container">
+                        <label for="num-people">Number of Portions:</label>
+                        <input type="number" id="num-people" value="4" min="1" step="1">
+                    </div>
 
-                <div class="ingredient">
-                    <h2>Ingredients</h2>
-                    <ul id="ingredients-list">
-                        <content>Meat Sauce</content>
-                        <li data-base-quantity="450">450g ground beef</li>
-                        <li data-base-quantity="3">3 cloves garlic, minced</li>
-                        <li data-base-quantity="600">600g crushed tomatoes</li>
-                        <li data-base-quantity="140">140g tomato paste</li>
-                        <li data-base-quantity="1">1 tsp dried basil (optional)</li>
-                        <li data-base-quantity="1">1 tsp dried oregano (optional)</li>
-                        <content>Ricotta layer</content>
-                        <li data-base-quantity="425">425g ricotta cheese</li>
-                        <li data-base-quantity="1">1 package of lasagna sheets</li>
-                        <li data-base-quantity="2">2 tbsp</li>
-                        <li data-base-quantity="1">1 large egg</li>
-                    </ul>
+                    <div class="ingredient">
+                        <h2>Ingredients</h2>
+                        <ul id="ingredients-list">
+                            <li class="no-decoration"><div>Meat Sauce</div></li>
+                            <li data-base-quantity="450">450g ground beef</li>
+                            <li data-base-quantity="3">3 cloves garlic, minced</li>
+                            <li data-base-quantity="600">600g crushed tomatoes</li>
+                            <li data-base-quantity="140">140g tomato paste</li>
+                            <li data-base-quantity="1">1 tsp dried basil (optional)</li>
+                            <li data-base-quantity="1">1 tsp dried oregano (optional)</li>
+                            <li class="no-decoration"><div>Ricotta layer</div></li>
+                            <li data-base-quantity="425">425g ricotta cheese</li>
+                            <li data-base-quantity="1">1 package of lasagna sheets</li>
+                            <li data-base-quantity="2">2 tbsp</li>
+                            <li data-base-quantity="1">1 large egg</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="instruction-section">
-            <div class="instruction">
-                <h2>Instructions</h2>
-                <ol>
-                    <content>Prepare the Meat Sauce</content>
-                    <li>Preheat your oven to 375°F (190°C).</li>
-                    <li>Heat olive oil in a large skillet or Dutch oven over medium heat. Add chopped onion and cook until softened, about 3-4 minutes.</li>
-                    <li>Add garlic and cook for another 30 seconds until fragrant.</li>
-                    <li>Add ground beef (or beef-sausage mix) and cook until browned, breaking it up with a spoon, about 5-7 minutes. Drain excess fat if needed.</li>
-                    <li>Stir in crushed tomatoes, tomato paste, and tomato sauce. Add basil, oregano, sugar (if using), salt, and pepper.</li>
-                    <li>Simmer the sauce on low heat for 20-30 minutes, stirring occasionally, until thickened. Set aside.</li>
-                    <content>Prepare the Ricotta Mixture</content>
-                    <li>In a medium bowl, combine ricotta cheese, egg, grated Parmesan, parsley, and a pinch of salt and pepper. Mix until smooth. Set aside.</li>
-                    <content>Assemble the Lasagna</content>
-                    <li>Spread a thin layer of meat sauce (about 1 cup) on the bottom of a 9x13-inch (23x33 cm) baking dish.</li>
-                    <li>Spread 1/3 of the ricotta mixture over the noodles, followed by 1/3 of the meat sauce, and sprinkle with 1 cup of mozzarella.</li>
-                    <li>Repeat the layers until there is no more left: ricotta, meat sauce, mozzarella.</li>
-                    <content>Bake</content>
-                    <li>Cover the dish with aluminum foil (tent it slightly to avoid sticking to the cheese). Bake for 25-30 minutes.</li>
-                </ol>
+            <div class="instruction-section">
+                <div class="instruction">
+                    <h2>Instructions</h2>
+                    <ol>
+                        <li class="no-decoration"><div>Prepare the Meat Sauce</div></li>
+                        <li>Preheat your oven to 375°F (190°C).</li>
+                        <li>Heat olive oil in a large skillet or Dutch oven over medium heat. Add chopped onion and cook until softened, about 3-4 minutes.</li>
+                        <li>Add garlic and cook for another 30 seconds until fragrant.</li>
+                        <li>Add ground beef (or beef-sausage mix) and cook until browned, breaking it up with a spoon, about 5-7 minutes. Drain excess fat if needed.</li>
+                        <li>Stir in crushed tomatoes, tomato paste, and tomato sauce. Add basil, oregano, sugar (if using), salt, and pepper.</li>
+                        <li>Simmer the sauce on low heat for 20-30 minutes, stirring occasionally, until thickened. Set aside.</li>
+                        <li class="no-decoration"><div>Prepare the Ricotta Mixture</div></li>
+                        <li>In a medium bowl, combine ricotta cheese, egg, grated Parmesan, parsley, and a pinch of salt and pepper. Mix until smooth. Set aside.</li>
+                        <li class="no-decoration"><div>Assemble the Lasagna</div></li>
+                        <li>Spread a thin layer of meat sauce (about 1 cup) on the bottom of a 9x13-inch (23x33 cm) baking dish.</li>
+                        <li>Spread 1/3 of the ricotta mixture over the noodles, followed by 1/3 of the meat sauce, and sprinkle with 1 cup of mozzarella.</li>
+                        <li>Repeat the layers until there is no more left: ricotta, meat sauce, mozzarella.</li>
+                        <li class="no-decoration"><div>Bake</div></li>
+                        <li>Cover the dish with aluminum foil (tent it slightly to avoid sticking to the cheese). Bake for 25-30 minutes.</li>
+                    </ol>
+                </div>
             </div>
-        </div>
 
-        <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <!--#region "footer"-->
-    <div id="footer-placeholder"></div>
-    <!--#endregion-->
-    <script src="../../assets/javascript/JavaScript.js"></script>
-</body>
+            <!-- featured recipes -->
+            <div id="featured-recipes-specific-placeholder"></div>
+        </main>
+        <!--#region "footer"-->
+        <div id="footer-placeholder"></div>
+        <!--#endregion-->
+        <script src="../../assets/javascript/JavaScript.js"></script>
+    </body>
 </html>

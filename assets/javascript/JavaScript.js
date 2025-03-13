@@ -77,6 +77,12 @@ function includeHTML() {
             case 'footer-placeholder':
                 file = '/assets/html/footer.html';
                 break;
+            case 'featured-recipes-homepage-placeholder':
+                file = '/assets/html/featured-recipes-homepage.html';
+                break;
+            case 'featured-recipes-specific-placeholder':
+                file = '/assets/html/featured-recipes-specific.html';
+                break;
             default:
                 return Promise.resolve();
         }

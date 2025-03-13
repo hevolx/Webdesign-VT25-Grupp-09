@@ -1,112 +1,97 @@
 ﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
+<html lang="en">
+    <head>
+        <!--#region meta-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+        <meta http-equiv="refresh" content="30">
+        <meta property="og:title" content="Studentrecipe">
+        <!--#endregion-->
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
-    <title>Pasta salad | Studentrecipe</title>
-</head>
-<body>
-    <!--#region "header / nav"-->
-    <div id="headernav-recipes-mainmeal-placeholder"></div>
-    <!--#endregion-->
-    <main class="dashboard-main">
-        <div class="top-section">
-            <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/main-meal/pasta-salad.jpg" alt="Pasta Salad" />
-            </div>
-            <div class="right-column">
-                <div class="recipe-introduction">
-                    <h1>Pasta Salad</h1>
-                    <div class="recipe-info">
-                        <h2>20min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+        <!--#region css-->
+        <link href="../recipe-style.css" rel="stylesheet">
+        <link href="../../assets/css/global.css" rel="stylesheet">
+        <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+        <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+        <!--#endregion-->
+        <title>Pasta salad | Studentrecipe</title>
+    </head>
+    <body>
+        <!--#region "header / nav"-->
+        <div id="headernav-recipes-mainmeal-placeholder"></div>
+        <!--#endregion-->
+        <main class="dashboard-main">
+            <div class="top-section">
+                <div class="mosaic-block">
+                    <img class="recipe-background" src="../../images/recipes/main-meal/pasta-salad.jpg" alt="Pasta Salad">
+                </div>
+                <div class="right-column">
+                    <div class="recipe-introduction">
+                        <h1>Pasta Salad</h1>
+                        <div class="recipe-info">
+                            <h2>20min</h2>
+                            <div class="expense-level" role="img" aria-label="Cost rating: 1 out of 5">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            </div>
+                            <h2>Easy</h2>
                         </div>
-                        <h2>Easy</h2>
+                        <p>A vibrant and refreshing pasta salad bursting with juicy tomatoes, briny olives, peppery arugula, and crisp cucumber, paired with sweet corn and tender pasta, all tossed in a zesty dressing. Ideal for a sunny picnic or a light weekday lunch.</p>
                     </div>
-                    <p>A vibrant and refreshing pasta salad bursting with juicy tomatoes, briny olives, peppery arugula, and crisp cucumber, paired with sweet corn and tender pasta, all tossed in a zesty dressing. Ideal for a sunny picnic or a light weekday lunch.</p>
-                </div>
 
-                <div id="quantity-container">
-                    <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
-                </div>
+                    <div id="quantity-container">
+                        <label for="num-people">Number of Portions:</label>
+                        <input type="number" id="num-people" value="4" min="1" step="1">
+                    </div>
 
-                <div class="ingredient">
-                    <h2>Ingredients</h2>
-                    <ul id="ingredients-list">
-                        <content>Salad</content>
-                        <li data-base-quantity="225">225g pasta (e.g., fusilli, penne, or farfalle)</li>
-                        <li data-base-quantity="150">150g cherry tomatoes, halved</li>
-                        <li data-base-quantity="75">75g black or green olives, pitted and sliced</li>
-                        <li data-base-quantity="1">1 medium cucumber, diced</li>
-                        <li data-base-quantity="150">150g peanuts</li>
-                        <li data-base-quantity="1">1 bell pepper (red or yellow), diced</li>
-                        <li data-base-quantity="50">50g fresh arugula (optional)</li>
-                        <content>Dressing</content>
-                        <li data-base-quantity="3">3 tbsp olive oil</li>
-                        <li data-base-quantity="1">1 tsp dijon mustard</li>
-                        <li data-base-quantity="1">1 garlic clove, diced</li>
-                        <li data-base-quantity="1">1 tbsp lemon juice</li>
-                    </ul>
+                    <div class="ingredient">
+                        <h2>Ingredients</h2>
+                        <ul id="ingredients-list">
+                            <li class="no-decoration"><div>Salad</div></li>
+                            <li data-base-quantity="225">225g pasta (e.g., fusilli, penne, or farfalle)</li>
+                            <li data-base-quantity="150">150g cherry tomatoes, halved</li>
+                            <li data-base-quantity="75">75g black or green olives, pitted and sliced</li>
+                            <li data-base-quantity="1">1 medium cucumber, diced</li>
+                            <li data-base-quantity="150">150g peanuts</li>
+                            <li data-base-quantity="1">1 bell pepper (red or yellow), diced</li>
+                            <li data-base-quantity="50">50g fresh arugula (optional)</li>
+                            <li class="no-decoration"><div>Dressing</div></li>
+                            <li data-base-quantity="3">3 tbsp olive oil</li>
+                            <li data-base-quantity="1">1 tsp dijon mustard</li>
+                            <li data-base-quantity="1">1 garlic clove, diced</li>
+                            <li data-base-quantity="1">1 tbsp lemon juice</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="instruction-section">
-            <div class="instruction">
-                <h2>Instructions</h2>
-                <ol>
-                    <content>Cook the Pasta</content>
-                    <li>Bring a large pot of salted water to a boil. Add the pasta and cook according to package instructions (usually 8-12 minutes) until al dente.</li>
-                    <content>Prepare the Vegetables</content>
-                    <li>While the pasta cooks, prep the veggies: halve the cherry tomatoes, slice the olives, dice the cucumber and bell pepper, and drain or thaw the corn.</li>
-                    <content>Make the Dressing</content>
-                    <li>In a small bowl or jar, whisk together olive oil, lemon juice, dijon mustard, minced garlic, salt, and pepper until well combined. Taste and adjust seasoning as needed.</li>
-                    <content>Assemble the Salad</content>
-                    <li>Add the cooled pasta to the bowl with the vegetables.</li>
-                    <li>Pour the dressing over the pasta and veggies, tossing gently to coat everything evenly.</li>
-                    <li>Add the fresh arugula and give it one final gentle toss (this keeps the leaves from wilting too much).</li>
-                </ol>
+            <div class="instruction-section">
+                <div class="instruction">
+                    <h2>Instructions</h2>
+                    <ol>
+                        <li class="no-decoration"><div>Cook the Pasta</div></li>
+                        <li>Bring a large pot of salted water to a boil. Add the pasta and cook according to package instructions (usually 8-12 minutes) until al dente.</li>
+                        <li class="no-decoration"><div>Prepare the Vegetables</div></li>
+                        <li>While the pasta cooks, prep the veggies: halve the cherry tomatoes, slice the olives, dice the cucumber and bell pepper, and drain or thaw the corn.</li>
+                        <li class="no-decoration"><div>Make the Dressing</div></li>
+                        <li>In a small bowl or jar, whisk together olive oil, lemon juice, dijon mustard, minced garlic, salt, and pepper until well combined. Taste and adjust seasoning as needed.</li>
+                        <li class="no-decoration"><div>Assemble the Salad</div></li>
+                        <li>Add the cooled pasta to the bowl with the vegetables.</li>
+                        <li>Pour the dressing over the pasta and veggies, tossing gently to coat everything evenly.</li>
+                        <li>Add the fresh arugula and give it one final gentle toss (this keeps the leaves from wilting too much).</li>
+                    </ol>
+                </div>
             </div>
-        </div>
 
-        <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <!--#region "footer"-->
-    <div id="footer-placeholder"></div>
-    <!--#endregion-->
-    <script src="../../assets/javascript/JavaScript.js"></script>
-</body>
+            <!-- featured recipes -->
+            <div id="featured-recipes-specific-placeholder"></div>
+        </main>
+        <!--#region "footer"-->
+        <div id="footer-placeholder"></div>
+        <!--#endregion-->
+        <script src="../../assets/javascript/JavaScript.js"></script>
+    </body>
 </html>

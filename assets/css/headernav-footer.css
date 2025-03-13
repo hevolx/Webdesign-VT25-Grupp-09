@@ -18,18 +18,23 @@
 }
 
     /* Header Title */
-    .dashboard-header h1 {
+    .dashboard-header a.title {
         transition: transform 0.75s ease; /* Smooth animation for h1 */
         justify-self: start; /* Default: aligned to the left */
+        font-size: 32px;
+        color: var(--white-text);
+        font-weight: bold;
+        text-decoration: none;
+        z-index: 100;
     }
 
     /* Header Title Animation when Navigation is Expanded */
-    body.nav-expanded .dashboard-header h1 {
+    body.nav-expanded .dashboard-header a.title {
         transform: translateX(calc(50vw - 50% - 1rem)); /* Center h1 relative to viewport, adjust for button */
     }
 
     /* Header Title Animation when Navigation is Closing */
-    body.nav-closing .dashboard-header h1 {
+    body.nav-closing .dashboard-header a.title {
         transform: translateX(0); /* Back to left */
     }
 

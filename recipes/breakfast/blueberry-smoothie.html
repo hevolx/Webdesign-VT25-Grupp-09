@@ -1,14 +1,21 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-
+    <!--#region meta-->
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
-    <title>Lasagne | Studentrecipe</title>
+    <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+    <meta http-equiv="refresh" content="30">
+    <meta property="og:title" content="Studentrecipe">
+    <!--#endregion-->
+
+    <!--#region css-->
+    <link href="../recipe-style.css" rel="stylesheet">
+    <link href="../../assets/css/global.css" rel="stylesheet">
+    <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+    <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+    <!--#endregion-->
+    <title>Blueberry smoothie | Studentrecipe</title>
 </head>
 <body>
     <!--#region "header / nav"-->
@@ -17,19 +24,19 @@
     <main class="dashboard-main">
         <div class="top-section">
             <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie" />
+                <img class="recipe-background" src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
             </div>
             <div class="right-column">
                 <div class="recipe-introduction">
                     <h1>Blueberry Smoothie</h1>
                     <div class="recipe-info">
                         <h2>15 min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+                        <div class="expense-level" role="img" aria-label="Cost rating: 2 out of 5">
+                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
                         </div>
                         <h2>Easy</h2>
                     </div>
@@ -38,7 +45,7 @@
 
                 <div id="quantity-container">
                     <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                    <input type="number" id="num-people" value="4" min="1" step="1">
                 </div>
 
                 <div class="ingredient">
@@ -57,9 +64,9 @@
             <div class="instruction">
                 <h2>Instructions</h2>
                 <ol>
-                    <content>Prepare Ingredients</content>
+                    <li class="no-decoration"><div>Prepare Ingredients</div></li>
                     <li>Peel the banana and break it into chunks for easier blending.</li>
-                    <content>Blend</content>
+                    <li class="no-decoration"><div>Blend</div></li>
                     <li>Add the blueberries, banana, Greek yogurt, milk, and honey (if using) to a blender.</li>
                     <li>If including chia seeds or flaxseeds, toss them in now.</li>
                     <li>Blend on high speed for 30-60 seconds, or until smooth and creamy. Stop and scrape down the sides if needed.</li>
@@ -68,29 +75,7 @@
         </div>
 
         <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
+        <div id="featured-recipes-specific-placeholder"></div>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

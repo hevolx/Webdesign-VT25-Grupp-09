@@ -1,4 +1,6 @@
-﻿/* Generell stil för dashboard-main */
+﻿/*----------------------------------------*/
+/*       Dashboard Main Styles            */
+/*----------------------------------------*/
 .dashboard-main {
     grid-area: main;
     padding-top: 4.5rem;
@@ -11,9 +13,11 @@
     color: #ffffff;
 }
 
-/* Introduktionssektion */
+/*----------------------------------------*/
+/*       Introduction Section Styles      */
+/*----------------------------------------*/
 .intro-section {
-    min-height: 60vh; /* Ger introduktionen lite höjd */
+    min-height: 60vh; /* Sets a minimum height for the intro section */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -22,7 +26,7 @@
 }
 
 .main-text-box {
-    background-color: rgba(0, 0, 0, 0.5); /* Lite mörkare för kontrast */
+    background-color: rgba(0, 0, 0, 0.5); /* Darker background for contrast */
     padding: 3rem;
     border-radius: 15px;
     max-width: 700px;
@@ -54,8 +58,9 @@
         background-color: var(--light-blue);
     }
 
-
-/* Why Us */
+/*----------------------------------------*/
+/*       Why Us Section Styles            */
+/*----------------------------------------*/
 .why-us {
     padding: 3rem 1.25rem;
     background-color: white;
@@ -63,7 +68,6 @@
     max-width: 1200px;
     margin: 2rem auto;
     color: black;
-    
 }
 
     .why-us h2 {
@@ -98,7 +102,9 @@
         font-size: 1rem;
     }
 
-/* CTA-sektion */
+/*----------------------------------------*/
+/*       Call to Action Section Styles    */
+/*----------------------------------------*/
 .cta-section {
     padding: 3rem 1.25rem;
     text-align: center;
@@ -119,7 +125,9 @@
         margin-bottom: 2rem;
     }
 
-/* Responsivitet */
+/*----------------------------------------*/
+/*       Responsive Design Styles         */
+/*----------------------------------------*/
 @media (max-width: 768px) {
     .main-text-box {
         padding: 2rem;

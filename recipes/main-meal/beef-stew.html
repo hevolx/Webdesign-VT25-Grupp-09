@@ -1,13 +1,20 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-
+    <!--#region meta-->
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
+    <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+    <meta http-equiv="refresh" content="30">
+    <meta property="og:title" content="Studentrecipe">
+    <!--#endregion-->
+
+    <!--#region css-->
+    <link href="../recipe-style.css" rel="stylesheet">
+    <link href="../../assets/css/global.css" rel="stylesheet">
+    <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+    <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+    <!--#endregion-->
     <title>Beef stew | Studentrecipe</title>
 </head>
 <body>
@@ -17,19 +24,19 @@
     <main class="dashboard-main">
         <div class="top-section">
             <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/main-meal/beef-stew.jpg" alt="Beef Stew" />
+                <img class="recipe-background" src="../../images/recipes/main-meal/beef-stew.jpg" alt="Beef Stew">
             </div>
             <div class="right-column">
                 <div class="recipe-introduction">
                     <h1>Beef Stew</h1>
                     <div class="recipe-info">
                         <h2>40min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+                        <div class="expense-level" role="img" aria-label="Cost rating: 1 out of 5">
+                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
                         </div>
                         <h2>Easy</h2>
                     </div>
@@ -38,13 +45,13 @@
 
                 <div id="quantity-container">
                     <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
+                    <input type="number" id="num-people" value="4" min="1" step="1">
                 </div>
 
                 <div class="ingredient">
                     <h2>Ingredients</h2>
                     <ul id="ingredients-list">
-                        <content>For the Stew</content>
+                        <li class="no-decoration"><div>For the Stew</div></li>
                         <li data-base-quantity="900">900g beef chuck or stewing beef</li>
                         <li data-base-quantity="1">1 large onion, chopped</li>
                         <li data-base-quantity="3">3 garlic cloves, minced</li>
@@ -63,47 +70,25 @@
             <div class="instruction">
                 <h2>Instructions</h2>
                 <ol>
-                    <content>Prepare the Beef</content>
+                    <li class="no-decoration"><div>Prepare the Beef</div></li>
                     <li>Pat the beef cubes dry with paper towels and season generously with salt and pepper.</li>
                     <li>Working in batches, brown the beef on all sides, about 4-5 minutes per batch. Add more oil as needed. Transfer browned beef to a plate and set aside.</li>
-                    <content>Cook the Aromatics</content>
+                    <li class="no-decoration"><div>Cook the Aromatics</div></li>
                     <li>In the same pot, reduce heat to medium. Add the chopped onion and cook until softened and translucent, about 4-5 minutes.</li>
                     <li>Stir in the minced garlic and cook for 30 seconds until fragrant.</li>
-                    <content>Simmer the Stew</content>
+                    <li class="no-decoration"><div>Simmer the Stew</div></li>
                     <li>Add beef broth, thyme, rosemary, bay leaves. Stir to combine.</li>
                     <li>Bring the mixture to a boil, then reduce to a low simmer. Cover the pot and cook for 1.5 hours, stirring occasionally. The beef should start to become tender.</li>
-                    <content>Add Vegetables</content>
+                    <li class="no-decoration"><div>Add Vegetables</div></li>
                     <li>Cover and simmer for another 25 minutes, until the beef is fork-tender and the vegetables are soft.</li>
-                    <content>Thicken (Optional)</content>
+                    <li class="no-decoration"><div>Thicken (Optional)</div></li>
                     <li>If you prefer a thicker stew, mix 2 tablespoons of flour with 1/4 cup cold water to make a slurry. Stir it into the stew and simmer uncovered for 5-10 minutes until thickened.</li>
                 </ol>
             </div>
         </div>
 
         <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
+        <div id="featured-recipes-specific-placeholder"></div>
     </main>
     <!--#region "footer"-->
     <div id="footer-placeholder"></div>

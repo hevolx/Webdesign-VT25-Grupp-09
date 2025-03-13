@@ -1,102 +1,87 @@
 ﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
+<html lang="en">
+    <head>
+        <!--#region meta-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+        <meta http-equiv="refresh" content="30">
+        <meta property="og:title" content="Studentrecipe">
+        <!--#endregion-->
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
-    <title>Moule frites | Studentrecipe</title>
-</head>
-<body>
-    <!--#region "header / nav"-->
-    <div id="headernav-recipes-breakfast-placeholder"></div>
-    <!--#endregion-->
-    <main class="dashboard-main">
-        <div class="top-section">
-            <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/breakfast/egg-caviar-sandwhich.jpg" alt="Egg Caviar Sandwich" />
-            </div>
-            <div class="right-column">
-                <div class="recipe-introduction">
-                    <h1>Egg Caviar Sandwich</h1>
-                    <div class="recipe-info">
-                        <h2>15 min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+        <!--#region css-->
+        <link href="../recipe-style.css" rel="stylesheet">
+        <link href="../../assets/css/global.css" rel="stylesheet">
+        <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+        <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+        <!--#endregion-->
+        <title>Egg caviar sandwhich | Studentrecipe</title>
+    </head>
+    <body>
+        <!--#region "header / nav"-->
+        <div id="headernav-recipes-breakfast-placeholder"></div>
+        <!--#endregion-->
+        <main class="dashboard-main">
+            <div class="top-section">
+                <div class="mosaic-block">
+                    <img class="recipe-background" src="../../images/recipes/breakfast/egg-caviar-sandwhich.jpg" alt="Egg Caviar Sandwich">
+                </div>
+                <div class="right-column">
+                    <div class="recipe-introduction">
+                        <h1>Egg Caviar Sandwich</h1>
+                        <div class="recipe-info">
+                            <h2>15 min</h2>
+                            <div class="expense-level" role="img" aria-label="Cost rating: 1 out of 5">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            </div>
+                            <h2>Easy</h2>
                         </div>
-                        <h2>Easy</h2>
+                        <p>A delightful Swedish egg and caviar sandwich featuring creamy hard-boiled eggs atop a generous smear of tangy Kalles Kaviar, served on a slice of robust rye bread. Finished with a sprinkle of fresh dill, this simple yet flavorful treat is perfect for a quick breakfast or an elegant Nordic-inspired snack.</p>
                     </div>
-                    <p>A delightful Swedish egg and caviar sandwich featuring creamy hard-boiled eggs atop a generous smear of tangy Kalles Kaviar, served on a slice of robust rye bread. Finished with a sprinkle of fresh dill, this simple yet flavorful treat is perfect for a quick breakfast or an elegant Nordic-inspired snack.</p>
-                </div>
 
-                <div id="quantity-container">
-                    <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
-                </div>
+                    <div id="quantity-container">
+                        <label for="num-people">Number of Portions:</label>
+                        <input type="number" id="num-people" value="4" min="1" step="1">
+                    </div>
 
-                <div class="ingredient">
-                    <h2>Ingredients</h2>
-                    <ul id="ingredients-list">
-                        <li data-base-quantity="4">4 slices of rye bread</li>
-                        <li data-base-quantity="4">4 large eggs</li>
-                        <li>Kalles kaviar (available in tubes at Swedish grocery stores)</li>
-                        <li>Butter (optional, for spreading)</li>
-                    </ul>
+                    <div class="ingredient">
+                        <h2>Ingredients</h2>
+                        <ul id="ingredients-list">
+                            <li data-base-quantity="4">4 slices of rye bread</li>
+                            <li data-base-quantity="4">4 large eggs</li>
+                            <li>Kalles kaviar (available in tubes at Swedish grocery stores)</li>
+                            <li>Butter (optional, for spreading)</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="instruction-section">
-            <div class="instruction">
-                <h2>Instructions</h2>
-                <ol>
-                    <content>Boil the Eggs</content>
-                    <li>Place the eggs in a small pot and cover with cold water. Bring to a boil over medium-high heat.</li>
-                    <li>Once boiling, reduce to a simmer and cook for 9-10 minutes for hard-boiled eggs.</li>
-                    <li>Transfer the eggs to a bowl of ice water to cool for 5 minutes, then peel and set aside.</li>
-                    <content>Prepare the Bread</content>
-                    <li>Spread a thin layer of butter on each slice (optional, for added richness).</li>
-                    <content>Assemble the Sandwich</content>
-                    <li>Slice the peeled hard-boiled eggs into rounds (about 4-5 slices per egg) and arrange them over the caviar spread.</li>
-                    <li>Squeeze Kalles Kaviar onto each slice of bread.</li>
-                </ol>
+            <div class="instruction-section">
+                <div class="instruction">
+                    <h2>Instructions</h2>
+                    <ol>
+                        <li class="no-decoration"><div>Boil the Eggs</div></li>
+                        <li>Place the eggs in a small pot and cover with cold water. Bring to a boil over medium-high heat.</li>
+                        <li>Once boiling, reduce to a simmer and cook for 9-10 minutes for hard-boiled eggs.</li>
+                        <li>Transfer the eggs to a bowl of ice water to cool for 5 minutes, then peel and set aside.</li>
+                        <li class="no-decoration"><div>Prepare the Bread</div></li>
+                        <li>Spread a thin layer of butter on each slice (optional, for added richness).</li>
+                        <li class="no-decoration"><div>Assemble the Sandwich</div></li>
+                        <li>Slice the peeled hard-boiled eggs into rounds (about 4-5 slices per egg) and arrange them over the caviar spread.</li>
+                        <li>Squeeze Kalles Kaviar onto each slice of bread.</li>
+                    </ol>
+                </div>
             </div>
-        </div>
 
-        <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <!--#region "footer"-->
-    <div id="footer-placeholder"></div>
-    <!--#endregion-->
-    <script src="../../assets/javascript/JavaScript.js"></script>
-</body>
+            <!-- featured recipes -->
+            <div id="featured-recipes-specific-placeholder"></div>
+        </main>
+        <!--#region "footer"-->
+        <div id="footer-placeholder"></div>
+        <!--#endregion-->
+        <script src="../../assets/javascript/JavaScript.js"></script>
+    </body>
 </html>

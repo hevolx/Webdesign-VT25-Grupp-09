@@ -1,102 +1,87 @@
 ﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
+<html lang="en">
+    <head>
+        <!--#region meta-->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Discover convenient, budget-friendly meals designed for students">
+        <meta http-equiv="refresh" content="30">
+        <meta property="og:title" content="Studentrecipe">
+        <!--#endregion-->
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../recipe-style.css" rel="stylesheet" />
-    <link href="../../assets/css/global.css" rel="stylesheet" />
-    <link href="../../assets/css/headernav-footer.css" rel="stylesheet" />
-    <link href="../../assets/css/popular-recipes.css" rel="stylesheet" />
-    <title>Beef stew | Studentrecipe</title>
-</head>
-<body>
-    <!--#region "header / nav"-->
-    <div id="headernav-recipes-breakfast-placeholder"></div>
-    <!--#endregion-->
-    <main class="dashboard-main">
-        <div class="top-section">
-            <div class="mosaic-block">
-                <img class="recipe-background" src="../../images/recipes/breakfast/porridge.jpg" alt="Porridge with Banana" />
-            </div>
-            <div class="right-column">
-                <div class="recipe-introduction">
-                    <h1>Porridge with Banana</h1>
-                    <div class="recipe-info">
-                        <h2>10 min</h2>
-                        <div class="expense-level">
-                            <img class="dollar-active" src="../../images/dollar-active_.png" alt="Active dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
-                            <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="Inactive dollar" />
+        <!--#region css-->
+        <link href="../recipe-style.css" rel="stylesheet">
+        <link href="../../assets/css/global.css" rel="stylesheet">
+        <link href="../../assets/css/headernav-footer.css" rel="stylesheet">
+        <link href="../../assets/css/featured-recipes.css" rel="stylesheet">
+        <!--#endregion-->
+        <title>Porridge | Studentrecipe</title>
+    </head>
+    <body>
+        <!--#region "header / nav"-->
+        <div id="headernav-recipes-breakfast-placeholder"></div>
+        <!--#endregion-->
+        <main class="dashboard-main">
+            <div class="top-section">
+                <div class="mosaic-block">
+                    <img class="recipe-background" src="../../images/recipes/breakfast/porridge.jpg" alt="Porridge with Banana">
+                </div>
+                <div class="right-column">
+                    <div class="recipe-introduction">
+                        <h1>Porridge with Banana</h1>
+                        <div class="recipe-info">
+                            <h2>10 min</h2>
+                            <div class="expense-level" role="img" aria-label="Cost rating: 1 out of 5">
+                                <img class="dollar-active" src="../../images/dollar-active_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                                <img class="dollar-deactive" src="../../images/dollar-deactive_.png" alt="">
+                            </div>
+                            <h2>Easy</h2>
                         </div>
-                        <h2>Easy</h2>
+                        <p>A warm and creamy breakfast porridge, gently spiced with cinnamon and sweetened with a touch of honey, crowned with soft, caramelized banana slices. A cozy start to a chilly morning or a wholesome treat to fuel your day.</p>
                     </div>
-                    <p>A warm and creamy breakfast porridge, gently spiced with cinnamon and sweetened with a touch of honey, crowned with soft, caramelized banana slices. A cozy start to a chilly morning or a wholesome treat to fuel your day.</p>
-                </div>
 
-                <div id="quantity-container">
-                    <label for="num-people">Number of Portions:</label>
-                    <input type="number" id="num-people" value="4" min="1" step="1" />
-                </div>
+                    <div id="quantity-container">
+                        <label for="num-people">Number of Portions:</label>
+                        <input type="number" id="num-people" value="4" min="1" step="1">
+                    </div>
 
-                <div class="ingredient">
-                    <h2>Ingredients</h2>
-                    <ul id="ingredients-list">
-                        <content>For the Porridge</content>
-                        <li data-base-quantity="180">180g rolled oats</li>
-                        <li data-base-quantity="650">650ml milk</li>
-                        <li data-base-quantity="240">240ml water</li>
-                        <li data-base-quantity="1">1 tsp ground cinnamon</li>
-                        <li>Pinch of salt</li>
-                        <li data-base-quantity="1">1 large banana, sliced (topping)</li>
-                    </ul>
+                    <div class="ingredient">
+                        <h2>Ingredients</h2>
+                        <ul id="ingredients-list">
+                            <li class="no-decoration"><div>For the Porridge</div></li>
+                            <li data-base-quantity="180">180g rolled oats</li>
+                            <li data-base-quantity="650">650ml milk</li>
+                            <li data-base-quantity="240">240ml water</li>
+                            <li data-base-quantity="1">1 tsp ground cinnamon</li>
+                            <li>Pinch of salt</li>
+                            <li data-base-quantity="1">1 large banana, sliced (topping)</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="instruction-section">
-            <div class="instruction">
-                <h2>Instructions</h2>
-                <ol>
-                    <content>Cook the Porridge</content>
-                    <li>In a medium pot, combine the rolled oats, milk, water, cinnamon, and a pinch of salt.</li>
-                    <li>Bring the mixture to a gentle boil over medium heat, stirring occasionally to prevent sticking.</li>
-                    <li>Reduce the heat to low and simmer for 10-15 minutes, stirring frequently, until the oats are soft and the porridge reaches your desired consistency. (Add more milk or water if it thickens too much.)</li>
-                    <content>Add Toppings</content>
-                    <li>Add the sliced banana to the porridge.</li>
-                </ol>
+            <div class="instruction-section">
+                <div class="instruction">
+                    <h2>Instructions</h2>
+                    <ol>
+                        <li class="no-decoration"><div>The Porridge</div></li>
+                        <li>In a medium pot, combine the rolled oats, milk, water, cinnamon, and a pinch of salt.</li>
+                        <li>Bring the mixture to a gentle boil over medium heat, stirring occasionally to prevent sticking.</li>
+                        <li>Reduce the heat to low and simmer for 10-15 minutes, stirring frequently, until the oats are soft and the porridge reaches your desired consistency. (Add more milk or water if it thickens too much.)</li>
+                        <li class="no-decoration"><div>Add Toppings</div></li>
+                        <li>Add the sliced banana to the porridge.</li>
+                    </ol>
+                </div>
             </div>
-        </div>
 
-        <!-- featured recipes -->
-        <section class="featured-recipes">
-            <h2>Popular Recipes</h2>
-            <div class="recipe-grid">
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/carbonara.jpg" alt="Pasta Carbonara">
-                    <h3>Pasta Carbonara</h3>
-                    <p>30 min | $$</p>
-                    <a href="../main-meal/pasta-carbonara.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/breakfast/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
-                    <h3>Blueberry Smoothie</h3>
-                    <p>15 min | $$</p>
-                    <a href="../breakfast/blueberry-smoothie.html" class="recipe-btn">View Recipe</a>
-                </div>
-                <div class="recipe-card">
-                    <img src="../../images/recipes/main-meal/spaghetti-bolognese.jpg" alt="Spaghetti Bolognese">
-                    <h3>Spaghetti Bolognese</h3>
-                    <p>40 min | $$</p>
-                    <a href="../main-meal/spaghetti-bolognese.html" class="recipe-btn">View Recipe</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <!--#region "footer"-->
-    <div id="footer-placeholder"></div>
-    <!--#endregion-->
-    <script src="../../assets/javascript/JavaScript.js"></script>
-</body>
+            <!-- featured recipes -->
+            <div id="featured-recipes-specific-placeholder"></div>
+        </main>
+        <!--#region "footer"-->
+        <div id="footer-placeholder"></div>
+        <!--#endregion-->
+        <script src="../../assets/javascript/JavaScript.js"></script>
+    </body>
 </html>

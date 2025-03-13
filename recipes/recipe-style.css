@@ -1,15 +1,20 @@
-﻿/*#region MAIN*/
+﻿/*----------------------------------------*/
+/*       Dashboard Main Styles            */
+/*----------------------------------------*/
 .dashboard-main {
     grid-area: main;
-    margin-top: 94px; /* Space för fixed header */
+    margin-top: 94px; /* Space for fixed header */
     padding: 1.25rem;
     transition: opacity 0.5s ease;
     background-image: linear-gradient(rgba(239, 239, 239, 0.5), rgba(245, 245, 245, 0.5));
 }
 
+/*----------------------------------------*/
+/*       Top Section Styles               */
+/*----------------------------------------*/
 .top-section {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 50% bild, 50% höger kolumn */
+    grid-template-columns: 1fr 1fr; /* 50% image, 50% right column */
     gap: 1.5rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -20,7 +25,7 @@
     overflow: hidden;
     border-radius: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    min-height: 500px; /* Minimumhöjd för att säkerställa balans */
+    min-height: 500px; /* Minimum height to ensure balance */
 }
 
 .recipe-background {
@@ -43,7 +48,15 @@
     border-radius: 20px;
     padding: 1.5rem;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    flex: 1; /* Gör båda boxarna lika stora vertikalt */
+    flex: 1; /* Makes both boxes equally tall vertically */
+}
+
+/*----------------------------------------*/
+/*       List and Text Styles             */
+/*----------------------------------------*/
+.no-decoration {
+    list-style-type: none;
+    font-weight: bold;
 }
 
 .recipe-info {
@@ -74,9 +87,12 @@
     margin: 0.5rem 0;
 }
 
+/*----------------------------------------*/
+/*       Instruction Section Styles       */
+/*----------------------------------------*/
 .instruction-section {
     max-width: 1200px;
-    margin: 1.5rem auto 0; /* Avstånd ovanför och centrera */
+    margin: 1.5rem auto 0; /* Space above and centered */
     padding: 0 1.25rem;
 }
 
@@ -96,12 +112,16 @@
         margin: 0.5rem 0;
     }
 
+/* Note: 'content' seems to be a typo; assuming it’s a class or intended as a placeholder */
 content {
     list-style-type: none;
     font-weight: 900;
     margin: 1rem 0 0.5rem;
 }
 
+/*----------------------------------------*/
+/*       Quantity Container Styles        */
+/*----------------------------------------*/
 #quantity-container {
     display: flex;
     align-items: center;
@@ -127,10 +147,12 @@ label[for="num-people"] {
     margin: 1vw;
 }
 
-/* Responsivitet */
+/*----------------------------------------*/
+/*       Responsive Design Styles         */
+/*----------------------------------------*/
 @media (max-width: 768px) {
     .top-section {
-        grid-template-columns: 1fr; /* Stapla bild och höger kolumn */
+        grid-template-columns: 1fr; /* Stack image and right column */
         gap: 1rem;
     }
 
@@ -153,4 +175,3 @@ label[for="num-people"] {
 body.nav-expanded .dashboard-main {
     opacity: 0;
 }
-/*#endregion*/
