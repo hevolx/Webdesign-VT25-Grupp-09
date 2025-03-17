@@ -1,38 +1,4 @@
-﻿// OLD CODE, KEEP IT FOR REFERENCE. MAYBE GONNA USE LATER
-//const navLinks = document.querySelectorAll('.dashboard-navbar li');
-
-//// Navigation link active state
-//navLinks.forEach(link => {
-//    link.addEventListener('click', (e) => {
-//        // Remove active class from all items
-//        navLinks.forEach(item => item.classList.remove('active'));
-//        // Add active class to clicked item
-//        e.currentTarget.classList.add('active');
-//    });
-//});
-
-//// Get the current page path
-//const currentPath = window.location.pathname.split('/').pop();
-
-//// Select all navigation links in header and navbar
-//const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
-
-//navLinks.forEach(link => {
-//    // Get the href attribute of each link
-//    const linkPath = link.getAttribute('href');
-
-//    // Compare the current path with the link's href
-//    if (linkPath === currentPath) {
-//        // Add 'active' class to the parent <li> element
-//        link.parentElement.classList.add('active');
-//    } else {
-//        // Remove 'active' class if it's there
-//        link.parentElement.classList.remove('active');
-//    }
-//});
-
-/*#region "OPENAPI Recipes"*/
-document.addEventListener('DOMContentLoaded', async () => {
+﻿document.addEventListener('DOMContentLoaded', async () => {
     await includeHTML();
 
     // Example: Fetch recipes from the API
@@ -71,7 +37,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Example usage: Fetch recipes for 'chicken'
         fetchRecipes('chicken');
     }
-    /*#endregion*/
 
     /*Hamburger menu, open and close*/
     // Toggle navigation menu
@@ -82,7 +47,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         e.preventDefault();
         body.classList.toggle('nav-expanded'); // Öppnar/stänger hamburgarmenyn
     });
-    /*#endregion*/
 
     /*#region "Toggle heart icons (like a bookmark feature)"*/
     // Heart icon toggle

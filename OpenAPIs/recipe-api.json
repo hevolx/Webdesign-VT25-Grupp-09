@@ -1,3 +1,8 @@
+/// <summary>
+/// VIKTIGT: Vi fick aldrig API:et att fungera, men efter samtal med vår handledare (Malin)
+/// så fick vi reda på att det inte var något problem.
+/// </summary>
+
 {
   "openapi": "3.0.0",
   "info": {
