@@ -1,0 +1,65 @@
+/// <summary>
+/// VIKTIGT: Vi fick aldrig API:et att fungera, men efter samtal med vår handledare (Malin)
+/// så fick vi reda på att det inte var något problem.
+/// </summary>
+
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Ninjas Recipe API",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.api-ninjas.com/v1"
+    }
+  ],
+  "paths": {
+    "/recipe": {
+      "get": {
+        "summary": "Search for recipes",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search term for recipes (e.g., 'chicken')"
+          },
+          {
+            "name": "X-Api-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "zZDcwhxQhQm31/LiKvKGzw==VpAtcJdfAddda3Um"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of recipes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": { "type": "string" },
+                      "ingredients": { "type": "string" },
+                      "servings": { "type": "string" },
+                      "instructions": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,6 @@
-﻿/*#region MAIN*/
+﻿/*----------------------------------------*/
+/*       Dashboard Main Styles            */
+/*----------------------------------------*/
 .dashboard-main {
     grid-area: main;
     width: 100%;
@@ -10,19 +12,22 @@
     background-image: linear-gradient(rgba(239, 239, 239, 0.5), rgba(245, 245, 245, 0.5));
 }
 
-.dashboard-main img {
-    max-width: 100%;
-}
-
-    body.nav-expanded .dashboard-main {
-        opacity: 0;
+    .dashboard-main img {
+        max-width: 100%;
     }
 
+body.nav-expanded .dashboard-main {
+    opacity: 0;
+}
+
+/*----------------------------------------*/
+/*       Mosaic Layout Styles             */
+/*----------------------------------------*/
 .mosaic {
     display: grid;
     gap: 1rem;
-    max-width: 1200px; /* Add a max-width to prevent excessive stretching */
-    margin: 0 auto; /* Center the grid */
+    max-width: 1200px; /* Prevents excessive stretching */
+    margin: 0 auto; /* Centers the grid */
 }
 
 .mosaic-block {
@@ -31,16 +36,16 @@
     border-radius: 20px;
     grid-template-columns: 1fr auto; /* Left column for text, right for heart */
     grid-template-rows: auto auto 1fr auto; /* Rows: title, time, image, expense */
-    min-width: 300px; /* Adjust as needed */
-    min-height: 400px; /* Adjust as needed */
+    min-width: 300px; /* Adjustable minimum width */
+    min-height: 400px; /* Adjustable minimum height */
     overflow: hidden;
-    cursor: pointer; /* Indicates it's clickable */
+    cursor: pointer; /* Indicates clickability */
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     text-decoration: none;
 }
 
     /* Main recipe image */
-    .mosaic-block > img:first-child { /* Targets the recipe image */
+    .mosaic-block > img:first-child { /* Targets the recipe background image */
         grid-column: 1 / -1; /* Spans all columns */
         grid-row: 1 / -1; /* Spans all rows */
         width: 100%;
@@ -52,33 +57,37 @@
     }
 
     .mosaic-block:hover .recipe-background {
-        transform: scale(1.05); /* Add this line for compatibility */
+        transform: scale(1.05); /* Zoom effect on hover */
     }
 
 .mosaic-layout-2 {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr; /* Three-column layout */
 }
 
-/* Expense level */
+/*----------------------------------------*/
+/*       Expense Level Styles             */
+/*----------------------------------------*/
 .expense-level {
     grid-column: 1 / -1; /* Spans all columns */
     grid-row: 4; /* Bottom row */
     display: flex;
     gap: 5px;
-    justify-self: end; /* Aligns to right */
+    justify-self: end; /* Aligns to the right */
     padding: 10px; /* Consistent spacing from edges */
     z-index: 10;
 }
 
 .dollar-active,
 .dollar-deactive {
-    width: 30px; /* Adjust size as needed */
+    width: 30px; /* Size of dollar icons */
     height: 30px;
     display: block;
     object-fit: contain; /* Maintains aspect ratio */
 }
 
-/* Heart icon */
+/*----------------------------------------*/
+/*       Mosaic Block Header Styles       */
+/*----------------------------------------*/
 .mosaic-block > img:not(:first-child) { /* Targets heart image */
     grid-column: 2; /* Right column */
     grid-row: 1 / span 2; /* Spans title and time rows */
@@ -89,7 +98,6 @@
     z-index: 10;
 }
 
-/* Title */
 .mosaic-block h3 {
     grid-column: 1; /* Left column */
     grid-row: 1; /* Top row */
@@ -99,7 +107,6 @@
     z-index: 10;
 }
 
-/* Time */
 .mosaic-block h5 {
     grid-column: 1; /* Left column */
     grid-row: 2; /* Second row */
@@ -111,38 +118,35 @@
 }
 
 .mosaic-block-header {
-    position: absolute; /* Position it over the image */
-    top: 0; /* Aligns it to the top of the parent container (recipe image) */
-    left: 0; /* Aligns it to the left of the parent container */
-    right: 0; /* Ensures it stretches across the full width */
+    position: absolute; /* Overlays the image */
+    top: 0; /* Aligns to top */
+    left: 0; /* Aligns to left */
+    right: 0; /* Stretches across width */
     font-size: 1.3125rem;
     font-weight: 500;
     color: var(--white-text);
     background: linear-gradient(rgba(0,0,0,0.3) 10%, transparent);
     display: grid;
-    grid-template-columns: 1fr auto; /* Left column flexible, right column auto-sized for heart */
-    grid-template-rows: 40px auto; /* Two rows for title and time */
+    grid-template-columns: 1fr auto; /* Left column flexible, right auto-sized for heart */
+    grid-template-rows: 40px auto; /* Rows for title and time */
     align-items: start; /* Aligns content to top */
     z-index: 10;
 }
 
-    /* Heart icon */
     .mosaic-block-header img {
-        grid-column: 2; /* Places heart in second column */
+        grid-column: 2; /* Second column for heart */
         width: 30px;
         height: 30px;
         object-fit: contain;
         margin-right: 20px;
-        align-self: end; /* Moves the heart to the bottom of the row */
-        justify-self: end; /* Aligns to right within its grid cell */
+        align-self: end; /* Moves heart to bottom of row */
+        justify-self: end; /* Aligns to right */
     }
 
-        /* Active state when clicked */
         .mosaic-block-header img.active {
-            content: url('images/heart-active.png'); /* Replace with white version */
+            content: url('images/heart-active.png'); /* Switches to active heart icon */
         }
 
-    /* Title */
     .mosaic-block-header h3 {
         grid-column: 1; /* First column */
         grid-row: 1; /* First row */
@@ -150,7 +154,6 @@
         color: white;
     }
 
-    /* Time */
     .mosaic-block-header h5 {
         grid-column: 1; /* First column */
         grid-row: 2; /* Second row */
@@ -158,76 +161,76 @@
         color: white;
         font-size: 14px;
     }
-/*#endregion*/
 
-/*#region Responsive*/
+/*----------------------------------------*/
+/*       Responsive Design Styles         */
+/*----------------------------------------*/
 /* Tablets (max-width: 768px) */
 @media (max-width: 768px) {
     .mosaic-layout-2 {
-        grid-template-columns: 1fr 1fr; /* Två kolumner istället för tre */
+        grid-template-columns: 1fr 1fr; /* Two columns instead of three */
     }
 
     .mosaic-block {
-        min-width: 0; /* Ta bort min-width så att den anpassar sig */
-        min-height: 300px; /* Minska höjden för mindre skärmar */
+        min-width: 0; /* Removes min-width for adaptability */
+        min-height: 300px; /* Reduced height for smaller screens */
     }
 
     .mosaic-block-header {
-        font-size: 1.1rem; /* Mindre textstorlek */
+        font-size: 1.1rem; /* Smaller text size */
     }
 
     .dollar-active,
     .dollar-deactive {
-        width: 25px; /* Mindre dollar-ikoner */
+        width: 25px; /* Smaller dollar icons */
         height: 25px;
     }
 
     .mosaic-block-header img {
-        width: 25px; /* Mindre hjärta */
+        width: 25px; /* Smaller heart icon */
         height: 25px;
     }
 
     .dashboard-main {
-        padding: 0.75rem; /* Minska padding på mindre skärmar */
-        margin-top: 70px; /* Justera marginal för att passa mindre header */
+        padding: 0.75rem; /* Reduced padding for smaller screens */
+        margin-top: 70px; /* Adjusted margin for smaller header */
     }
 }
 
-/* Mobiler (max-width: 480px) */
+/* Mobiles (max-width: 480px) */
 @media (max-width: 480px) {
     .mosaic-layout-2 {
-        grid-template-columns: 1fr; /* En kolumn för små skärmar */
+        grid-template-columns: 1fr; /* Single column for small screens */
     }
 
     .mosaic-block {
-        min-height: 250px; /* Ännu mindre höjd */
+        min-height: 250px; /* Further reduced height */
     }
 
     .mosaic-block-header {
-        font-size: 1rem; /* Ännu mindre text */
+        font-size: 1rem; /* Even smaller text */
     }
 
     .dollar-active,
     .dollar-deactive {
-        width: 20px; /* Mindre ikoner */
+        width: 20px; /* Smaller icons */
         height: 20px;
     }
 
     .mosaic-block-header img {
-        width: 20px; /* Mindre hjärta */
+        width: 20px; /* Smaller heart */
         height: 20px;
     }
 
     .expense-level {
-        padding: 5px; /* Mindre padding för att spara utrymme */
+        padding: 5px; /* Reduced padding to save space */
     }
 
     .mosaic {
-        gap: 0.5rem; /* Minska mellanrum mellan boxar */
+        gap: 0.5rem; /* Smaller gap between blocks */
     }
 
     .dashboard-main {
-        padding: 0.5rem; /* Ännu mindre padding */
+        padding: 0.5rem; /* Minimal padding */
     }
 }
-/*#endregion*/

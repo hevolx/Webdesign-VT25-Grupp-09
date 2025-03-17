@@ -7,7 +7,7 @@ main {
 }
 
 .contact-us {
-    max-height: auto;
+    height: auto;
     max-width: 800px;
     margin: 120px auto;
     background-color: var(--white-text);
@@ -71,7 +71,9 @@ main {
         margin-right: 8px;
     }
 
-/* Contact Form */
+/*----------------------------------------*/
+/*             Contact form               */
+/*----------------------------------------*/
 .contact-form {
     margin-top: 20px;
     display: flex;
