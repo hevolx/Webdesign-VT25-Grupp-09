@@ -194,7 +194,7 @@ body.nav-expanded .dashboard-main {
 
     .dashboard-main {
         padding: 0.75rem; /* Reduced padding for smaller screens */
-        margin-top: 70px; /* Adjusted margin for smaller header */
+        margin-top: 94px; /* Must clear the fixed header (about 77px tall) */
     }
 }
 
