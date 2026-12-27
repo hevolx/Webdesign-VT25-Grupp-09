@@ -92,6 +92,53 @@
     initHeartIcons();
     /*#endregion*/
 
+    /*#region "Favorites page"*/
+    async function renderFavorites() {
+        const container = document.getElementById('favorites-container');
+        if (!container) return;
+        const emptyMessage = document.getElementById('favorites-empty');
+
+        const updateEmptyState = () => {
+            emptyMessage.hidden = container.children.length > 0;
+        };
+
+        const favorites = getFavorites();
+        if (favorites.length > 0) {
+            try {
+                // recipes.html holds all recipe cards, reuse them instead of duplicating
+                const response = await fetch('/recipes.html');
+                if (!response.ok) throw new Error(response.statusText);
+                const recipesPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const baseUrl = new URL('/recipes.html', window.location.origin);
+
+                recipesPage.querySelectorAll('a.mosaic-block').forEach(card => {
+                    const recipePath = new URL(card.getAttribute('href'), baseUrl).pathname;
+                    if (!favorites.includes(recipePath)) return;
+
+                    // Make image paths absolute so they work from /recipes/
+                    card.querySelectorAll('img').forEach(img => {
+                        img.src = new URL(img.getAttribute('src'), baseUrl).pathname;
+                    });
+                    container.appendChild(document.importNode(card, true));
+                });
+            } catch (error) {
+                console.error('Error loading favorite recipes:', error);
+            }
+        }
+
+        // Unliking a recipe removes it from the favorites list
+        initHeartIcons(container, (card, isLiked) => {
+            if (!isLiked) {
+                card.remove();
+                updateEmptyState();
+            }
+        });
+        updateEmptyState();
+    }
+
+    renderFavorites();
+    /*#endregion*/
+
     /*#region "Include HTML files, using them like a template"*/
     function includeHTML() {
         const includes = document.querySelectorAll('[id$="-placeholder"]');
@@ -176,7 +223,8 @@
         updateIngredientQuantities(defaultNumPeople);
     });
 
-    document.getElementById('num-people').addEventListener('input', function () {
+    // Only recipe pages have the portion input
+    document.getElementById('num-people')?.addEventListener('input', function () {
         const numPeople = this.value;
         updateIngredientQuantities(numPeople);
     });

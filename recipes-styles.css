@@ -235,3 +235,10 @@ body.nav-expanded .dashboard-main {
         padding: 0.5rem; /* Minimal padding */
     }
 }
+
+/* Favorites page: shown when no recipes are liked */
+.favorites-empty {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1.1rem;
+}
