@@ -63,7 +63,7 @@ namespace Group9_StudentRecipe
         /// Search for recipes
         /// </summary>
         /// <param name="query">Search term for recipes (e.g., 'chicken')</param>
-        /// <param name="x_Api_Key">zZDcwhxQhQm31/LiKvKGzw==VpAtcJdfAddda3Um</param>
+        /// <param name="x_Api_Key">Your API Ninjas API key</param>
         /// <returns>List of recipes</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<Anonymous>> RecipeAsync(string query, string x_Api_Key)
@@ -76,7 +76,7 @@ namespace Group9_StudentRecipe
         /// Search for recipes
         /// </summary>
         /// <param name="query">Search term for recipes (e.g., 'chicken')</param>
-        /// <param name="x_Api_Key">zZDcwhxQhQm31/LiKvKGzw==VpAtcJdfAddda3Um</param>
+        /// <param name="x_Api_Key">Your API Ninjas API key</param>
         /// <returns>List of recipes</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<Anonymous>> RecipeAsync(string query, string x_Api_Key, System.Threading.CancellationToken cancellationToken)

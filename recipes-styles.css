@@ -141,6 +141,7 @@ body.nav-expanded .dashboard-main {
         margin-right: 20px;
         align-self: end; /* Moves heart to bottom of row */
         justify-self: end; /* Aligns to right */
+        cursor: pointer; /* Heart is a clickable like toggle */
     }
 
         .mosaic-block-header img.active {
@@ -193,7 +194,7 @@ body.nav-expanded .dashboard-main {
 
     .dashboard-main {
         padding: 0.75rem; /* Reduced padding for smaller screens */
-        margin-top: 70px; /* Adjusted margin for smaller header */
+        margin-top: 94px; /* Must clear the fixed header (about 77px tall) */
     }
 }
 
@@ -233,4 +234,11 @@ body.nav-expanded .dashboard-main {
     .dashboard-main {
         padding: 0.5rem; /* Minimal padding */
     }
+}
+
+/* Favorites page: shown when no recipes are liked */
+.favorites-empty {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1.1rem;
 }

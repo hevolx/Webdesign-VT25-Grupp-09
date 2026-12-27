@@ -49,16 +49,94 @@
     });
 
     /*#region "Toggle heart icons (like a bookmark feature)"*/
-    // Heart icon toggle
-    const heartIcons = document.querySelectorAll('.mosaic-block-header img');
-    heartIcons.forEach(icon => {
+    // Liked recipes are stored in localStorage as a list of recipe paths
+    const FAVORITES_KEY = 'favoriteRecipes';
 
-        // Add click event listener
-        icon.addEventListener('click', () => {
-            // Toggle the 'active' class
-            icon.classList.toggle('active');
+    function getFavorites() {
+        try {
+            return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveFavorites(favorites) {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    }
+
+    function initHeartIcons(root = document, onToggle) {
+        const heartIcons = root.querySelectorAll('.mosaic-block-header img');
+        heartIcons.forEach(icon => {
+            const card = icon.closest('a.mosaic-block');
+            if (!card) return;
+            const recipePath = new URL(card.href, window.location.origin).pathname;
+
+            // Show saved state
+            icon.classList.toggle('active', getFavorites().includes(recipePath));
+
+            icon.addEventListener('click', (e) => {
+                // Only like/unlike, do not follow the recipe link
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isLiked = icon.classList.toggle('active');
+                const favorites = getFavorites().filter(path => path !== recipePath);
+                if (isLiked) favorites.push(recipePath);
+                saveFavorites(favorites);
+
+                if (onToggle) onToggle(card, isLiked);
+            });
         });
-    });
+    }
+
+    initHeartIcons();
+    /*#endregion*/
+
+    /*#region "Favorites page"*/
+    async function renderFavorites() {
+        const container = document.getElementById('favorites-container');
+        if (!container) return;
+        const emptyMessage = document.getElementById('favorites-empty');
+
+        const updateEmptyState = () => {
+            emptyMessage.hidden = container.children.length > 0;
+        };
+
+        const favorites = getFavorites();
+        if (favorites.length > 0) {
+            try {
+                // recipes.html holds all recipe cards, reuse them instead of duplicating
+                const response = await fetch('/recipes.html');
+                if (!response.ok) throw new Error(response.statusText);
+                const recipesPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const baseUrl = new URL('/recipes.html', window.location.origin);
+
+                recipesPage.querySelectorAll('a.mosaic-block').forEach(card => {
+                    const recipePath = new URL(card.getAttribute('href'), baseUrl).pathname;
+                    if (!favorites.includes(recipePath)) return;
+
+                    // Make image paths absolute so they work from /recipes/
+                    card.querySelectorAll('img').forEach(img => {
+                        img.src = new URL(img.getAttribute('src'), baseUrl).pathname;
+                    });
+                    container.appendChild(document.importNode(card, true));
+                });
+            } catch (error) {
+                console.error('Error loading favorite recipes:', error);
+            }
+        }
+
+        // Unliking a recipe removes it from the favorites list
+        initHeartIcons(container, (card, isLiked) => {
+            if (!isLiked) {
+                card.remove();
+                updateEmptyState();
+            }
+        });
+        updateEmptyState();
+    }
+
+    renderFavorites();
     /*#endregion*/
 
     /*#region "Include HTML files, using them like a template"*/
@@ -145,7 +223,8 @@
         updateIngredientQuantities(defaultNumPeople);
     });
 
-    document.getElementById('num-people').addEventListener('input', function () {
+    // Only recipe pages have the portion input
+    document.getElementById('num-people')?.addEventListener('input', function () {
         const numPeople = this.value;
         updateIngredientQuantities(numPeople);
     });
