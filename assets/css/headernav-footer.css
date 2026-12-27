@@ -267,6 +267,25 @@ body.nav-closing .header-nav-links {
         .dashboard-navbar .dropdown-content a:hover {
             color: var(--dark-blue);
         }
+
+/* Mobile menu has no hover, so always show the sub links */
+.dashboard-navbar .dropdown-content {
+    display: block;
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    background-color: transparent;
+    padding-left: 1rem;
+}
+
+    .dashboard-navbar .dropdown-content a {
+        color: var(--white-text);
+        font-size: 2rem;
+    }
+
+        .dashboard-navbar .dropdown-content a:hover {
+            color: var(--on-hover);
+        }
 /*#endregion*/
 
 /*#endregion*/
