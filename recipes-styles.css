@@ -141,6 +141,7 @@ body.nav-expanded .dashboard-main {
         margin-right: 20px;
         align-self: end; /* Moves heart to bottom of row */
         justify-self: end; /* Aligns to right */
+        cursor: pointer; /* Heart is a clickable like toggle */
     }
 
         .mosaic-block-header img.active {

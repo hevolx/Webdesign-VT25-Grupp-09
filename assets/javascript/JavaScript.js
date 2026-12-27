@@ -49,16 +49,47 @@
     });
 
     /*#region "Toggle heart icons (like a bookmark feature)"*/
-    // Heart icon toggle
-    const heartIcons = document.querySelectorAll('.mosaic-block-header img');
-    heartIcons.forEach(icon => {
+    // Liked recipes are stored in localStorage as a list of recipe paths
+    const FAVORITES_KEY = 'favoriteRecipes';
 
-        // Add click event listener
-        icon.addEventListener('click', () => {
-            // Toggle the 'active' class
-            icon.classList.toggle('active');
+    function getFavorites() {
+        try {
+            return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveFavorites(favorites) {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    }
+
+    function initHeartIcons(root = document, onToggle) {
+        const heartIcons = root.querySelectorAll('.mosaic-block-header img');
+        heartIcons.forEach(icon => {
+            const card = icon.closest('a.mosaic-block');
+            if (!card) return;
+            const recipePath = new URL(card.href, window.location.origin).pathname;
+
+            // Show saved state
+            icon.classList.toggle('active', getFavorites().includes(recipePath));
+
+            icon.addEventListener('click', (e) => {
+                // Only like/unlike, do not follow the recipe link
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isLiked = icon.classList.toggle('active');
+                const favorites = getFavorites().filter(path => path !== recipePath);
+                if (isLiked) favorites.push(recipePath);
+                saveFavorites(favorites);
+
+                if (onToggle) onToggle(card, isLiked);
+            });
         });
-    });
+    }
+
+    initHeartIcons();
     /*#endregion*/
 
     /*#region "Include HTML files, using them like a template"*/
