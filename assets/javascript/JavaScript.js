@@ -1,11 +1,15 @@
-﻿document.addEventListener('DOMContentLoaded', async () => {
+﻿// Site root (works both at domain root and under a subpath, e.g. /projects/x/)
+// The script lives in assets/javascript/, so the root is two levels up.
+const SITE_ROOT = new URL('../../', document.currentScript.src);
+
+document.addEventListener('DOMContentLoaded', async () => {
     await includeHTML();
 
     // Example: Fetch recipes from the API
     async function fetchRecipes(query) {
         try {
-            // Use a relative URL to match your project's base URL
-            const response = await fetch(`/api/recipes/search?query=${encodeURIComponent(query)}`);
+            // Resolve against the site root so it works under a subpath
+            const response = await fetch(new URL(`api/recipes/search?query=${encodeURIComponent(query)}`, SITE_ROOT));
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -106,10 +110,10 @@
         if (favorites.length > 0) {
             try {
                 // recipes.html holds all recipe cards, reuse them instead of duplicating
-                const response = await fetch('/recipes.html');
+                const baseUrl = new URL('recipes.html', SITE_ROOT);
+                const response = await fetch(baseUrl);
                 if (!response.ok) throw new Error(response.statusText);
                 const recipesPage = new DOMParser().parseFromString(await response.text(), 'text/html');
-                const baseUrl = new URL('/recipes.html', window.location.origin);
 
                 recipesPage.querySelectorAll('a.mosaic-block').forEach(card => {
                     const recipePath = new URL(card.getAttribute('href'), baseUrl).pathname;
@@ -149,31 +153,31 @@
 
             switch (id) {
                 case 'headernav-main-placeholder':
-                    file = '/assets/html/headernav-main.html';
+                    file = 'assets/html/headernav-main.html';
                     break;
                 case 'headernav-recipes-placeholder':
-                    file = '/assets/html/headernav-recipes.html';
+                    file = 'assets/html/headernav-recipes.html';
                     break;
                 case 'headernav-recipes-mainmeal-placeholder':
-                    file = '/assets/html/headernav-recipes-mainmeal.html';
+                    file = 'assets/html/headernav-recipes-mainmeal.html';
                     break;
                 case 'headernav-recipes-breakfast-placeholder':
-                    file = '/assets/html/headernav-recipes-breakfast.html';
+                    file = 'assets/html/headernav-recipes-breakfast.html';
                     break;
                 case 'footer-placeholder':
-                    file = '/assets/html/footer.html';
+                    file = 'assets/html/footer.html';
                     break;
                 case 'featured-recipes-homepage-placeholder':
-                    file = '/assets/html/featured-recipes-homepage.html';
+                    file = 'assets/html/featured-recipes-homepage.html';
                     break;
                 case 'featured-recipes-specific-placeholder':
-                    file = '/assets/html/featured-recipes-specific.html';
+                    file = 'assets/html/featured-recipes-specific.html';
                     break;
                 default:
                     return Promise.resolve();
             }
 
-            return fetch(file)
+            return fetch(new URL(file, SITE_ROOT))
                 .then(response => {
                     if (response.ok) return response.text();
                     else return `<div>Error loading ${file}: ${response.statusText}</div>`;
@@ -194,7 +198,9 @@
 
     /*#region "Display with dot where the user is on the website"*/
     function markActiveLink() {
-        const currentPath = window.location.pathname;
+        // Path relative to the site root, e.g. "/recipes/breakfast.html"
+        let currentPath = '/' + window.location.pathname.slice(SITE_ROOT.pathname.length);
+        if (currentPath === '/') currentPath = '/index.html';
         const navLinks = document.querySelectorAll('.header-nav-links a, .nav-links a');
 
         navLinks.forEach(link => {
