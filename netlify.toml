@@ -1,0 +1,5 @@
+# Serve files as-is. Netlify's "Pretty URLs" post-processing otherwise
+# rewrites links to root-absolute paths (/recipes/...), which breaks
+# the site when it is proxied under a subpath (loveholmgren.com/projects/...).
+[build.processing]
+  skip_processing = true
