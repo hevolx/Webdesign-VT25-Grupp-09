@@ -1,6 +1,28 @@
-﻿// Site root (works both at domain root and under a subpath, e.g. /projects/x/)
+// Site root (works both at domain root and under a subpath, e.g. /projects/x/)
 // The script lives in assets/javascript/, so the root is two levels up.
 const SITE_ROOT = new URL('../../', document.currentScript.src);
+
+// Placeholder id -> HTML fragment to include
+const INCLUDE_FILES = {
+    'headernav-main-placeholder': 'assets/html/headernav-main.html',
+    'headernav-recipes-placeholder': 'assets/html/headernav-recipes.html',
+    'headernav-recipes-mainmeal-placeholder': 'assets/html/headernav-recipes-mainmeal.html',
+    'headernav-recipes-breakfast-placeholder': 'assets/html/headernav-recipes-breakfast.html',
+    'footer-placeholder': 'assets/html/footer.html',
+    'featured-recipes-homepage-placeholder': 'assets/html/featured-recipes-homepage.html',
+    'featured-recipes-specific-placeholder': 'assets/html/featured-recipes-specific.html',
+};
+const INCLUDE_CACHE_PREFIX = 'include:';
+
+// Fragments fetched on an earlier page are cached for the tab's session. Insert
+// them right away (before first paint) so header/footer don't pop in on every
+// navigation. Only uncached placeholders are left for includeHTML() to fetch.
+document.querySelectorAll('[id$="-placeholder"]').forEach(el => {
+    const file = INCLUDE_FILES[el.id];
+    let cached = null;
+    try { cached = file && sessionStorage.getItem(INCLUDE_CACHE_PREFIX + file); } catch { /* storage blocked */ }
+    if (cached) el.outerHTML = cached;
+});
 
 document.addEventListener('DOMContentLoaded', async () => {
     await includeHTML();
@@ -149,38 +171,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const fetchPromises = Array.from(includes).map((el) => {
             const id = el.id;
-            let file = '';
-
-            switch (id) {
-                case 'headernav-main-placeholder':
-                    file = 'assets/html/headernav-main.html';
-                    break;
-                case 'headernav-recipes-placeholder':
-                    file = 'assets/html/headernav-recipes.html';
-                    break;
-                case 'headernav-recipes-mainmeal-placeholder':
-                    file = 'assets/html/headernav-recipes-mainmeal.html';
-                    break;
-                case 'headernav-recipes-breakfast-placeholder':
-                    file = 'assets/html/headernav-recipes-breakfast.html';
-                    break;
-                case 'footer-placeholder':
-                    file = 'assets/html/footer.html';
-                    break;
-                case 'featured-recipes-homepage-placeholder':
-                    file = 'assets/html/featured-recipes-homepage.html';
-                    break;
-                case 'featured-recipes-specific-placeholder':
-                    file = 'assets/html/featured-recipes-specific.html';
-                    break;
-                default:
-                    return Promise.resolve();
-            }
+            const file = INCLUDE_FILES[id];
+            if (!file) return Promise.resolve();
 
             return fetch(new URL(file, SITE_ROOT))
                 .then(response => {
-                    if (response.ok) return response.text();
-                    else return `<div>Error loading ${file}: ${response.statusText}</div>`;
+                    if (!response.ok) return `<div>Error loading ${file}: ${response.statusText}</div>`;
+                    return response.text().then(text => {
+                        try { sessionStorage.setItem(INCLUDE_CACHE_PREFIX + file, text); } catch { /* storage full/blocked */ }
+                        return text;
+                    });
                 })
                 .then(content => {
                     el.outerHTML = content;

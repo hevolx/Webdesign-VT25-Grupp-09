@@ -40,3 +40,15 @@ body {
         'footer';
     transition: grid-template-rows 0.5s ease;
 }
+/*----------------------------------------*/
+/*   Page transitions (cross-document)    */
+/*----------------------------------------*/
+/* Browsers that support it crossfade between pages instead of flashing white,
+   and keep the fixed header/footer in place while the content changes. */
+@view-transition {
+    navigation: auto;
+}
+
+.dashboard-header {
+    view-transition-name: site-header;
+}
