@@ -3,3 +3,11 @@
 # the site when it is proxied under a subpath (loveholmgren.com/projects/...).
 [build.processing]
   skip_processing = true
+
+# Let browsers cache images for a week instead of revalidating on every
+# page view. Filenames are not fingerprinted, so keep this moderate: a
+# replaced image (same name) reaches visitors within 7 days at most.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

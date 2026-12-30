@@ -108,7 +108,6 @@
     <Content Include="assets\css\featured-recipes.css" />
     <Content Include="assets\html\featured-recipes-specific.html" />
     <Content Include="assets\html\featured-recipes-homepage.html" />
-    <Content Include="images\food-background.jpg" />
     <Content Include="assets\css\global.css" />
     <Content Include="assets\css\headernav-footer.css" />
     <Content Include="assets\html\footer.html" />

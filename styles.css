@@ -7,9 +7,7 @@
     padding-bottom: 2rem;
     position: relative;
     z-index: 1;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/food-background.jpg');
-    background-size: cover;
-    background-position: center;
+    background-image: linear-gradient(rgba(239, 239, 239, 0.5), rgba(245, 245, 245, 0.5));
     color: #ffffff;
 }
 
@@ -26,7 +24,7 @@
 }
 
 .main-text-box {
-    background-color: rgba(0, 0, 0, 0.5); /* Darker background for contrast */
+    background-color: var(--header-nav); /* Solid dark box so the white text stays readable */
     padding: 3rem;
     border-radius: 15px;
     max-width: 700px;
